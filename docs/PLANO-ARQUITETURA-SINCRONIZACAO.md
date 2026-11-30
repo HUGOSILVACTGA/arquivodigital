@@ -342,3 +342,26 @@ A configuração observada ainda não deve ser considerada pronta para produçã
 - O agente Windows não recebe `service_role`; credenciais administrativas permanecem apenas em ambiente server-side.
 - Nenhuma tabela nova, alteração de policy ou migração de dados foi executada nesta etapa.
 - Nenhuma alteração foi feita em `main`; este plano pertence à branch de desenvolvimento.
+
+
+### 7. Verificação adicional do módulo de autenticação local
+
+A leitura direta do módulo `arquivoAuthModule` confirma:
+- O primeiro acesso cria um administrador inteiramente no IndexedDB local.
+- Usuários locais são validados no browser por username e hash SHA-256 próprio com salt.
+- A sessão local é indicada por `sessionStorage` e o módulo carrega usuários, permissões, auditoria e histórico do IndexedDB.
+- O usuário ativo e suas permissões são verificados por funções JavaScript no navegador; isso protege a interface local, mas não constitui controle de acesso confiável para dados compartilhados na nuvem.
+- O sistema tem permissões funcionais como importar, visualizar, revisar, editar, arquivar, excluir, exportar, pastas, aprendizado, backup e auditoria.
+
+Consequências para a migração:
+1. Não migrar o hash SHA-256 local como credencial do Supabase Auth. O formato atual não deve ser tratado como equivalente a um esquema de senha moderno gerenciado pelo provedor.
+2. Preservar username, nome, função, ativo e permissões como dados de perfil; criar credencial Auth por fluxo de convite/definição de senha ou migração assistida, sem exigir email real como nome de login.
+3. O primeiro administrador da nuvem deve ser criado por procedimento de bootstrap seguro, executado uma única vez e protegido no servidor. Não permitir que qualquer navegador se autoproclame administrador ao detectar tabela vazia.
+4. A sessão da nuvem deve ser validada pelo Supabase Auth e RLS em cada operação; esconder botões na interface não substitui RLS.
+5. A senha mínima de quatro caracteres atualmente aceita no modo local não deve ser carregada como padrão de segurança da autenticação central. Definir política mais forte para novas credenciais, sem bloquear o modo local legado enquanto a transição estiver em andamento.
+6. A migração de usuários deve preservar IDs legados e relacionar cada usuário local ao UUID do profile central, sem fundir contas apenas porque nomes de usuário coincidem entre backups de computadores diferentes. Colisões devem ir para revisão administrativa.
+7. O logout e a limpeza do navegador não podem revogar nem apagar a conta central; devem encerrar a sessão daquele dispositivo.
+
+### 8. Limite de acesso às ferramentas nesta etapa
+
+A inspeção do schema do Supabase foi baseada nos resultados e definições já obtidos e registrados nesta conversa. Não há, nesta sessão, uma ferramenta conectada que execute consultas diretamente no banco Supabase. Portanto, este documento é uma análise de projeto, não uma nova leitura em tempo real do banco. Antes de qualquer migração, as definições atuais deverão ser reconferidas no SQL Editor do projeto.
