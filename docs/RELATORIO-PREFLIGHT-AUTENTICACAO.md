@@ -117,3 +117,15 @@ Conclusao: o Supabase Auth aceitou criar a conta com esse alias e autenticar com
 Limites do teste: ainda nao valida o fluxo completo username -> resolucao server-side -> alias -> Auth; nao valida recuperacao/reset sem email pessoal, rotacao do alias, unicidade, desativacao, rate limit, protecao contra enumeracao, comportamento de notificacoes/envio de email ou integracao com o trigger `handle_new_auth_user()`. Esses itens continuam obrigatorios antes de qualquer uso em producao.
 
 Proximo passo: testar o provisionamento no projeto isolado com metadata `username` valido e confirmar que o trigger cria exatamente um perfil correto; em seguida desenhar a Edge Function/RPC privada de resolucao username para alias. Nenhuma credencial, token ou senha foi registrada neste relatorio.
+
+
+### Teste de criacao automatica do perfil — 2026-11-30
+
+No projeto isolado `ArquivoDigital-Testes`:
+- Foi criada a tabela `public.profiles`, a funcao `handle_new_auth_user()` e o trigger `on_auth_user_created_profile`, sem remover os usuarios de teste.
+- Foi criado manualmente o usuario `hugo.teste@login.arquivodigital.invalid`, com confirmacao automatica.
+- A consulta de verificacao retornou: email `hugo.teste@login.arquivodigital.invalid`, username `hugo.teste`, full_name vazio, role `operator`, active `true`.
+
+Conclusao: o trigger criou automaticamente um perfil correspondente ao novo usuario Auth. Como o painel nao ofereceu campo de User Metadata e nenhum metadata foi fornecido, o username veio do trecho anterior a @ do alias tecnico, conforme o fallback ja existente na funcao. Este teste confirma o fallback e a criacao do perfil; ainda nao comprova o caminho com `raw_user_meta_data.username` explicitamente preenchido.
+
+Proximo passo: validar o fluxo completo de login usando username como entrada, com resolucao do alias no servidor, e definir o provisionamento de novas contas com username validado. Continuam pendentes recuperacao/rotacao de senha sem email pessoal, rate limit, protecao contra enumeracao, desativacao e testes de conflito/duplicidade.
