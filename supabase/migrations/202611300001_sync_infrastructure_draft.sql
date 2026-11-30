@@ -307,6 +307,8 @@ create policy sync_operations_select_owner_or_admin
   on public.sync_operations for select to authenticated
   using (
     public.is_active_user()
+    and (sync_operations.document_id is null
+      or public.can_access_document(sync_operations.document_id))
     and (
       public.is_admin()
       or exists (
@@ -320,6 +322,8 @@ create policy sync_conflicts_select_owner_or_admin
   on public.sync_conflicts for select to authenticated
   using (
     public.is_active_user()
+    and (sync_conflicts.document_id is null
+      or public.can_access_document(sync_conflicts.document_id))
     and (
       public.is_admin()
       or exists (
