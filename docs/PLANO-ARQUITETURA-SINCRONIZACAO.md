@@ -365,3 +365,73 @@ Consequências para a migração:
 ### 8. Limite de acesso às ferramentas nesta etapa
 
 A inspeção do schema do Supabase foi baseada nos resultados e definições já obtidos e registrados nesta conversa. Não há, nesta sessão, uma ferramenta conectada que execute consultas diretamente no banco Supabase. Portanto, este documento é uma análise de projeto, não uma nova leitura em tempo real do banco. Antes de qualquer migração, as definições atuais deverão ser reconferidas no SQL Editor do projeto.
+
+
+---
+
+## Diagnóstico confirmado do Supabase — 30/11/2026
+
+O diagnóstico somente-leitura confirmou as tabelas, colunas, restrições, políticas RLS e triggers. Nenhuma alteração foi executada no banco.
+
+### Estrutura existente
+
+Tabelas confirmadas: `activity_history`, `app_groups`, `app_settings`, `audit_events`, `backup_import_items`, `backup_imports`, `companies`, `document_group_access`, `document_history`, `document_types`, `documents`, `folder_catalog`, `group_members`, `learning_models`, `learning_rules` e `profiles`.
+
+`documents` já possui UUID central, `legacy_id`, `source_instance_id`, `source_fingerprint`, nomes, status, classificação, datas, valores, empresa, pastas, lixeira, hash/tamanho do PDF, caminho no Storage, texto extraído, JSONB `metadata`, autor e timestamps. O bucket `arquivo-documentos` é privado. Existe o trigger `documents_guard_update`.
+
+### Lacunas de sincronização
+
+Ainda não existem tabelas específicas para dispositivos/agentes Windows, raízes por dispositivo, manifesto de caminhos relativos e hashes, fila durável de operações, conflitos de versões concorrentes, arquivos encontrados aguardando aprovação e eventos técnicos do agente.
+
+### Mapa local → nuvem
+
+| Campo local | Destino | Regra |
+|---|---|---|
+| `id` | `documents.legacy_id` + UUID central | Preservar ID original; não presumir que seja UUID. |
+| Instância | `source_instance_id` | Identificar a instalação de origem. |
+| Fingerprint | `source_fingerprint` | Auxiliar de identidade; sem unicidade global automática. |
+| `originalName`, `newName` | `original_name`, `new_name` | Mapeamento direto. |
+| `status` | `status` | Preservar archived, pending e trash. |
+| `type`, `person`, `issuer` | `doc_type`, `person`, `issuer` | Mapeamento direto. |
+| `date`, `value`, `docNumber` | `document_date`, `amount`, `document_number` | Converter com validação, preservando o valor original em metadata quando necessário. |
+| Empresa | `company_name` e/ou metadata | Confirmar propriedade local exata antes da migração. |
+| `folderName`, `subFolder` | `folder_name`, `sub_folder` | Nomes lógicos; caminho físico fica no manifesto. |
+| `trashFrom`, `archivedAt`, `trashAt`, `addedAt` | Campos equivalentes | Preservar valores e unidade temporal. |
+| `pdfSha256`, `pdfSize`, `text` | `pdf_sha256`, `pdf_size`, `extracted_text` | Conferir hash/tamanho contra o PDF. |
+| Campos dinâmicos restantes | `documents.metadata` | Preservar JSON completo, excluindo Blob, handles, segredos e estado estritamente local. |
+| `blob` | Storage privado | Não inserir binário no JSONB. |
+| `diskPath` | Manifesto por dispositivo | Caminho absoluto de um PC não é caminho universal. |
+
+### Novas estruturas propostas — ainda não executadas
+
+1. `sync_devices`: identidade do agente, usuário responsável, nome amigável, versão do agente/SO, estado e último contato. Segredos rotacionáveis e nunca armazenados em texto puro.
+2. `sync_roots`: raiz lógica vinculada ao dispositivo; caminho absoluto permanece na configuração local sempre que possível.
+3. `sync_file_manifest`: documento, dispositivo/raiz, caminho relativo, SHA-256, tamanho, revisão e último sincronismo.
+4. `sync_operations`: fila durável/idempotente com origem, entidade, tipo de operação, chave idempotente, revisão-base/alvo, payload, estado, tentativas, próximo retry, erro e timestamps.
+5. `sync_conflicts`: snapshots local/nuvem, dispositivo, documento, tipo, estado e resolução; nunca sobrescrever silenciosamente.
+6. `sync_file_candidates`: arquivos descobertos no Windows, caminho relativo, tamanho, mtime, hash, possível duplicidade e estado de revisão. Não importar sem aprovação explícita.
+7. `sync_operation_events` (opcional): trilha técnica das tentativas e respostas do agente.
+
+Os nomes e colunas finais serão fechados antes do SQL. O agente terá identidade e escopo mínimos, por endpoints/RPC/Edge Functions controlados. Nunca fornecer `service_role` ao navegador ou ao agente.
+
+### Alertas de segurança
+
+- `documents_update_authorized` tem `WITH CHECK` apenas `is_active_user()`; restringir estado final e campos protegidos.
+- `documents_insert_authorized` não exige explicitamente `created_by = auth.uid()`; definir fluxo seguro para importação/admin.
+- INSERT em `activity_history`, `audit_events` e `document_history` não valida completamente ator e vínculo; prevenir falsificação de eventos.
+- Storage INSERT depende de `can_access_document`; testar usuário com importar/backup mas sem visualizar.
+- Documentos sem grupo ficam visíveis a qualquer usuário ativo com `visualizar`; decidir se essa regra é desejada.
+- Reset de dispositivo nunca pode virar reset global; exclusão física irreversível exige política explícita e retenção/tombstone.
+
+### Sequência
+
+1. Fechar contrato de dispositivo, raiz, revisões, operações e candidatos.
+2. Revisar segurança em migração separada.
+3. Criar tabelas/índices/RLS de sincronização.
+4. Implementar endpoints seguros de registro, leitura de fila, confirmação e envio de alterações/candidatos.
+5. Construir agente Windows 10/11/Server com watcher, reconciliação periódica, fila local durável, retries e logs.
+6. Integrar o sistema web no repositório central de persistência/outbox, mantendo modo local.
+7. Testar offline, reinício, duplicidade, exclusão, restauração e conflitos.
+8. Promover para main somente após validação e backup.
+
+**Status:** diagnóstico confirmado; nenhuma tabela de sincronização criada e nenhum código de produção alterado.
