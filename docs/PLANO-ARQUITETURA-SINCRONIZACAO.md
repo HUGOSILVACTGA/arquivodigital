@@ -1,0 +1,105 @@
+# Arquivo Digital — plano de arquitetura da sincronização
+
+## Objetivo
+
+Evoluir o Arquivo Digital sem danificar a versão atual, mantendo compatibilidade com Windows 10, Windows 11 e Windows Server. O administrador poderá escolher uma pasta raiz do Windows para armazenar os PDFs organizados.
+
+A sincronização deve funcionar mesmo quando o navegador estiver fechado, desde que o computador que hospeda a pasta e o serviço de sincronização estejam ligados e conectados.
+
+## Estado atual observado no index.html
+
+- Os documentos e PDFs são armazenados principalmente no IndexedDB `arquivo-docs-v1`.
+- Os usuários, permissões e auditoria locais ficam no IndexedDB `arquivo-digital-auth-v1`.
+- O acesso a pastas físicas usa File System Access API (`showDirectoryPicker`), que depende do navegador, de autorização do usuário e da sessão aberta.
+- As ações de arquivar, restaurar e excluir atualizam o banco local; algumas também copiam ou removem arquivos quando a pasta do navegador está autorizada.
+- Portanto, o mecanismo atual não é um serviço de sincronização permanente e não detecta de forma confiável alterações externas feitas nas pastas enquanto o navegador está fechado.
+
+## Arquitetura proposta
+
+### 1. Aplicação web
+
+- Continua sendo a interface de trabalho dos usuários.
+- Usa Supabase Auth, banco PostgreSQL, RLS e Storage privado para o modo multiusuário.
+- Registra operações de arquivo e pasta em uma fila persistente no banco.
+- Mostra estado de sincronização: aguardando, em andamento, sincronizado, conflito ou erro.
+- Não recebe credenciais administrativas do Supabase nem tenta acessar diretamente o disco do servidor.
+
+### 2. Agente Windows universal
+
+- Serviço em segundo plano, implementado como .NET Worker Service, distribuído preferencialmente como executável autocontido para reduzir dependências na instalação.
+- Compatível com Windows 10, Windows 11 e Windows Server dentro dos requisitos mínimos da versão do .NET escolhida.
+- Instalado e configurado uma vez por computador que hospede uma pasta sincronizada.
+- O administrador seleciona a pasta raiz, por exemplo `D:\Arquivo Digital`, e pode cadastrar mais de uma raiz se o projeto exigir.
+- Usa FileSystemWatcher para resposta rápida e varreduras periódicas para reconciliação, pois eventos do sistema de arquivos podem ser perdidos ou agrupados.
+- Comunica-se com a nuvem por HTTPS de saída; não exige abrir uma porta pública no Windows.
+- Mantém fila local persistente para continuar após queda de internet ou reinicialização.
+- Reporta execução e resultado de cada operação; não marca como sincronizado antes de conferir o resultado no disco.
+
+### 3. Banco e Storage
+
+Entidades adicionais a projetar, sem executar SQL ainda:
+
+- `sync_devices`: identidade, estado, versão e última comunicação de cada agente.
+- `sync_roots`: pastas raiz configuradas e seus dispositivos.
+- `sync_operations`: fila durável de comandos com identificador idempotente, ação, documento, origem, destino, revisão e tentativas.
+- `sync_file_manifest`: relação entre documento, dispositivo, raiz, caminho relativo, tamanho, SHA-256 e última revisão sincronizada.
+- `sync_conflicts`: divergências detectadas, versões envolvidas e estado de resolução.
+
+Os PDFs ficam no bucket privado do Supabase Storage. O banco guarda metadados, hashes e referências; o agente transfere os binários diretamente entre Storage e disco, sem trafegar PDF dentro de linhas do PostgreSQL.
+
+## Fluxo de sincronização
+
+### Ação iniciada no Arquivo Digital
+
+1. A aplicação valida a permissão do usuário e grava a alteração de metadados e uma operação de sincronização durável.
+2. O agente recebe a operação por Supabase Realtime quando disponível e também consulta a fila periodicamente como mecanismo de recuperação.
+3. O agente valida o dispositivo, a raiz e a revisão esperada.
+4. Executa a cópia, criação de pasta, renomeação, movimentação ou envio à lixeira de forma segura.
+5. Confere existência, tamanho e SHA-256 quando aplicável.
+6. Registra confirmação ou erro. A interface só apresenta sincronização concluída depois da confirmação.
+
+### Alteração feita diretamente no Windows
+
+1. O agente detecta evento do FileSystemWatcher.
+2. Agrupa eventos transitórios e verifica se o arquivo terminou de ser gravado.
+3. Calcula SHA-256 e compara com o manifesto conhecido.
+4. Identifica adição, alteração, renomeação, movimentação ou exclusão.
+5. Envia o novo conteúdo ao Storage quando necessário e atualiza os metadados/manifesto por operação autorizada.
+6. Se não conseguir identificar o documento com segurança, envia para uma área de revisão/conflito em vez de sobrescrever ou apagar dados.
+
+## Regras de segurança e integridade
+
+- Nunca colocar `service_role` ou segredo administrativo no HTML, navegador ou instalador distribuído.
+- A identidade do agente deve ser própria, revogável e limitada ao dispositivo/raízes autorizados; operações privilegiadas serão mediadas por endpoint seguro (por exemplo, Supabase Edge Function) com validação explícita.
+- RLS continua sendo aplicada para usuários humanos. O agente não deve simular um usuário administrador.
+- Toda operação terá ID idempotente, revisão esperada, tentativas, timestamps e resultado.
+- Não usar nome do arquivo como identidade. A associação é feita por UUID do documento e manifesto.
+- SHA-256 e tamanho são usados para detectar conteúdo diferente; hashes iguais não autorizam apagar registros duplicados.
+- Conflitos entre alterações simultâneas preservam ambas as versões e exigem resolução explícita.
+- Exclusão comum significa mover para a lixeira/tombstone. Exclusão física só ocorre por política explícita e auditada.
+- A primeira vinculação de uma pasta existente será precedida por inventário e prévia; nunca executar uma importação ou espelhamento destrutivo automaticamente.
+- Eventos do FileSystemWatcher não são garantia de entrega; varreduras de reconciliação com manifesto são obrigatórias.
+- A sincronização é de baixa latência (normalmente segundos), não uma promessa de tempo instantâneo absoluto. Quedas de rede e arquivos em uso podem atrasar a conclusão.
+
+## Etapas de implementação
+
+1. **Preservação e inventário:** manter `main` intacta; desenvolver somente na branch `desenvolvimento-sincronizacao`; mapear ações e modelo de dados atuais.
+2. **Correções de segurança Supabase:** revisar RLS, permissões, identidade do usuário e fluxo de bootstrap antes de habilitar escrita multiusuário.
+3. **Modelo de sincronização:** desenhar e revisar SQL de dispositivos, raízes, fila, manifesto e conflitos; só executar após aprovação e backup.
+4. **Agente Windows:** criar serviço, configuração de pasta, identidade do dispositivo, fila local, monitoramento e reconciliação.
+5. **Integração web:** adaptar operações existentes para criar comandos e exibir estados, preservando o modo local durante a transição.
+6. **Migração/importação:** importar backups com prévia, deduplicação segura e preservação de arquivados, pendentes, lixeira, histórico, usuários e aprendizado.
+7. **Testes:** validar múltiplos PCs, perda de internet, reinício, arquivo em uso, renomeação externa, alteração simultânea, permissões, duplicados e restauração.
+8. **Publicação:** somente após testes e aprovação, preparar merge para `main` e plano de retorno.
+
+## Decisões ainda abertas
+
+- Política para arquivos novos colocados diretamente na pasta: importar automaticamente para uma área de entrada ou exigir confirmação.
+- Política de nomes/pastas físicos e como mapear pastas existentes para o catálogo do sistema.
+- Se uma raiz será compartilhada por vários PCs via rede ou se cada PC terá uma cópia local.
+- Regras de retenção da lixeira e de exclusão física.
+- Versão mínima suportada do Windows/.NET, a confirmar antes de empacotar o agente.
+
+## Limite desta etapa
+
+Este documento registra o desenho proposto. Nenhuma tabela nova foi criada, nenhum SQL foi executado e nenhum comportamento do sistema foi alterado nesta etapa.
