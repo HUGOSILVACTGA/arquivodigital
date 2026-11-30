@@ -103,3 +103,17 @@ Consulta somente de leitura confirmou:
 Conclusao: usernames comuns com 2 a 30 caracteres, em minusculas, usando letras, numeros, ponto, hifen ou sublinhado, sao compativeis com a constraint atual. O provisionamento precisa normalizar/validar o username antes de criar o usuario Auth e tratar conflito de unicidade. A constraint nao valida nem comprova o formato de alias tecnico de email, nem demonstra que o Supabase Auth aceite esse alias para login por senha.
 
 Nenhuma alteracao foi aplicada ao banco; a validacao do alias continua restrita a ambiente isolado.
+
+
+### Teste isolado de alias tecnico — 2026-11-30
+
+Executado pelo usuario em projeto Supabase separado (`ArquivoDigital-Testes`), sem alterar o projeto principal:
+
+1. Criacao administrativa de usuario com email tecnico `usuario.teste@login.arquivodigital.invalid` e confirmacao automatica: aceita pelo painel.
+2. Autenticacao por senha no endpoint Auth `/auth/v1/token?grant_type=password` usando a Publishable Key: **sucesso confirmado** (`SUCESSO: LOGIN REALIZADO`).
+
+Conclusao: o Supabase Auth aceitou criar a conta com esse alias e autenticar com email+senha. Isso valida a viabilidade tecnica inicial de usar um alias sintetico como identidade interna, mantendo username como identificador apresentado ao usuario.
+
+Limites do teste: ainda nao valida o fluxo completo username -> resolucao server-side -> alias -> Auth; nao valida recuperacao/reset sem email pessoal, rotacao do alias, unicidade, desativacao, rate limit, protecao contra enumeracao, comportamento de notificacoes/envio de email ou integracao com o trigger `handle_new_auth_user()`. Esses itens continuam obrigatorios antes de qualquer uso em producao.
+
+Proximo passo: testar o provisionamento no projeto isolado com metadata `username` valido e confirmar que o trigger cria exatamente um perfil correto; em seguida desenhar a Edge Function/RPC privada de resolucao username para alias. Nenhuma credencial, token ou senha foi registrada neste relatorio.
