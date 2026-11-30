@@ -435,3 +435,27 @@ Os nomes e colunas finais serão fechados antes do SQL. O agente terá identidad
 8. Promover para main somente após validação e backup.
 
 **Status:** diagnóstico confirmado; nenhuma tabela de sincronização criada e nenhum código de produção alterado.
+
+
+## Revisao do rascunho SQL — 30/11/2026
+
+O arquivo `supabase/migrations/202611300001_sync_infrastructure_draft.sql` foi revisado e reforcado na branch de desenvolvimento. A migração continua **nao executada**.
+
+A revisao acrescentou:
+- trigger server-side para incrementar `documents.revision` em atualizacoes;
+- vinculo composto entre raiz e dispositivo no manifesto e nos candidatos, impedindo associacao cruzada;
+- validacoes de hash SHA-256, tamanho e formato relativo de caminhos;
+- leitura do manifesto, fila e conflitos condicionada ao acesso ao documento quando houver documento associado;
+- revogacao explicita de escrita direta por `anon` e `authenticated` nas tabelas de sincronizacao;
+- leitura autenticada somente sob RLS; operacoes de escrita ficam reservadas a API/RPC server-side.
+
+Validacao estatica realizada no arquivo salvo:
+- uma transacao `BEGIN/COMMIT`;
+- cada uma das seis tabelas aparece uma unica vez;
+- trigger de revisao presente;
+- FKs compostas de raiz/dispositivo presentes;
+- estados de aprovacao de candidatos presentes;
+- policies verificam acesso a documentos;
+- nenhum comando altera Storage nesta etapa.
+
+**Limite da validacao:** isso e uma verificacao estatica do texto, nao substitui executar em banco de desenvolvimento isolado. A migracao ainda precisa de teste real de sintaxe, grants herdados/default privileges, RLS e comportamento dos triggers antes de ser aplicada no projeto Supabase existente.
