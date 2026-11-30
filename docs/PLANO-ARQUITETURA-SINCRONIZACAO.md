@@ -152,3 +152,47 @@ Análise da versão de desenvolvimento de `index.html` (5.849 linhas; leitura di
 
 ### Próxima etapa técnica
 Concluir o mapeamento dos campos documentais e de todos os pontos de mutação antes de propor migração. Em seguida, definir contrato de operações e manifesto de arquivos, com migração preservando integralmente cada registro e seu estado; só depois iniciar alterações de código na branch de desenvolvimento.
+
+
+## Inventário funcional — campos e pontos de mutação
+
+### Campos observados no objeto documental local
+
+A criação inicial em `addFiles` e as rotinas de edição/revisão confirmam, no mínimo, os seguintes campos:
+- Identidade e arquivo: `id`, `originalName`, `newName`, `blob`, `pdfSize`, `pdfSha256`, `size`, `diskPath`, `diskErr`.
+- Estado e datas: `status` (reading, pending, archived, trash), `addedAt`, `archivedAt`, `trashAt`, `trashFrom`, `date`, `folderDate`, `dateOrig`.
+- Classificação: `type`, `issuer`, `person`, `value`, `docNumber`, `folderName`, `subFolder`, `kbFolder`.
+- Leitura e análise: `text`, `noText`, `ocr`, `ocrError`, `readError`, `nativeQ`, `ocrReason`, `rawIssuer`, `rawPerson`, campos de confiança/revisão e metadados auxiliares.
+- O código também anexa campos dinâmicos durante OCR, revisão, aprendizado e importação. A migração deve preservar o objeto completo em JSONB `metadata`, além de mapear campos de consulta; não limitar-se a uma lista fechada nem descartar chaves futuras.
+
+### Pontos de mutação que precisam gerar operações de sincronização
+
+1. Entrada de PDF: `addFiles` cria ID local, guarda Blob, calcula SHA-256 e tamanho, extrai texto/OCR e cria estado pending.
+2. Arquivamento: `archiveIds` define nome e pastas, atualiza status, data e caminho; pode gravar PDF na pasta local.
+3. Edição/revisão: `saveEdit`, `saveArchReview`, `fixSaveDate`, alterações diretas na fila/revisão, reaplicação de aprendizado e releitura podem mudar metadados e caminho derivado.
+4. Lixeira/restauração: `deleteIds` muda status para trash e guarda `trashFrom`; `restoreTrash` restaura o status anterior.
+5. Exclusão definitiva/reset: `purgeIds`, `resetAll` e `hardReset` removem dados e, dependendo da opção/permissão, PDFs físicos ou o banco local.
+6. Pasta física: seleção/troca de raiz, gravação, remoção, varredura de pastas, exclusão de pasta vazia e sincronização manual.
+7. Importação/restauração: ZIP `bkImportFile` e restauração da pasta `sxRestore` inserem documentos, PDFs, textos, aprendizado e configurações.
+8. Dados auxiliares: catálogos de tipos, pastas, empresas; usuários, perfis, permissões, auditoria e histórico; regras/modelos de aprendizado; configurações e agendamento de backup.
+
+### Fragilidades do código atual que afetam a integração
+
+- `dbPut` e `dbDel` resolvem suas Promises mesmo quando há erro de IndexedDB; não são confirmação confiável de persistência. `dbPutConfirmed` é mais segura, mas hoje é usada em alguns fluxos, não em todas as edições.
+- Algumas alterações de campos são salvas por debounce chamando `dbPut`; outras por `dbPutConfirmed`. Para sincronização confiável, será necessário um repositório central de gravação que confirme transações e gere uma operação/outbox após a persistência.
+- O wrapper de auditoria envolve ações principais, mas não captura de forma uniforme cada alteração direta, catálogo, configuração ou operação de disco. Auditoria e sincronização não podem depender apenas desses wrappers.
+- `diskPath` é um caminho físico local e não deve ser tratado como caminho universal na nuvem. O identificador central deve ser o documento; cada dispositivo mantém seu próprio caminho relativo no manifesto.
+- A exclusão definitiva atual remove o registro local e pode remover o PDF. Na nuvem, a operação deverá primeiro criar tombstone/solicitação auditada e aplicar retenção/propagação segura antes de qualquer remoção física.
+- O reset local não pode virar comando global por padrão. Reset de um navegador/dispositivo deve limpar apenas o cache/estado local após confirmação e nunca apagar os dados centrais ou pastas compartilhadas implicitamente.
+- A varredura `histScan` é um recurso separado de indexação/pesquisa: percorre PDFs, compara caminho, tamanho e mtime e indexa texto; não é o agente de sincronização e não importa documentos para o cadastro principal.
+
+### Contrato técnico decorrente
+
+A integração deverá interceptar alterações num único nível de repositório/serviço, e não espalhar chamadas de sincronização por cada botão. Cada alteração persistida deve produzir uma operação idempotente com:
+- ID de operação e ID estável do documento;
+- dispositivo/origem, revisão anterior e revisão nova;
+- tipo de ação (create/update/move/archive/trash/restore/delete);
+- snapshot/patch de metadados e referência do binário/hash quando aplicável;
+- estado da fila, tentativas, erro e timestamps.
+
+As operações físicas são aplicadas pelo agente Windows a partir da fila confirmada na nuvem. O agente registra o resultado e o manifesto local. Ações simultâneas ou versões divergentes criam conflito e preservam as cópias, em vez de sobrescrever silenciosamente.
