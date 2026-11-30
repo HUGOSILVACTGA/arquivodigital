@@ -103,3 +103,19 @@ Os PDFs ficam no bucket privado do Supabase Storage. O banco guarda metadados, h
 ## Limite desta etapa
 
 Este documento registra o desenho proposto. Nenhuma tabela nova foi criada, nenhum SQL foi executado e nenhum comportamento do sistema foi alterado nesta etapa.
+
+
+## Decisão confirmada — arquivos externos detectados no disco
+
+Em 30/11/2026, foi confirmada a regra de que arquivos colocados diretamente na pasta sincronizada do Windows **não entram automaticamente** no cadastro do Arquivo Digital.
+
+Comportamento obrigatório do agente:
+1. Detectar arquivos novos ou alterados por meio do monitoramento do diretório e da reconciliação periódica.
+2. Registrar esses itens numa área própria da aplicação, denominada **“Arquivos aguardando importação”**.
+3. Exibir informações suficientes para revisão (nome, caminho relativo, tamanho, data e, quando calculado, hash).
+4. Verificar candidatos a duplicidade antes de permitir a importação, sem apagar nem descartar automaticamente arquivos ou registros.
+5. Aguardar uma ação explícita do usuário para importar cada item ou um conjunto selecionado.
+6. Só após a confirmação, criar o registro documental e transferir o PDF para o armazenamento gerenciado, mantendo trilha de auditoria.
+7. Se o arquivo for alterado enquanto aguarda revisão, atualizar sua identificação e exigir nova validação antes da importação.
+
+Arquivos externos detectados devem permanecer intactos na pasta física enquanto aguardam decisão. Falhas, duplicidades potenciais e conflitos devem ser apresentados sem sobrescrita silenciosa.
