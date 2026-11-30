@@ -119,3 +119,36 @@ Comportamento obrigatório do agente:
 7. Se o arquivo for alterado enquanto aguarda revisão, atualizar sua identificação e exigir nova validação antes da importação.
 
 Arquivos externos detectados devem permanecer intactos na pasta física enquanto aguardam decisão. Falhas, duplicidades potenciais e conflitos devem ser apresentados sem sobrescrita silenciosa.
+
+
+## Inventário funcional do sistema atual — primeira passagem
+
+Análise da versão de desenvolvimento de `index.html` (5.849 linhas; leitura direcionada das rotinas de documentos, disco, backup, pastas e autenticação).
+
+### Armazenamento e backup local
+- Documentos e PDFs ficam no IndexedDB `arquivo-docs-v1`, stores `docs` e `meta`. O objeto documental contém o Blob PDF e metadados; a gravação confirmada verifica tamanho e, quando disponível, SHA-256/conteúdo.
+- Usuários, permissões, catálogos, auditoria e histórico ficam em outro IndexedDB, `arquivo-digital-auth-v1`.
+- O ZIP `arquivo-digital-backup-v1` exporta registros documentais, PDFs, textos, regras/modelos de aprendizado, configurações e snapshot de usuários/histórico/auditoria quando disponível.
+- A importação atual do ZIP evita registros com o mesmo ID local, preserva os campos recebidos via cópia do objeto e mantém os estados archived/trash/pending. A deduplicação atual não é suficiente para identificar o mesmo documento quando IDs de origem diferem; a futura importação central deverá usar fingerprint/hash como candidatos, sem descartar registros automaticamente.
+- Há também um backup lógico em `_DADOS_DO_SISTEMA/banco-local.json`, com metadados documentais e metadados do IndexedDB (sem os Blobs PDF e sem handles de diretórios); PDFs permanecem na árvore física e textos em arquivos separados.
+
+### Operações que afetam arquivos e pastas físicas
+- `writeDoc`: cria diretórios derivados do caminho documental e grava o PDF; escolhe nome alternativo se houver colisão.
+- `verifyDocOnDisk`: verifica tamanho e SHA-256/conteúdo.
+- `removeFromDisk`: remove o PDF e tenta remover diretórios vazios ascendentes.
+- Arquivar pode gravar/conferir o PDF e então alterar o status do documento.
+- Enviar à lixeira altera o estado no banco local, mas mantém o PDF físico; restaurar altera o estado de volta.
+- Excluir definitivamente tenta remover o PDF físico e só depois remove o registro local; pode permanecer na lixeira se a remoção física falhar.
+- Edição de campos que afetam pasta/nome invalida o caminho físico anterior; a gravação na nova estrutura depende de ação posterior de sincronização/arquivamento.
+- Exclusão de pasta só permite diretório vazio e executa remoção física; catálogos de pastas/tipos/empresas são mantidos separadamente no banco de autenticação.
+- A ferramenta “Sincronizar com o computador” é uma reconciliação manual: verifica documentos arquivados conhecidos e grava os PDFs que faltam após confirmação. Não percorre a árvore inteira para descobrir arquivos novos e não acompanha mudanças externas continuamente.
+
+### Limitações confirmadas
+- O código usa File System Access API do navegador e handles persistidos no IndexedDB; permissões podem exigir nova autorização.
+- Não existe serviço Windows, watcher contínuo, fila de comandos na nuvem ou reconciliação em segundo plano quando o navegador está fechado.
+- O sistema atual não oferece um fluxo para arquivos externos aguardando aprovação; a decisão confirmada acima deve ser implementada no novo agente e na interface.
+- A árvore física atual é derivada de regras de caminho (letra/nome/subpasta/ano/mês/dia), e não há ainda um contrato central de movimentação/renomeação/exclusão compartilhado entre vários dispositivos.
+- Operações de reset local e exclusão definitiva são destrutivas; na arquitetura nova devem virar operações auditadas, com tombstone/retenção e confirmação, sem apagar silenciosamente cópias de outros dispositivos.
+
+### Próxima etapa técnica
+Concluir o mapeamento dos campos documentais e de todos os pontos de mutação antes de propor migração. Em seguida, definir contrato de operações e manifesto de arquivos, com migração preservando integralmente cada registro e seu estado; só depois iniciar alterações de código na branch de desenvolvimento.
