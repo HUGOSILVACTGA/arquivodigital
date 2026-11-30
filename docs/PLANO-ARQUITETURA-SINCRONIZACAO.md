@@ -196,3 +196,149 @@ A integração deverá interceptar alterações num único nível de repositóri
 - estado da fila, tentativas, erro e timestamps.
 
 As operações físicas são aplicadas pelo agente Windows a partir da fila confirmada na nuvem. O agente registra o resultado e o manifesto local. Ações simultâneas ou versões divergentes criam conflito e preservam as cópias, em vez de sobrescrever silenciosamente.
+
+
+## Análise de aderência do Supabase e modelo complementar — 30/11/2026
+
+### 1. O que o schema atual já cobre
+
+O schema existente oferece uma base útil e deve ser reaproveitado:
+- `documents`: cadastro central, status, classificação, datas, hash, tamanho, texto extraído e `metadata jsonb`.
+- `profiles`: perfil vinculado ao Supabase Auth, com username, nome, função, ativo e permissões.
+- `document_types`, `folder_catalog`, `companies`: catálogos.
+- `app_groups`, `group_members`, `document_group_access`: grupos e acesso por documento.
+- `document_history`, `activity_history`, `audit_events`: histórico e auditoria.
+- `learning_rules`, `learning_models`: aprendizado.
+- `backup_imports`, `backup_import_items`: trilha de importação de backups.
+- Storage privado `arquivo-documentos`: PDFs organizados por UUID do documento.
+
+### 2. Mapeamento inicial do documento local para a nuvem
+
+| Campo local | Campo central / destino |
+|---|---|
+| `id` | `legacy_id` + `source_instance_id`; o UUID central será `documents.id` |
+| `originalName` | `original_name` |
+| `newName` | `new_name` |
+| `status` | `status`; normalizar o estado transitório `reading` antes da gravação central |
+| `type` | `doc_type` |
+| `person` | `person` |
+| `issuer` | `issuer` |
+| `date` | `document_date` |
+| `value` | `amount` |
+| `docNumber` | `document_number` |
+| `folderName` | `folder_name` |
+| `subFolder` | `sub_folder` |
+| `trashFrom` | `trash_from` |
+| `archivedAt` | `archived_at` |
+| `trashAt` | `trash_at` |
+| `addedAt` | `added_at` |
+| `pdfSha256` | `pdf_sha256` |
+| `pdfSize` / `size` | `pdf_size` |
+| `text` | `extracted_text` |
+| campos auxiliares e futuros | preservar no `metadata jsonb` |
+
+Regras do mapeamento:
+- O ID local não deve ser convertido diretamente em UUID nem descartado. Deve ser preservado como identificador legado, associado à instalação de origem.
+- O UUID central passa a ser a identidade compartilhada do documento.
+- O Blob PDF não entra no JSONB. Ele é enviado ao Storage privado.
+- `diskPath`, handles do navegador e caminhos absolutos não entram nos metadados globais. O caminho relativo de cada cópia física pertence ao manifesto do dispositivo.
+- Antes de compor `metadata`, remover Blob, handles, referências transitórias do navegador e segredos. Preservar os demais campos dinâmicos sem perda.
+- Hashes iguais são candidatos a reaproveitamento do mesmo conteúdo binário, nunca motivo para eliminar registros documentais distintos.
+- O estado local `reading` é transitório e precisa terminar como pendente ou erro revisável antes de criar um documento central.
+
+### 3. Estruturas que faltam para a sincronização
+
+As tabelas abaixo são propostas de desenho; ainda não foram criadas nem há SQL executado para elas.
+
+#### `sync_devices`
+Representa cada computador/instalação que executa o agente Windows.
+Campos conceituais:
+- `id uuid` — identidade do dispositivo.
+- `owner_user_id uuid` — usuário que cadastrou/gerencia o dispositivo.
+- `device_key_hash` — hash de credencial revogável; nunca armazenar segredo em texto puro.
+- `device_name`, `os_name`, `os_version`, `agent_version`.
+- `status` — pending, active, revoked, offline ou error.
+- `last_seen_at`, `created_at`, `updated_at`.
+
+#### `sync_roots`
+Representa cada raiz física autorizada em um dispositivo.
+Campos conceituais:
+- `id uuid`, `device_id uuid`.
+- `root_label` — nome amigável escolhido pelo administrador.
+- `root_fingerprint` — identificador estável da raiz no dispositivo.
+- `enabled`, `status`, timestamps.
+- Não publicar o caminho absoluto do Windows para todos os usuários. O caminho absoluto deve permanecer na configuração local protegida do agente; no servidor, guardar somente o identificador/descrição estritamente necessários.
+
+#### `sync_operations`
+Fila durável de comandos e eventos de sincronização.
+Campos conceituais:
+- `id uuid` — ID idempotente da operação.
+- `origin_device_id uuid`, `target_device_id uuid` opcional.
+- `entity_type`, `document_id uuid`, `operation_type`.
+- `idempotency_key text` com unicidade adequada.
+- `base_revision bigint`, `target_revision bigint`.
+- `payload jsonb` — snapshot/patch validado, sem binário.
+- `file_sha256 text`, `storage_path text` quando aplicável.
+- `status` — pending, processing, completed, error, cancelled.
+- `attempts integer`, `next_attempt_at`, `last_error`, `created_at`, `processed_at`.
+- A retirada da fila deve usar claim atômico/lease para impedir que dois agentes executem o mesmo comando simultaneamente. A confirmação também deve ser idempotente.
+
+#### `sync_file_manifest`
+Relaciona o documento central à localização física em cada dispositivo.
+Campos conceituais:
+- `id uuid`, `document_id uuid`, `device_id uuid`, `root_id uuid`.
+- `relative_path text`, `file_name text`.
+- `sha256 text`, `size bigint`, `modified_at`.
+- `document_revision bigint`, `last_synced_at`, `sync_state`.
+- Restrições devem impedir duas localizações ativas conflitantes para a mesma combinação documento/dispositivo/raiz, sem impedir cópias autorizadas em dispositivos diferentes.
+
+#### `sync_conflicts`
+Preserva divergências que exigem decisão.
+Campos conceituais:
+- `id uuid`, `document_id uuid`, `operation_id uuid`, `device_id uuid`.
+- `conflict_type`, `local_snapshot jsonb`, `cloud_snapshot jsonb`.
+- Referências/hash das versões binárias quando houver.
+- `status` — open, resolved, dismissed.
+- `resolution`, `resolved_by`, `created_at`, `resolved_at`.
+- Resolver conflito nunca deve apagar automaticamente a versão preterida; manter versão recuperável e histórico.
+
+#### `pending_file_candidates`
+Área de entrada para arquivos encontrados diretamente no Windows.
+Campos conceituais:
+- `id uuid`, `device_id uuid`, `root_id uuid`.
+- `relative_path text`, `file_name text`, `size bigint`, `modified_at`, `sha256 text`.
+- `status` — awaiting_review, duplicate_candidate, approved, imported, ignored, changed, error.
+- `duplicate_document_id uuid` opcional.
+- `detected_at`, `reviewed_by`, `reviewed_at`, `error_message`.
+- O agente registra o candidato, mas não cria o documento oficial nem o remove do disco até aprovação explícita.
+
+### 4. Revisões e consistência
+
+- Adicionar uma revisão monotônica ao documento central (por exemplo, `revision bigint not null default 1`) e atualizá-la de forma transacional a cada mudança sincronizável.
+- A aplicação cria a alteração central e a operação de saída na mesma transação lógica/servidora. Não depender de uma chamada separada do browser que possa falhar depois de salvar o documento.
+- Cada agente reivindica operações por lease, executa localmente e confirma o resultado. Expiração do lease permite retentativa após queda do computador.
+- O agente mantém uma fila local durável e um journal de operações aplicadas para não interpretar sua própria gravação como uma nova alteração externa.
+- FileSystemWatcher acelera a detecção; a varredura periódica com SHA-256/manifesto reconcilia eventos perdidos.
+- Para arquivos externos novos, o agente só registra candidato. Para arquivos já gerenciados, mudanças inesperadas devem ir para conflito ou fluxo de revisão, não sobrescrever o Storage sem validação.
+- Exclusão e renomeação são operações explícitas versionadas. Exclusão lógica/tombstone precede retenção e qualquer remoção física.
+- O agente só marca uma operação como concluída após confirmar o resultado no disco e atualizar o manifesto.
+
+### 5. Segurança: pontos do schema atual que precisam de revisão antes da escrita multiusuário
+
+A configuração observada ainda não deve ser considerada pronta para produção:
+1. A policy de UPDATE de `documents` tem `WITH CHECK` limitado a usuário ativo; precisa validar também as permissões e a autorização sobre o documento/novo estado.
+2. Inserções em históricos permitem revisar se o usuário autenticado pode informar livremente `actor_user_id` ou registrar evento em nome de outro usuário. A identidade do ator deve ser derivada de `auth.uid()` no servidor.
+3. A policy de INSERT de documentos precisa definir autoria e escopo: usuário comum não deve inserir com `created_by` de outra pessoa.
+4. A policy de INSERT do Storage depende de `can_access_document`, que por sua vez exige visualizar. Isso pode bloquear um usuário com permissão de importar, mas sem visualizar. A regra deve ser alinhada ao modelo de permissões sem abrir leitura indevida.
+5. O cadastro de perfil não possui fluxo de INSERT direto; criar usuário precisa ser uma operação administrativa segura, com Auth e profile coordenados.
+6. O login atual é username + senha. Supabase Auth não deve ser chamado do browser com um email inventado nem exigir email real. A resolução username → identidade Auth precisa ocorrer em endpoint seguro, com rate limit, resposta genérica e sem revelar se o usuário existe.
+7. Definir se documentos sem grupo são visíveis a todo usuário ativo com permissão `visualizar` (comportamento atual observado) ou se cada documento deverá pertencer a pelo menos um grupo.
+8. Revisar privilégios padrão de novas tabelas e policies RLS; habilitar RLS não cria policies automaticamente. Novas tabelas devem nascer com privilégios mínimos.
+
+### 6. Decisões preservadas
+
+- O modo local continua disponível e não depende da nuvem para abrir dados locais.
+- Arquivos novos detectados no disco aguardam aprovação explícita.
+- O agente Windows não recebe `service_role`; credenciais administrativas permanecem apenas em ambiente server-side.
+- Nenhuma tabela nova, alteração de policy ou migração de dados foi executada nesta etapa.
+- Nenhuma alteração foi feita em `main`; este plano pertence à branch de desenvolvimento.
