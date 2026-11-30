@@ -129,3 +129,26 @@ No projeto isolado `ArquivoDigital-Testes`:
 Conclusao: o trigger criou automaticamente um perfil correspondente ao novo usuario Auth. Como o painel nao ofereceu campo de User Metadata e nenhum metadata foi fornecido, o username veio do trecho anterior a @ do alias tecnico, conforme o fallback ja existente na funcao. Este teste confirma o fallback e a criacao do perfil; ainda nao comprova o caminho com `raw_user_meta_data.username` explicitamente preenchido.
 
 Proximo passo: validar o fluxo completo de login usando username como entrada, com resolucao do alias no servidor, e definir o provisionamento de novas contas com username validado. Continuam pendentes recuperacao/rotacao de senha sem email pessoal, rate limit, protecao contra enumeracao, desativacao e testes de conflito/duplicidade.
+
+
+### Teste de login por username via Edge Function — 2026-11-30
+
+No projeto isolado `ArquivoDigital-Testes`, foi publicada e testada uma Edge Function com slug `smooth-responder` (o nome exibido no endpoint; diferente do nome inicialmente planejado `login-username`).
+
+Resultado do teste pelo painel **Invoke function**:
+- Método: POST.
+- Entrada: username `hugo.teste` e senha de teste.
+- Resposta: `success: true`.
+- A resposta incluiu sessão Auth válida e o objeto de usuário com UUID e username `hugo.teste`.
+
+Conclusão: **o fluxo username -> consulta do perfil -> alias técnico -> `signInWithPassword` funcionou no ambiente isolado**. Em conjunto com os testes anteriores, isso comprova a viabilidade técnica inicial do login por username nesse projeto de teste.
+
+Limites e próximos passos obrigatórios:
+- O teste foi manual e pontual; ainda não valida integração com o `index.html`, persistência segura da sessão, refresh/expiração, logout e comportamento offline.
+- Validar CORS e chamadas do navegador, tratamento de erros, rate limit persistente e proteção contra enumeração/brute force.
+- Revisar cuidadosamente as variáveis de ambiente e o modelo de autorização da Edge Function antes de reutilizar o código.
+- Confirmar o procedimento seguro de redefinição/rotação de senha e revogação de sessões para contas com alias em domínio `.invalid`, pois recuperação por email não é utilizável nesse domínio.
+- Não registrar tokens, refresh tokens, senhas, chaves ou secrets no repositório.
+- A opção **Verify JWT with legacy secret** foi deixada OFF conforme o teste de autenticação customizada; a função deve continuar validando entrada e aplicando seus próprios controles no servidor.
+
+Este resultado é restrito ao projeto isolado `ArquivoDigital-Testes`. Não houve alteração no projeto Supabase principal nem na branch `main`. A integração em produção permanece bloqueada até concluir os itens de segurança e os testes ponta a ponta.
