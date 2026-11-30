@@ -90,3 +90,16 @@ Referencias oficiais consultadas em 2026-11-30:
 - https://supabase.com/docs/guides/auth/passwords
 
 Pendencia adicional: testar em projeto isolado se alias sintetico em dominio reservado, confirmado administrativamente e nunca usado para envio de email, pode ser criado e autenticado de forma confiavel; definir tambem recuperacao/rotacao de senha sem email pessoal. Se nao passar, reavaliar provedor/arquitetura antes de integrar.
+
+
+### Constraints de public.profiles
+
+Consulta somente de leitura confirmou:
+- `profiles_id_fkey`: `profiles.id` referencia `auth.users(id)` com `ON DELETE CASCADE`.
+- `profiles_pkey`: chave primaria em `id`.
+- `profiles_role_check`: somente `admin` e `operator`.
+- `profiles_username_format`: username deve corresponder a `^[a-z0-9._-]{2,30}$`.
+
+Conclusao: usernames comuns com 2 a 30 caracteres, em minusculas, usando letras, numeros, ponto, hifen ou sublinhado, sao compativeis com a constraint atual. O provisionamento precisa normalizar/validar o username antes de criar o usuario Auth e tratar conflito de unicidade. A constraint nao valida nem comprova o formato de alias tecnico de email, nem demonstra que o Supabase Auth aceite esse alias para login por senha.
+
+Nenhuma alteracao foi aplicada ao banco; a validacao do alias continua restrita a ambiente isolado.
