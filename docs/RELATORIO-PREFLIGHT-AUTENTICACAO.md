@@ -72,3 +72,21 @@ Nao ha contas centrais existentes a reconciliar no projeto consultado. Isso nao 
 ## Seguranca e escopo
 
 Este relatorio registra somente resultados de consultas de leitura fornecidos durante o diagnostico. Nenhuma conta, senha, funcao, tabela, policy, trigger ou configuracao foi modificada. A branch `main` e o ambiente de producao permanecem fora do escopo.
+
+### Colunas Auth relevantes
+
+Consulta somente de estrutura confirmou:
+- `auth.users.id uuid NOT NULL`
+- `auth.users.email character varying NULL`
+- `auth.users.email_confirmed_at timestamptz NULL`
+- `auth.users.raw_app_meta_data jsonb NULL`
+- `auth.users.raw_user_meta_data jsonb NULL`
+
+A coluna `email` aceitar NULL no banco nao significa que o fluxo de senha do Supabase Auth aceite username diretamente. A documentacao oficial descreve `signInWithPassword` com email+senha ou telefone+senha; nao existe credencial username nativa nesse metodo. Portanto, o alias tecnico continua sendo apenas uma hipotese a validar em projeto isolado. Nao criar contas com email nulo esperando autenticar por username.
+
+Referencias oficiais consultadas em 2026-11-30:
+- https://supabase.com/docs/reference/javascript/auth-signinwithpassword
+- https://supabase.com/docs/reference/javascript/auth-admin-createuser
+- https://supabase.com/docs/guides/auth/passwords
+
+Pendencia adicional: testar em projeto isolado se alias sintetico em dominio reservado, confirmado administrativamente e nunca usado para envio de email, pode ser criado e autenticado de forma confiavel; definir tambem recuperacao/rotacao de senha sem email pessoal. Se nao passar, reavaliar provedor/arquitetura antes de integrar.
