@@ -42,6 +42,7 @@ begin
      or p_username !~ '^[a-z0-9._-]{2,30}$'
      or p_ip_hash is null
      or p_ip_hash !~ '^[0-9a-f]{64}$'
+     or p_action is null
      or p_action not in ('check', 'failure', 'success') then
     raise exception 'Parametros invalidos para controle de login.'
       using errcode = '22023';
