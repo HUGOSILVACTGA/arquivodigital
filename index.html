@@ -3744,6 +3744,64 @@ function dRow(d, snip){
       <button class="btn sm danger" data-act="del" data-id="${d.id}" type="button">Excluir</button>
     </div></div>`;
 }
+let archivePageCountTask = null;
+function animateArchiveCounters(root){
+  if(!root) return;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.querySelectorAll("[data-archive-counter][data-count-target]").forEach(el => {
+    const target = Number(el.dataset.countTarget);
+    if(!Number.isFinite(target) || el.dataset.countTarget === "") return;
+    const start = Number(String(el.textContent).replace(/[^0-9-]/g,"")) || 0;
+    if(reduceMotion || start === target){ el.textContent = target.toLocaleString("pt-BR"); return; }
+    const duration = 620, started = performance.now();
+    const tick = now => {
+      const progress = Math.min(1,(now-started)/duration);
+      const eased = 1-Math.pow(1-progress,3);
+      el.textContent = Math.round(start+(target-start)*eased).toLocaleString("pt-BR");
+      if(progress<1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+function refreshArchivePageCounts(){
+  if(archivePageCountTask) return archivePageCountTask;
+  archivePageCountTask = (async()=>{
+    const docs = archived();
+    const missing = docs.filter(d => !(Number.isInteger(d.pageCount) && d.pageCount > 0));
+    if(!missing.length) return;
+    if(typeof pdfjsLib === "undefined") return;
+    let cursor = 0, failures = 0;
+    const worker = async()=>{
+      while(cursor < missing.length){
+        const d = missing[cursor++];
+        try{
+          if(!d.blob) throw new Error("PDF indisponível");
+          const task = pdfjsLib.getDocument({data:new Uint8Array(await d.blob.arrayBuffer())});
+          const pdf = await task.promise;
+          d.pageCount = pdf.numPages;
+          try{ await pdf.destroy(); }catch(e){}
+          await dbPut(d);
+        }catch(e){
+          failures++;
+          d.pageCountError = true;
+          try{ await dbPut(d); }catch(ignore){}
+        }
+        const total = archived().reduce((sum,x)=>sum+(Number.isInteger(x.pageCount)&&x.pageCount>0?x.pageCount:0),0);
+        const counter = document.querySelector('#view.archive-modern [data-archive-counter="pages"]');
+        if(counter && state.tab==="arquivo"){
+          counter.dataset.countTarget = String(total);
+          if(cursor===missing.length){
+            const detail = counter.parentElement.querySelector("em");
+            if(detail) detail.textContent = failures ? failures+" PDF(s) não puderam ser contabilizados" : "Páginas dos documentos arquivados";
+            animateArchiveCounters(counter.parentElement);
+          }
+        }
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(3,missing.length)},worker));
+  })().finally(()=>{archivePageCountTask=null;});
+  return archivePageCountTask;
+}
 function viewArchive(){
   const arch = archived();
   if(!arch.length) return `<div class="archive-empty"><div class="archive-empty-icon">${folderSvg("archive-empty")}</div><strong>Nenhum documento arquivado ainda</strong><span>Leia PDFs na fila e clique em Renomear e arquivar. As pastas serão organizadas aqui automaticamente.</span><button class="btn primary" data-act="tab" data-v="fila" type="button">Ir para a fila</button></div>`;
@@ -3758,11 +3816,30 @@ function viewArchive(){
   const map = new Map(), direct = [];
   for(const d of list){ const p = archiveNodePath(d); if(p.length > P.length){ const k = p[P.length]; map.set(k, (map.get(k) || 0) + 1); } else direct.push(d); }
   let folders = [...map.entries()].sort((a, b) => cmp(a[0], b[0]));
-  const allFolderPaths = new Set();
-  arch.forEach(d => { const path = archiveNodePath(d); for(let i=1;i<=path.length;i++) allFolderPaths.add(path.slice(0,i).join(" / ")); });
-  const rootCount = new Set(arch.map(d => archiveNodePath(d)[0]).filter(Boolean)).size;
-  const subCount = Math.max(0, allFolderPaths.size - rootCount);
-  const countCard = (icon,label,value,detail) => `<div class="archive-stat"><span class="archive-stat-icon">${icon}</span><span class="archive-stat-copy"><small>${label}</small><strong>${value}</strong><em>${detail}</em></span></div>`;
+  // Subpastas são contadas pela estrutura real de arquivamento (pasta + subFolder)
+  // e pelo cadastro de pastas, sem depender do modo de visualização (pessoa/data/tipo).
+  const subfolderPaths = new Set();
+  const addSubfolderPath = (root, sub) => {
+    const rootName = String(root || "").trim();
+    if(!rootName) return;
+    const parts = String(sub || "").split(/[\\/]+/).map(x => x.trim()).filter(Boolean);
+    let current = nk(rootName);
+    for(const part of parts){
+      current += " / " + nk(part);
+      subfolderPaths.add(current);
+    }
+  };
+  (window.__arqCatalogs?.folders || []).forEach(f => {
+    const root = f.nome || f.name || f.folderName || f.pasta || "";
+    (Array.isArray(f.subpastas) ? f.subpastas : []).forEach(sub => {
+      addSubfolderPath(root, typeof sub === "string" ? sub : (sub?.nome || sub?.name || ""));
+    });
+  });
+  arch.forEach(d => addSubfolderPath(d.folderName, d.subFolder));
+  const subCount = subfolderPaths.size;
+  const cachedPages = arch.reduce((sum,d) => sum + (Number.isInteger(d.pageCount) && d.pageCount > 0 ? d.pageCount : 0), 0);
+  const missingPageCounts = arch.filter(d => !(Number.isInteger(d.pageCount) && d.pageCount > 0)).length;
+  const countCard = (icon,label,value,detail,key) => `<div class="archive-stat"><span class="archive-stat-icon">${icon}</span><span class="archive-stat-copy"><small>${label}</small><strong data-archive-counter="${key}" data-count-target="${typeof value === "number" ? value : ""}">${value}</strong><em>${detail}</em></span></div>`;
   const folderPath = k => [...P,k].join(" / ");
   const classCatalog = (window.__arqCatalogs&&window.__arqCatalogs.folderClasses)||[];
   const classNames = [...new Set([...classCatalog.map(c=>c.nome),...Object.values(classes).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"pt"));
@@ -3790,7 +3867,7 @@ function viewArchive(){
   const classForPath = path => classForRoot(String(path || '').split(' / ').filter(Boolean)[0] || '');
   const selectedClass = state.archiveClassFilter || "";
   const subfolderCount = k => { const prefix = folderPath(k) + " / "; const paths = new Set(); arch.forEach(d => { const p = archiveNodePath(d); const joined = p.join(" / "); if(joined.startsWith(prefix)){ const rest = joined.slice(prefix.length).split(" / "); if(rest[0]) paths.add(rest[0]); } }); return paths.size; };
-  let h = `<section class="archive-hero"><div class="archive-heading"><div class="archive-heading-icon">${folderSvg("archive-hero")}</div><div><div class="archive-eyebrow">GESTÃO DOCUMENTAL</div><h2>Documentos Arquivados</h2><p>Acesse e organize seus documentos de forma rápida e eficiente.</p></div></div><div class="archive-stats">${countCard("▤","Total de pastas",allFolderPaths.size,"Pastas e subpastas")}${countCard("▧","Total de arquivos",arch.length,"Documentos arquivados")}${countCard("⌘","Subpastas",subCount,"Dentro das pastas principais")}</div></section>`;
+  let h = `<section class="archive-hero"><div class="archive-heading"><div class="archive-heading-icon">${folderSvg("archive-hero")}</div><div><div class="archive-eyebrow">GESTÃO DOCUMENTAL</div><h2>Documentos Arquivados</h2><p>Acesse e organize seus documentos de forma rápida e eficiente.</p></div></div><div class="archive-stats">${countCard("▤","Total de páginas",missingPageCounts ? "…" : cachedPages,missingPageCounts ? "Conferindo páginas dos PDFs…" : "Páginas dos documentos arquivados","pages")}${countCard("▧","Total de arquivos",arch.length,"Documentos arquivados","files")}${countCard("⌘","Subpastas",subCount,"Pastas abaixo das pastas principais","subfolders")}</div></section>`;
   h += `<div class="archive-toolbar"><div class="seg archive-organize" role="group" aria-label="Organizar e filtrar"><button data-act="mode" data-v="pessoa" aria-pressed="${!state.archiveClassView && state.mode === "pessoa"}" type="button">Por pessoa (A–Z)</button><button data-act="mode" data-v="tipo" aria-pressed="${!state.archiveClassView && state.mode === "tipo"}" type="button">Por tipo</button><button data-act="mode" data-v="data" aria-pressed="${!state.archiveClassView && state.mode === "data"}" type="button">Por data</button><button data-act="mode" data-v="classe" aria-pressed="${!!state.archiveClassView}" type="button">Por classe</button></div><span class="archive-toolbar-spacer"></span><button class="btn sm" data-act="reread" type="button">Corrigir e unificar nomes e pastas</button><button class="btn sm" data-act="reocr" type="button">Reler com OCR (texto ruim)</button><button class="btn sm" data-act="folders-open" type="button">Gerenciar pastas</button><button class="btn sm primary" data-act="export-all" type="button">Baixar tudo em ZIP</button></div>`;
   if(P.length) h += `<nav class="crumbs archive-crumbs" aria-label="Caminho"><button data-act="nav" data-i="0" type="button">⌂ Pastas</button>` + P.map((seg, i) => i === P.length - 1 ? `<span class="sep">›</span><span class="cur">${esc(seg)}</span>` : `<span class="sep">›</span><button data-act="nav" data-i="${i + 1}" type="button">${esc(seg)}</button>`).join("") + `</nav>`;
   const folderCard = ([k,n],i) => { const path=folderPath(k), fav=!!favorites[path], subs=subfolderCount(k), cls=classForPath(path); return `<article class="archive-folder-card"><button class="archive-folder-menu" data-act="folder-set-class" data-path="${esc(path)}" type="button" title="Definir classe da pasta">⋮</button><button class="archive-folder-open" data-act="open" data-k="${esc(k)}" type="button"><span class="folder-art">${archiveFolderWindowsSvg("archive-folder-yellow-"+i)}</span><span class="fname">${esc(k)}</span>${cls?'<span class="archive-folder-class">'+esc(cls)+'</span>':''}<span class="folder-meta"><span>▤ ${n} docs</span><span class="folder-meta-divider">|</span><span>▧ ${subs} subpastas</span></span></button><button class="archive-folder-favorite" data-act="folder-favorite" data-path="${esc(path)}" aria-pressed="${fav}" type="button"><span class="star">★</span> Pasta Favorita</button></article>`; };
@@ -4237,6 +4314,10 @@ function render(){
   v.classList.toggle("has-global-page-heading", !titleBar.hidden);
   v.classList.toggle("archive-modern", state.tab === "arquivo" && !isSearch);
   v.innerHTML = isSearch ? viewSearch() : state.tab === "seguranca" ? viewSecurity() : state.tab === "pendencias" ? viewPendingTag() : state.tab === "painel" ? viewDash() : state.tab === "fila" ? viewQueue() : state.tab === "revisao" ? viewReview() : state.tab === "aprendizado" ? viewKB() : state.tab === "duplicidades" ? viewDuplicates() : state.tab === "lixeira" ? viewTrash() : viewArchive();
+  if(state.tab === "arquivo" && !isSearch){
+    animateArchiveCounters(v);
+    refreshArchivePageCounts();
+  }
   const pageKey = [state.tab, isSearch ? state.q.trim() : "", state.tab === "pendencias" ? (state.pendingTag || "") + "|" + (state.pendingTag === "dash" ? JSON.stringify(state.dashFilter || {}) : "") : ""].join("::");
   if(pageKey !== lastRenderedPageKey){
     lastRenderedPageKey = pageKey;
