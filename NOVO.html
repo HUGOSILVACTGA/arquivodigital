@@ -2555,7 +2555,7 @@ const CF_LV = {alta: {t: "Alta confiança", c: "#2C7A4B"}, media: {t: "Aguardand
 const CF_FIELD = {type: "Tipo", issuer: "Emissor", person: "Pessoa", date: "Data", value: "Valor", docNumber: "Nº do documento"};
 function confidence(d){
   const raw = String(d.text || ""), txt = nk(raw), dig = raw.replace(/\D/g, ""), has = !!raw && !d.noText, iss = [];
-  const LITE = d.type === "folha_pagamento" || d.type === "relatorio_viagem" || d.type === "lista_pensoes" || d.type === "relacao_pensao" || d.type === "fgts" || d.type === "lista_pedreiros" || d.type === "lista_comissao_premiacao" || d.type === "extrato_aplicacao"; const bad = (f, m) => iss.push({f, m}), strongIssuer = !!d.tpl || (d.kb && d.kbField === "issuer"), strongPerson = !!d.tpl && !!d.person; let t = 0;
+  const LITE = d.type === "folha_pagamento" || d.type === "relatorio_viagem" || d.type === "lista_pensoes" || d.type === "relacao_pensao" || d.type === "fgts" || d.type === "lista_pedreiros" || d.type === "lista_comissao_premiacao" || d.type === "extrato_aplicacao"; const bad = (f, m) => iss.push({f, m}), strongIssuer = !!d.tplIssuer || (d.kb && d.kbField === "issuer"), strongPerson = !!d.tplPerson; let t = 0;
   if(d.type && d.type !== "outro") t += (has && classify(raw) === d.type) || d.nfeModel || d.tpl || d.cbol ? 15 : 10; else bad("type", "tipo não identificado");
   if(!d.issuer) bad("issuer", "emissor não encontrado");
   else {
@@ -3858,8 +3858,8 @@ function learnSure(o){
   return {
     all,
     type: all || !!o.cbol || !!o.nfeModel || (has && !!o.type && o.type !== "outro" && classify(raw) === o.type),
-    issuer: !!o.issuer && (all || !!o.cbol || idOk("issuer")),
-    person: !!o.person && (all || !!o.cbol || idOk("person"))
+    issuer: !!o.issuer && (!!o.cbol || idOk("issuer") || !!o.tplIssuer),
+    person: !!o.person && (!!o.cbol || idOk("person") || !!o.tplPerson)
   };
 }
 function applyTpl(o, text, list){
@@ -3876,8 +3876,8 @@ function applyTpl(o, text, list){
   if(S.person && o.person && per && !sameEntity(per, o.person)) return null;
   if(!S.issuer) o.issuer = iss;
   if(!S.type) o.type = best.type;
-  o.tpl = best.name;
-  if(per && !S.person) o.person = per;
+  o.tpl = best.name; o.tplIssuer = true;
+  if(per && !S.person){ o.person = per; o.tplPerson = true; }
   return best;
 }
 const TE = {d: null, L: [], mode: "issuer", sel: {issuer: null, person: null}, p: null, name: ""};
