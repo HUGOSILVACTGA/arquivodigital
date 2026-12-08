@@ -1765,7 +1765,7 @@ async function readPage(w, page){
 async function ocrPdf(buf, setMsg){
   const w = await getOcr(setMsg);
   const pdf = await pdfjsLib.getDocument({data: new Uint8Array(buf)}).promise;
-  const n = Math.min(pdf.numPages, 5); let out = "", header = "";
+  const n = pdf.numPages; let out = "", header = "";
   for(let p = 1; p <= n; p++){
     setMsg(`Lendo com OCR… página ${p} de ${n}`);
     const page = await pdf.getPage(p), {data, canvas} = await readPage(w, page);
@@ -2555,19 +2555,19 @@ const CF_LV = {alta: {t: "Alta confiança", c: "#2C7A4B"}, media: {t: "Aguardand
 const CF_FIELD = {type: "Tipo", issuer: "Emissor", person: "Pessoa", date: "Data", value: "Valor", docNumber: "Nº do documento"};
 function confidence(d){
   const raw = String(d.text || ""), txt = nk(raw), dig = raw.replace(/\D/g, ""), has = !!raw && !d.noText, iss = [];
-  const LITE = d.type === "folha_pagamento" || d.type === "relatorio_viagem" || d.type === "lista_pensoes" || d.type === "relacao_pensao" || d.type === "fgts" || d.type === "lista_pedreiros" || d.type === "lista_comissao_premiacao" || d.type === "extrato_aplicacao"; const bad = (f, m) => iss.push({f, m}), strong = !!(d.tpl || d.kb); let t = 0;
+  const LITE = d.type === "folha_pagamento" || d.type === "relatorio_viagem" || d.type === "lista_pensoes" || d.type === "relacao_pensao" || d.type === "fgts" || d.type === "lista_pedreiros" || d.type === "lista_comissao_premiacao" || d.type === "extrato_aplicacao"; const bad = (f, m) => iss.push({f, m}), strongIssuer = !!d.tpl || (d.kb && d.kbField === "issuer"), strongPerson = !!d.tpl && !!d.person; let t = 0;
   if(d.type && d.type !== "outro") t += (has && classify(raw) === d.type) || d.nfeModel || d.tpl || d.cbol ? 15 : 10; else bad("type", "tipo não identificado");
   if(!d.issuer) bad("issuer", "emissor não encontrado");
   else {
     t += 8; if(wc(d.issuer) >= 2 || d.issuer.length >= 8) t += 4; else bad("issuer", "nome muito curto, pode estar incompleto");
     const id = cnpjOf(d, "issuer");
     if(id){ if(cnpjOk(id) || cpfOk(id)) t += 8; else bad("issuer", "CNPJ/CPF do emissor inválido"); }
-    else if(strong) t += 8; else { t += 2; if(has) bad("issuer", "CNPJ/CPF não localizado para confirmar o nome"); }
+    else if(strongIssuer) t += 8; else { t += 2; if(has) bad("issuer", "CNPJ/CPF não localizado para confirmar o nome"); }
   }
   if(!d.person){ if(LITE) t += 15; else bad("person", "pessoa/pagador não encontrado"); }
   else {
     let p = 9; const id = cnpjOf(d, "person");
-    if(id){ if(cnpjOk(id) || cpfOk(id)) p += 6; else bad("person", "CNPJ/CPF da pessoa inválido"); } else if(strong) p += 6; else p += 3;
+    if(id){ if(cnpjOk(id) || cpfOk(id)) p += 6; else bad("person", "CNPJ/CPF da pessoa inválido"); } else if(strongPerson) p += 6; else p += 3;
     if(d.issuer && nk(d.person) === nk(d.issuer)){ p = Math.min(p, 6); bad("person", "igual ao emissor"); }
     t += p;
   }
@@ -4418,26 +4418,23 @@ function kbCompat(d, e){
 }
 function kbHow(d, e){
   const k = nk(e.pattern), dg = e.pattern.replace(/\D/g, "");
-  if(dg.length >= 11 && dg.length >= e.pattern.replace(/\s/g, "").length - 4){
-    if(d.issuerCnpj === dg) return {how: "id", fld: "issuer"};
-    if(d.personCnpj === dg) return {how: "id", fld: "person"};
+  if(dg.length === 14 && dg.length >= e.pattern.replace(/\s/g, "").length - 4){
+    if(String(d.issuerCnpj || "").replace(/\D/g, "") === dg) return {how: "id", fld: "issuer"};
+    if(String(d.personCnpj || "").replace(/\D/g, "") === dg) return {how: "id", fld: "person"};
+    return null;
   }
-  const m = n => { n = nk(n); return n && (n === k || (k.length >= 5 && n.includes(k)) || (n.length >= 5 && k.includes(n)) || fzEq(n, k)); };
+  const m = n => { n = nk(n); return n.length >= 5 && k.length >= 5 && (n === k || fzEq(n, k)); };
   if([d.rawIssuer, d.issuer].some(m)) return {how: "id", fld: "issuer"};
   if([d.rawPerson, d.person].some(m)) return {how: "id", fld: "person"};
-  return {how: "text", fld: "issuer"};
+  return null;
 }
 function kbBad(e){ return isOwnName(e.pattern) || (e.company && isOwnName(e.company)); }
 function kbMatch(d){
-  const names = [d.rawIssuer, d.rawPerson, d.issuer, d.person].filter(Boolean).map(nk);
-  const digits = String(d.text || "").replace(/\D/g, ""), txt = d._kbtxt || (d._kbtxt = nk(String(d.text || "").slice(0, 6000)));
   for(const e of [...KB].sort((a, b) => b.pattern.length - a.pattern.length)){
-    const k = nk(e.pattern); if(!k) continue;
-    const dg = e.pattern.replace(/\D/g, "");
-    const hit = (dg.length >= 11 && dg.length >= e.pattern.replace(/\s/g, "").length - 4 && digits.includes(dg))
-      || names.some(n => n === k || (k.length >= 5 && n.includes(k)) || (n.length >= 5 && k.includes(n)) || fzEq(n, k))
-      || (k.length >= 8 && txt.includes(k));
-    if(hit && !kbBad(e) && kbCompat(d, e)) return e; /* regra de outro tipo não é aplicada */
+    if(!nk(e.pattern) || kbBad(e) || !kbCompat(d, e)) continue;
+    /* Uma regra só pode casar com o campo de origem correspondente.
+       CNPJ no rodapé ou em dados de terceiros não identifica o emissor. */
+    if(kbHow(d, e)) return e;
   }
   return null;
 }
@@ -4445,7 +4442,7 @@ function kbUndo(d){
   const u = d.kbUndo;
   if(u){ for(const f of ["issuer", "person", "type"]) if(u[f] && d[f] === u[f].set) d[f] = u[f].old; }
   if(d.kb){ d.kbFolder = ""; d.subFolder = ""; }
-  d.kbUndo = null; d.kb = ""; d.kbSkip = "";
+  d.kbUndo = null; d.kb = ""; d.kbField = ""; d.kbSkip = "";
 }
 function applyKB(d){
   kbUndo(d);
@@ -4456,7 +4453,7 @@ function applyKB(d){
   const u = {};
   if(e.company && !S[fld]){ u[fld] = {old: d[fld], set: e.company}; d[fld] = e.company; }
   if(e.type && TYPES[e.type] && !S.type && !d.cbol && d.type !== e.type){ u.type = {old: d.type, set: e.type}; d.type = e.type; }
-  d.kbUndo = u; d.kbFolder = e.folder || ""; d.subFolder = (e.sub || "").toUpperCase(); d.kb = e.id; delete d._hay;
+  d.kbUndo = u; d.kbFolder = e.folder || ""; d.subFolder = (e.sub || "").toUpperCase(); d.kb = e.id; d.kbField = fld; delete d._hay;
   return true;
 }
 function learnKB(d, quiet){
