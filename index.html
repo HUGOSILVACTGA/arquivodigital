@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arquivo Digital</title>
+<!-- Ícone da aba do navegador: identidade visual inspirada no sistema Controle de Contas Fixas -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%231f56c5'/%3E%3Cpath d='M18 15h8v13h12V15h8v34h-8V35H26v14h-8z' fill='white'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%231f56c5'/%3E%3Cpath d='M18 15h8v13h12V15h8v34h-8V35H26v14h-8z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -703,6 +706,19 @@ footer.foot{margin-top:34px}
 @media(max-width:850px){.dash-conf-layout{grid-template-columns:150px minmax(0,1fr);gap:15px}.dash-conf-stats{gap:7px}.dash-conf-stat{padding:10px 9px}}
 @media(max-width:620px){.dash-confidence-panel{padding:17px 14px}.dash-conf-head{align-items:flex-start}.dash-conf-head h3{font-size:16px}.dash-conf-layout{grid-template-columns:1fr;gap:12px}.dash-conf-score{min-height:132px}.dash-conf-stats{grid-template-columns:1fr}.dash-conf-stat{padding:11px 13px}.dash-conf-foot{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.dash-conf-progress,.dash-conf-bar span{animation:none!important}.dash-conf-progress{stroke-dasharray:var(--dash-ring-end) 283}.dash-conf-bar span{width:var(--dash-bar-width)}}
+
+/* V49 — formulário de classes de pastas: apresentação dedicada e responsiva */
+#arqAuthPanel .ap-class-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:17px 18px 15px;margin:14px 0 12px;border:1px solid #dce6f6;border-radius:13px;background:linear-gradient(135deg,#f8faff 0%,#eef4ff 100%);}
+#arqAuthPanel .ap-class-form-top{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+#arqAuthPanel .ap-class-form-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#e0eaff;color:#173b91;font-size:23px;font-weight:800}
+#arqAuthPanel .ap-class-form-top strong{display:block;color:#142d66;font-size:14px;line-height:1.3}
+#arqAuthPanel .ap-class-form-top small{display:block;margin-top:2px;color:#64748b;font-size:11.5px;line-height:1.4}
+#arqAuthPanel .ap-class-form>label{margin-top:4px;color:#34466b;font-size:12px;font-weight:700}
+#arqAuthPanel .ap-class-form>input{box-sizing:border-box;width:100%;min-height:43px;padding:10px 12px;border:1px solid #cbd8ee;border-radius:9px;background:#fff;color:#10234d;font:inherit;outline:none;transition:border-color .18s,box-shadow .18s}
+#arqAuthPanel .ap-class-form>input:focus{border-color:#24469a;box-shadow:0 0 0 3px rgba(36,70,154,.12)}
+#arqAuthPanel .ap-class-form>p{margin:0;color:#71809a;font-size:11px;line-height:1.45}
+#arqAuthPanel .ap-catalog-body .ap-class-form{max-width:680px}
+@media(max-width:650px){#arqAuthPanel .ap-class-form{padding:13px;gap:7px}}
 </style>
 <style id="adb-v16-style">
 #adbSavedPopup{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(15,23,42,.28)}
@@ -966,38 +982,435 @@ body:has(.dash-filter-panel) .kpi:hover .lnk{transform:translateX(3px)}
 @media(prefers-reduced-motion:reduce){.dash-donut-seg,.dleg .dash-type-hit{transition:none!important}}
 </style>
 
+
+<style id="archive-modern-redesign">
+#view.archive-modern{color:#17264d}
+#view.archive-modern .archive-hero{display:grid;grid-template-columns:minmax(260px,1.1fr) minmax(430px,1fr);gap:22px;align-items:center;margin:0 0 20px;padding:19px 20px;border:1px solid #dce6f7;border-radius:18px;background:linear-gradient(112deg,#fff 0%,#f7faff 58%,#edf4ff 100%);box-shadow:0 7px 24px rgba(23,40,107,.055)}
+#view.archive-modern .archive-heading{display:flex;align-items:center;gap:17px;min-width:0}
+#view.archive-modern .archive-heading-icon{display:grid;place-items:center;flex:0 0 88px;width:88px;height:88px;border-radius:19px;background:linear-gradient(145deg,#eaf2ff,#dce9ff);box-shadow:inset 0 1px 0 #fff,0 5px 14px rgba(23,40,107,.07)}
+#view.archive-modern .archive-heading-icon svg{width:78px;height:66px;filter:drop-shadow(0 5px 5px rgba(23,40,107,.2))}
+#view.archive-modern .archive-eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;color:#4168ae;margin-bottom:5px}
+#view.archive-modern .archive-heading h2{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.04em;color:#102451;margin:0 0 7px}
+#view.archive-modern .archive-heading p{margin:0;color:#52678d;font-size:13px;line-height:1.5}
+#view.archive-modern .archive-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #d9e4f7;border-radius:14px;background:rgba(255,255,255,.76);box-shadow:0 3px 12px rgba(23,40,107,.035);padding:10px 4px}
+#view.archive-modern .archive-stat{display:flex;align-items:center;gap:10px;padding:7px 11px;min-width:0}
+#view.archive-modern .archive-stat+.archive-stat{border-left:1px solid #dce5f3}
+#view.archive-modern .archive-stat-icon{display:grid;place-items:center;flex:0 0 37px;width:37px;height:37px;border-radius:12px;background:#eaf1ff;color:#174baf;font-size:21px;font-weight:700}
+#view.archive-modern .archive-stat-copy{display:flex;flex-direction:column;min-width:0;gap:1px}
+#view.archive-modern .archive-stat-copy small{font-size:10px;color:#53698f;white-space:nowrap}
+#view.archive-modern .archive-stat-copy strong{font-size:22px;line-height:1.2;color:#102451;font-weight:800;font-variant-numeric:tabular-nums}
+#view.archive-modern .archive-stat-copy em{font-size:9px;color:#7b8ba7;font-style:normal;white-space:nowrap}
+#view.archive-modern .archive-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:11px 12px;border:1px solid #e0e8f5;border-radius:13px;background:#fff;box-shadow:0 3px 12px rgba(23,40,107,.035)}
+#view.archive-modern .archive-toolbar-spacer{flex:1 1 auto}
+#view.archive-modern .archive-toolbar .btn{border-color:#d8e2f2;color:#213b70;background:#fff;min-height:34px}
+#view.archive-modern .archive-toolbar .btn:hover{border-color:#17286b;color:#17286b;background:#f5f8ff}
+#view.archive-modern .archive-toolbar .btn.primary{background:#17286b;color:#fff;border-color:#17286b}
+#view.archive-modern .archive-crumbs{margin:0 0 13px;padding:3px 2px;color:#53698f;font-size:12px}
+#view.archive-modern .archive-crumbs button{color:#3157a5}
+#view.archive-modern .archive-section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 2px 11px}
+#view.archive-modern .archive-section-head h3,#view.archive-modern .archive-documents-head h3{margin:0;color:#142852;font-size:16px;font-weight:800;letter-spacing:-.02em}
+#view.archive-modern .archive-section-head span,#view.archive-modern .archive-documents-head span{color:#71809a;font-size:11px}
+#view.archive-modern .archive-section-head>div{display:flex;flex-direction:column;gap:2px}
+#view.archive-modern .archive-section-note{font-size:11px;color:#8491a8}
+#view.archive-modern .archive-folders{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:0 0 17px}
+#view.archive-modern .archive-folder-class{display:inline-flex;align-self:center;margin:3px 0 2px;padding:3px 8px;border-radius:999px;background:#e8eefc;color:#243b78;font-size:10px;font-weight:700;letter-spacing:.02em}.archive-folder-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:218px;padding:10px 12px 12px;border:1.5px solid #d9e2f2;border-radius:13px;background:linear-gradient(145deg,#fff 0%,#f8faff 100%);box-shadow:0 3px 10px rgba(20,43,91,.045);text-align:center;overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+#view.archive-modern .archive-folder-card:hover,#view.archive-modern .archive-folder-card:focus-within{transform:translateY(-3px);border:2px solid #17286b;background:#f7f9ff;box-shadow:0 8px 20px rgba(23,40,107,.12),0 0 0 2px rgba(23,40,107,.045)}
+#view.archive-modern .archive-folder-open{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;padding:0;border:0;background:transparent;cursor:pointer;color:inherit}
+#view.archive-modern .archive-folder-menu{position:absolute;top:8px;right:8px;width:25px;height:25px;border:0;border-radius:7px;background:transparent;color:#17286b;font-size:19px;line-height:1;cursor:pointer}
+#view.archive-modern .archive-folder-menu:hover{background:#e8eefb}
+#view.archive-modern .folder-art{position:relative;z-index:1;display:grid;place-items:center;width:100%;height:105px;margin:1px 0 3px}
+#view.archive-modern .folder-art svg{width:min(100%,132px);height:100px;filter:drop-shadow(0 5px 5px rgba(106,83,27,.18));transition:transform .22s ease,filter .22s ease}
+#view.archive-modern .archive-folder-card:hover .folder-art svg{transform:translateY(-2px) scale(1.035);filter:drop-shadow(0 8px 7px rgba(106,83,27,.24))}
+#view.archive-modern .archive-folder-card .fname{position:relative;z-index:1;margin:1px 0 7px;color:#101d3b;font-size:13px;font-weight:750;line-height:1.25;overflow-wrap:anywhere}
+#view.archive-modern .folder-meta{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 8px;padding:0;border:0;color:#586781;font-size:11px;white-space:nowrap}
+#view.archive-modern .folder-meta span{display:inline-flex;align-items:center;gap:4px}
+#view.archive-modern .folder-meta .folder-meta-divider{color:#a5afc0}
+#view.archive-modern .archive-folder-favorite{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:4px 11px;border:1px solid transparent;border-radius:999px;background:#e8efff;color:#254aaf;font-size:11px;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+#view.archive-modern .archive-folder-favorite:hover{background:#dbe7ff;transform:translateY(-1px)}
+#view.archive-modern .archive-folder-favorite[aria-pressed="true"]{background:#17286b;color:#fff;border-color:#17286b;box-shadow:0 3px 9px rgba(23,40,107,.18)}
+#view.archive-modern .archive-folder-favorite .star{font-size:15px;line-height:1}
+#view.archive-modern .archive-class-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;color:#52678d;font-size:12px}
+#view.archive-modern .archive-class-filter button{border:1px solid #dce5f3;border-radius:999px;background:#fff;color:#425a83;padding:6px 11px;font:600 11px inherit;cursor:pointer}
+#view.archive-modern .archive-class-filter button[aria-pressed="true"]{background:#17286b;color:#fff;border-color:#17286b}
+#view.archive-modern .archive-flat{display:flex;align-items:center;gap:9px;padding:12px 14px;margin:0 0 15px;border:1px solid #e0e8f5;border-radius:11px;background:#fff;color:#435a82;font-size:12px}
+#view.archive-modern .archive-flat input{accent-color:#17286b}
+#view.archive-modern .archive-documents-head{display:flex;align-items:center;justify-content:space-between;margin:17px 2px 10px}
+#view.archive-modern .drow{border-color:#e0e8f4;border-radius:12px;box-shadow:0 2px 7px rgba(20,43,91,.025)}
+#view.archive-modern .archive-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:54px 20px;border:1px solid #dfe8f6;border-radius:18px;background:linear-gradient(145deg,#fff,#f3f7ff);text-align:center;color:#657895}
+#view.archive-modern .archive-empty-icon svg{width:100px;height:76px;filter:drop-shadow(0 7px 7px rgba(23,40,107,.2))}
+#view.archive-modern .archive-empty strong{font-size:18px;color:#172b55}
+#view.archive-modern .archive-empty span{max-width:460px;font-size:13px}
+@media(max-width:1050px){#view.archive-modern .archive-hero{grid-template-columns:1fr}#view.archive-modern .archive-stats{max-width:none}}
+@media(max-width:700px){#view.archive-modern .archive-hero{padding:15px;gap:15px}#view.archive-modern .archive-heading-icon{width:66px;height:66px;flex-basis:66px;border-radius:15px}#view.archive-modern .archive-heading-icon svg{width:62px;height:54px}#view.archive-modern .archive-stats{grid-template-columns:1fr}#view.archive-modern .archive-stat+.archive-stat{border-left:0;border-top:1px solid #e2eaf6}#view.archive-modern .archive-stat{padding:8px 10px}#view.archive-modern .archive-toolbar-spacer{display:none}#view.archive-modern .archive-toolbar{align-items:stretch}#view.archive-modern .archive-toolbar .seg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}#view.archive-modern .archive-toolbar .seg button{padding:8px 5px;font-size:11px}#view.archive-modern .archive-toolbar>.btn{flex:1 1 45%;white-space:normal}#view.archive-modern .archive-folders{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#view.archive-modern .archive-folder-card{min-height:196px;padding:9px}#view.archive-modern .folder-art{height:88px}#view.archive-modern .folder-art svg{height:84px}#view.archive-modern .archive-section-note{display:none}}
+@media(max-width:390px){#view.archive-modern .archive-folders{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#view.archive-modern .archive-folders .folder,#view.archive-modern .folder-art svg,#view.archive-modern .folder-meta>span:last-child{transition:none!important}}
+
+/* Organização por classe: mesmo componente segmentado dos outros filtros. */
+#view.archive-modern .archive-organize{display:flex;align-items:stretch;flex-wrap:nowrap}
+#view.archive-modern .archive-organize button{font:inherit;font-size:12px;font-weight:600;white-space:nowrap}
+#view.archive-modern .archive-class-group{margin:0 0 18px}
+#view.archive-modern .archive-class-group>h4{display:flex;align-items:center;gap:9px;margin:0 2px 10px;color:#17286b;font-size:14px;font-weight:800}
+#view.archive-modern .archive-class-group>h4 span{font-size:10px;font-weight:600;color:#7a88a2}
+#view.archive-modern .archive-class-group .archive-folders{margin-top:0}
+#view.archive-modern .archive-hero{margin-bottom:14px}
+@media(max-width:760px){#view.archive-modern .archive-toolbar .seg.archive-organize{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}#view.archive-modern .archive-organize button{font-size:10px;padding:8px 3px}}
+</style>
+
+<style>
+
+/* Cadastro de pastas: abas internas e edição em janela modal */
+#arqAuthPanel .ap-folder-tabs{display:flex;gap:7px;padding:5px;margin:0 0 13px;border:1px solid #dce4f1;border-radius:12px;background:#f2f5fb}
+#arqAuthPanel .ap-folder-tabs button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;color:#53627c;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+#arqAuthPanel .ap-folder-tabs button.active{background:#17286b;color:#fff;box-shadow:0 3px 10px rgba(23,40,107,.18)}
+#arqAuthPanel .ap-folder-modal{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;box-sizing:border-box}
+#arqAuthPanel .ap-folder-modal-backdrop{position:absolute;inset:0;background:rgba(10,20,43,.58);backdrop-filter:blur(3px)}
+#arqAuthPanel .ap-folder-modal-card{position:relative;width:min(560px,100%);max-height:min(88vh,760px);overflow:auto;background:#fff;border:1px solid #dce4f1;border-radius:18px;box-shadow:0 24px 70px rgba(8,20,50,.3);padding:22px;box-sizing:border-box;animation:apFolderModalIn .18s ease-out}
+#arqAuthPanel .ap-folder-modal-card>header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:17px;border-bottom:1px solid #e8edf5}
+#arqAuthPanel .ap-folder-modal-card>header>div{display:flex;align-items:center;gap:12px}
+#arqAuthPanel .ap-folder-modal-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#edf2ff;font-size:22px}
+#arqAuthPanel .ap-folder-modal-card h3{margin:0;color:#17286b;font-size:18px}
+#arqAuthPanel .ap-folder-modal-card header p{margin:4px 0 0;color:#71809a;font-size:12px}
+#arqAuthPanel .ap-folder-modal-close{width:34px;height:34px;border:0;border-radius:9px;background:#f1f4f8;color:#53627c;font-size:17px;cursor:pointer}
+#arqAuthPanel .ap-folder-modal-fields{display:grid;gap:15px;padding:19px 0}
+#arqAuthPanel .ap-folder-modal-fields>div{display:grid;gap:7px}
+#arqAuthPanel .ap-folder-modal-fields label{font-size:12px;font-weight:700;color:#34466b}
+#arqAuthPanel .ap-folder-modal-fields input,#arqAuthPanel .ap-folder-modal-fields select{box-sizing:border-box;width:100%;min-height:43px;padding:10px 12px;border:1px solid #cbd8ee;border-radius:9px;background:#fff;color:#10234d;font:inherit;outline:none}
+#arqAuthPanel .ap-folder-modal-fields input:focus,#arqAuthPanel .ap-folder-modal-fields select:focus{border-color:#24469a;box-shadow:0 0 0 3px rgba(36,70,154,.12)}
+#arqAuthPanel .ap-folder-modal-fields small{color:#71809a;font-size:11px;line-height:1.45}
+#arqAuthPanel .ap-folder-modal-card>footer{display:flex;justify-content:flex-end;gap:9px;padding-top:15px;border-top:1px solid #e8edf5}
+@keyframes apFolderModalIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){#arqAuthPanel .ap-folder-modal{padding:10px}#arqAuthPanel .ap-folder-modal-card{padding:16px;border-radius:14px}#arqAuthPanel .ap-folder-modal-card h3{font-size:16px}#arqAuthPanel .ap-folder-modal-card>footer{flex-wrap:wrap}#arqAuthPanel .ap-folder-modal-card>footer button{flex:1}}
+
+
+
+/* Menu lateral recolhível: modo compacto mantém os ícones e a navegação. */
+.sidebar-collapse-toggle{align-self:flex-end;display:grid;place-items:center;width:34px;height:32px;margin:-8px 2px 0 0;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(255,255,255,.09);color:#fff;font-size:25px;line-height:1;cursor:pointer;transition:background .18s,transform .2s}
+.sidebar-collapse-toggle:hover{background:rgba(255,255,255,.18)}
+.appbar.is-collapsed{width:78px}
+.appbar.is-collapsed .appin{padding-left:10px;padding-right:10px;gap:12px}
+.appbar.is-collapsed .brand{justify-content:center;padding:4px 0 12px;border-bottom:0}
+.appbar.is-collapsed .brandlogo{width:48px;height:48px;flex-basis:48px}
+.appbar.is-collapsed .bt,.appbar.is-collapsed .tab:not([data-icon-label]),.appbar.is-collapsed .side-label,.appbar.is-collapsed .side-action>span:not(.side-emoji),.appbar.is-collapsed #arqAuthToolbar .at-user,.appbar.is-collapsed #arqAuthToolbar .admin-label,.appbar.is-collapsed #arqAuthToolbar .side-footnote{display:none!important}
+.appbar.is-collapsed .tabs{gap:7px}
+.appbar.is-collapsed .tab{justify-content:center;min-height:46px;padding:8px 4px;font-size:0}
+.appbar.is-collapsed .tab::before{display:block;width:auto;flex:0 0 auto;font-size:20px}
+.appbar.is-collapsed .side-action{justify-content:center;gap:0;min-height:44px;padding:8px 4px}
+.appbar.is-collapsed .side-emoji{width:auto;flex:0 0 auto;font-size:20px}
+.appbar.is-collapsed .count{display:none}
+.appbar.is-collapsed .archive-nav-group .side-action,.appbar.is-collapsed .catalog-nav-group>.side-action{justify-content:center}
+.appbar.is-collapsed #archivesSubmenu,.appbar.is-collapsed #settingsSubmenu,.appbar.is-collapsed #cadastrosSubmenu{margin:0;padding:4px 0;border:0}
+.appbar.is-collapsed #arqAuthToolbar{align-items:center}
+.appbar.is-collapsed #arqAuthToolbar button{justify-content:center;gap:0;padding:10px 4px;font-size:0}
+.appbar.is-collapsed #arqAuthToolbar button span{width:auto;flex:0 0 auto;font-size:19px}
+.appbar.is-collapsed .search{display:none}
+.appbar.is-collapsed .sidebar-collapse-toggle{align-self:center;margin:0}
+.appbar.is-collapsed .sidebar-collapse-toggle span{transform:rotate(180deg)}
+body.sidebar-is-collapsed .wrap{margin-left:78px}
+@media(max-width:900px) and (min-width:641px){.appbar.is-collapsed{width:78px}body.sidebar-is-collapsed .wrap{margin-left:78px}}
+@media(max-width:640px){.sidebar-collapse-toggle{display:none!important}.appbar.is-collapsed{width:100%}body.sidebar-is-collapsed .wrap{margin-left:0}.appbar.is-collapsed .bt,.appbar.is-collapsed .tab,.appbar.is-collapsed .side-action>span:not(.side-emoji),.appbar.is-collapsed .side-label{display:initial!important}.appbar.is-collapsed .tab{font-size:12px;justify-content:flex-start}.appbar.is-collapsed .side-action{justify-content:flex-start}.appbar.is-collapsed .search{display:block}}
+</style>
+
+<style id="sidebar-submenu-layout-v7">
+/* Refinamento da navegação lateral: menus e submenus alinhados nos dois modos */
+.appbar,.appbar *{box-sizing:border-box}
+.appbar{transition:width .22s ease}
+.appbar .appin{min-width:0}
+.appbar .tabs,.appbar .archive-nav-group,.appbar .side-extra,
+.appbar #arqAuthToolbar,.appbar .catalog-nav-group{min-width:0;width:100%}
+.appbar .archive-nav-group,.appbar .catalog-nav-group{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.appbar .tab,.appbar .side-action,#arqAuthToolbar button{min-width:0;max-width:100%;white-space:normal;line-height:1.3}
+.appbar .tab>span,.appbar .side-action>span,#arqAuthToolbar button>span{min-width:0}
+.appbar .side-action>span:not(.side-emoji):not(.side-chevron):not(.count){flex:1 1 auto;overflow-wrap:anywhere}
+.appbar .side-action .side-chevron{flex:0 0 auto;margin-left:auto}
+.appbar .side-action .count{flex:0 0 auto;margin-left:auto}
+.appbar .settings-submenu,.appbar #archivesSubmenu,.appbar #cadastrosSubmenu{
+  width:calc(100% - 18px);min-width:0;margin:2px 0 7px 18px;padding:5px 0 5px 10px;
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;
+  border-left:1px solid rgba(255,255,255,.22);border-radius:0 8px 8px 0;
+  background:rgba(3,15,48,.16);overflow:visible
+}
+.appbar .settings-submenu[hidden],.appbar #archivesSubmenu[hidden],.appbar #cadastrosSubmenu[hidden]{display:none!important}
+.appbar .settings-submenu .sub-action,.appbar #archivesSubmenu .sub-action,.appbar #cadastrosSubmenu .sub-action{
+  width:100%;min-width:0;min-height:38px;padding:8px 9px;display:flex;align-items:center;gap:9px;
+  border-radius:8px;font-size:12px;line-height:1.3;white-space:normal
+}
+.appbar .settings-submenu .sub-action>span:not(.side-emoji),
+.appbar #archivesSubmenu .sub-action>span:not(.side-emoji),
+.appbar #cadastrosSubmenu .sub-action>span:not(.side-emoji){flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.appbar .settings-submenu .side-emoji,.appbar #archivesSubmenu .side-emoji,.appbar #cadastrosSubmenu .side-emoji{width:20px;flex:0 0 20px;text-align:center}
+.appbar [aria-expanded="true"]{color:#fff;background:rgba(255,255,255,.10)}
+.appbar [aria-expanded="true"] .side-chevron{transform:rotate(180deg)}
+.appbar .side-chevron{transition:transform .18s ease}
+/* No modo compacto, os submenus continuam legíveis por ícones centralizados. */
+.appbar.is-collapsed .archive-nav-group,.appbar.is-collapsed .catalog-nav-group{align-items:stretch}
+.appbar.is-collapsed .settings-submenu,.appbar.is-collapsed #archivesSubmenu,.appbar.is-collapsed #cadastrosSubmenu{
+  width:100%;margin:2px 0 6px;padding:4px 0;gap:5px;background:transparent;border:0
+}
+.appbar.is-collapsed .settings-submenu .sub-action,.appbar.is-collapsed #archivesSubmenu .sub-action,.appbar.is-collapsed #cadastrosSubmenu .sub-action{
+  width:100%;min-height:42px;justify-content:center;gap:0;padding:8px 3px
+}
+.appbar.is-collapsed .settings-submenu .sub-action>span:not(.side-emoji),
+.appbar.is-collapsed #archivesSubmenu .sub-action>span:not(.side-emoji),
+.appbar.is-collapsed #cadastrosSubmenu .sub-action>span:not(.side-emoji){display:none!important}
+.appbar.is-collapsed .settings-submenu .side-emoji,.appbar.is-collapsed #archivesSubmenu .side-emoji,.appbar.is-collapsed #cadastrosSubmenu .side-emoji{width:auto;flex:0 0 auto;font-size:19px}
+.appbar.is-collapsed .archive-nav-group>.side-action,.appbar.is-collapsed .side-extra>.side-action,
+.appbar.is-collapsed .catalog-nav-group>.side-action{justify-content:center;gap:0;padding-left:3px;padding-right:3px}
+.appbar.is-collapsed .side-action .side-chevron{display:none!important}
+.appbar.is-collapsed .side-action .count{display:none!important}
+/* Ao expandir, todos os rótulos e submenus recuperam seu layout de texto. */
+.appbar:not(.is-collapsed) .side-action>span:not(.side-emoji),
+.appbar:not(.is-collapsed) .tab>span,.appbar:not(.is-collapsed) #arqAuthToolbar button>span{display:initial}
+@media(max-width:900px) and (min-width:641px){
+  body.sidebar-is-collapsed .wrap{margin-left:78px!important}
+  .appbar:not(.is-collapsed){width:230px}
+}
+</style>
+
+<style id="sidebar-icon-rail-v8">
+/* Trilho compacto: todos os destinos permanecem visíveis, alinhados e identificáveis. */
+.appbar.is-collapsed{width:76px!important}
+body.sidebar-is-collapsed .wrap{margin-left:76px!important}
+.appbar.is-collapsed .appin{width:100%;padding:12px 8px;gap:10px;align-items:stretch}
+.appbar.is-collapsed .brand{width:100%;display:flex;justify-content:center;align-items:center;margin:0;padding:2px 0 12px}
+.appbar.is-collapsed .brandlogo{width:48px;height:48px;flex:0 0 48px;object-fit:contain}
+.appbar.is-collapsed .sidebar-collapse-toggle{width:38px;height:34px;align-self:center;margin:0 0 4px}
+.appbar.is-collapsed .tabs{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;padding:8px 0;border-top:1px solid rgba(255,255,255,.13);border-bottom:0}
+.appbar.is-collapsed .tabs>.tab{display:flex!important;width:100%;height:46px;min-height:46px;flex:0 0 46px;align-items:center;justify-content:center;padding:0!important;margin:0;border:1px solid transparent;border-radius:11px;font-size:0!important;line-height:0;overflow:visible}
+.appbar.is-collapsed .tabs>.tab::before{display:grid!important;place-items:center;width:24px;height:24px;flex:0 0 24px;margin:0;font-size:20px!important;line-height:1;content:attr(data-rail-icon)}
+.appbar.is-collapsed .tabs>.tab .count{display:none!important}
+.appbar.is-collapsed .archive-nav-group,.appbar.is-collapsed .side-extra,.appbar.is-collapsed .catalog-nav-group{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.appbar.is-collapsed .archive-nav-group>.side-action,.appbar.is-collapsed .side-extra>.side-action,.appbar.is-collapsed .catalog-nav-group>.side-action{width:100%;height:46px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:0;padding:0 4px!important;margin:0;border:1px solid transparent;border-radius:11px;font-size:0!important;line-height:0}
+.appbar.is-collapsed .side-action>.side-emoji,.appbar.is-collapsed .catalog-nav-group>button>span:first-child{display:grid!important;place-items:center;width:24px;height:24px;flex:0 0 24px;margin:0;font-size:20px!important;line-height:1}
+.appbar.is-collapsed .side-action>span:not(.side-emoji),.appbar.is-collapsed .side-action>.side-chevron,.appbar.is-collapsed .side-action>.count{display:none!important}
+.appbar.is-collapsed .side-label,.appbar.is-collapsed .search,.appbar.is-collapsed .bt,.appbar.is-collapsed #arqAuthToolbar .at-user,.appbar.is-collapsed #arqAuthToolbar .admin-label,.appbar.is-collapsed #arqAuthToolbar .side-footnote{display:none!important}
+.appbar.is-collapsed .side-extra{padding-top:9px;margin-top:2px;border-top:1px solid rgba(255,255,255,.14)}
+.appbar.is-collapsed #arqAuthToolbar{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding-top:9px;margin-top:2px;border-top:1px solid rgba(255,255,255,.14)}
+.appbar.is-collapsed #arqAuthToolbar .catalog-nav-group>button,.appbar.is-collapsed #arqAuthToolbar>.nav-separate{width:100%;height:46px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:0;padding:0 4px!important;margin:0;border:1px solid transparent;border-radius:11px;font-size:0!important;line-height:0}
+.appbar.is-collapsed #arqAuthToolbar .catalog-nav-group>button>span:first-child,.appbar.is-collapsed #arqAuthToolbar>.nav-separate>span:first-child{display:grid!important;place-items:center;width:24px;height:24px;flex:0 0 24px;font-size:20px!important;line-height:1}
+.appbar.is-collapsed #arqAuthToolbar .catalog-nav-group>button>.side-chevron{display:none!important}
+.appbar.is-collapsed #arqAuthToolbar #cadastrosSubmenu{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:2px 0 5px;padding:4px 0;border:0;background:transparent}
+.appbar.is-collapsed #arqAuthToolbar #cadastrosSubmenu[hidden]{display:none!important}
+.appbar.is-collapsed #arqAuthToolbar #cadastrosSubmenu button{width:100%;height:42px;min-height:42px;display:flex;align-items:center;justify-content:center;gap:0;padding:0 4px!important;font-size:0!important;border-radius:10px}
+.appbar.is-collapsed #arqAuthToolbar #cadastrosSubmenu button>span:first-child{display:grid!important;place-items:center;width:24px;height:24px;flex:0 0 24px;font-size:19px!important;line-height:1}
+.appbar.is-collapsed .settings-submenu,.appbar.is-collapsed #archivesSubmenu,.appbar.is-collapsed #cadastrosSubmenu{width:100%;margin:2px 0 5px;padding:4px 0;gap:5px;border:0;background:transparent}
+.appbar.is-collapsed .settings-submenu[hidden],.appbar.is-collapsed #archivesSubmenu[hidden],.appbar.is-collapsed #cadastrosSubmenu[hidden]{display:none!important}
+.appbar.is-collapsed .settings-submenu .sub-action,.appbar.is-collapsed #archivesSubmenu .sub-action,.appbar.is-collapsed #cadastrosSubmenu .sub-action{width:100%;height:42px;min-height:42px;display:flex;align-items:center;justify-content:center;gap:0;padding:0 4px!important;border-radius:10px;font-size:0!important}
+.appbar.is-collapsed .settings-submenu .sub-action>.side-emoji,.appbar.is-collapsed #archivesSubmenu .sub-action>.side-emoji,.appbar.is-collapsed #cadastrosSubmenu .sub-action>.side-emoji{display:grid!important;place-items:center;width:24px;height:24px;flex:0 0 24px;font-size:19px!important}
+.appbar.is-collapsed .settings-submenu .sub-action>span:not(.side-emoji),.appbar.is-collapsed #archivesSubmenu .sub-action>span:not(.side-emoji),.appbar.is-collapsed #cadastrosSubmenu .sub-action>span:not(.side-emoji){display:none!important}
+.appbar.is-collapsed .tab:hover,.appbar.is-collapsed .side-action:hover,.appbar.is-collapsed #arqAuthToolbar button:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.12)}
+.appbar.is-collapsed .tab[aria-selected="true"],.appbar.is-collapsed .tab.active{background:linear-gradient(135deg,#315eea,#2448bb);box-shadow:0 5px 15px rgba(0,0,0,.18)}
+.appbar.is-collapsed button[title]{position:relative}
+@media(max-width:640px){.appbar.is-collapsed{width:100%!important}.appbar.is-collapsed .tabs>.tab,.appbar.is-collapsed .side-action,.appbar.is-collapsed #arqAuthToolbar button{font-size:13px!important;justify-content:flex-start!important}.appbar.is-collapsed .tabs>.tab::before{content:none}.appbar.is-collapsed .side-action>span:not(.side-emoji){display:inline!important}}
+</style>
+
+<style id="sidebar-polish-v10">
+/* Refinamento visual do menu lateral — alinhamento, ritmo e espaçamento */
+.appbar .appin{gap:10px}
+.appbar .tabs{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px;margin:0}
+.appbar .tabs>.tab,
+.appbar .archive-nav-group>.side-action,
+.appbar .side-extra>.side-action,
+.appbar #arqAuthToolbar>.nav-separate,
+.appbar #arqAuthToolbar .catalog-nav-group>button{
+  min-height:44px;border-radius:10px;display:flex;align-items:center
+}
+.appbar .archive-nav-group,.appbar .catalog-nav-group{gap:4px}
+.appbar .side-extra{gap:5px;margin-top:3px;padding-top:12px}
+.appbar .settings-submenu,.appbar #archivesSubmenu,.appbar #cadastrosSubmenu{margin-top:3px;margin-bottom:8px}
+.appbar #arqAuthToolbar{gap:5px;padding-top:12px;margin-top:3px}
+
+/* Trilho recolhido: um eixo central único para todos os ícones */
+.appbar.is-collapsed{width:78px!important}
+body.sidebar-is-collapsed .wrap{margin-left:78px!important}
+.appbar.is-collapsed .appin{
+  width:100%;padding:14px 9px 16px;gap:10px;
+  display:flex;flex-direction:column;align-items:stretch
+}
+.appbar.is-collapsed .brand{
+  width:100%;height:58px;min-height:58px;padding:0 0 10px;margin:0;
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid rgba(255,255,255,.14)
+}
+.appbar.is-collapsed .brandlogo{width:46px;height:46px;flex:0 0 46px;margin:0}
+.appbar.is-collapsed .sidebar-collapse-toggle{
+  width:38px;height:36px;min-height:36px;align-self:center;
+  margin:0 0 2px;padding:0;border-radius:10px
+}
+.appbar.is-collapsed .tabs{
+  width:100%;display:flex;flex-direction:column;align-items:stretch;
+  gap:6px;margin:0;padding:8px 0 10px;border:0;border-top:1px solid rgba(255,255,255,.14);
+  border-radius:0;background:transparent
+}
+.appbar.is-collapsed .tabs>.tab,
+.appbar.is-collapsed .archive-nav-group>.side-action,
+.appbar.is-collapsed .side-extra>.side-action,
+.appbar.is-collapsed #arqAuthToolbar>.nav-separate,
+.appbar.is-collapsed #arqAuthToolbar .catalog-nav-group>button{
+  width:100%;height:44px;min-height:44px;flex:0 0 44px;
+  display:flex!important;align-items:center;justify-content:center;
+  padding:0!important;margin:0;border:1px solid transparent;border-radius:11px;
+  background:transparent;line-height:1;font-size:0!important
+}
+.appbar.is-collapsed .tabs>.tab::before,
+.appbar.is-collapsed .side-action>.side-emoji,
+.appbar.is-collapsed .catalog-nav-group>button>span:first-child,
+.appbar.is-collapsed #arqAuthToolbar>.nav-separate>span:first-child{
+  width:24px;height:24px;flex:0 0 24px;margin:0;
+  display:grid!important;place-items:center;
+  font-size:20px!important;line-height:1;text-align:center
+}
+.appbar.is-collapsed .tabs>.tab::before{content:attr(data-rail-icon)}
+.appbar.is-collapsed .side-action>span:not(.side-emoji),
+.appbar.is-collapsed .side-action>.side-chevron,
+.appbar.is-collapsed .side-action>.count,
+.appbar.is-collapsed .tabs>.tab .count,
+.appbar.is-collapsed .side-label,
+.appbar.is-collapsed .bt,
+.appbar.is-collapsed .search,
+.appbar.is-collapsed #arqAuthToolbar .at-user,
+.appbar.is-collapsed #arqAuthToolbar .admin-label,
+.appbar.is-collapsed #arqAuthToolbar .side-footnote,
+.appbar.is-collapsed #arqAuthToolbar button>span:not(:first-child){display:none!important}
+
+/* Grupos e submenus com respiro consistente */
+.appbar.is-collapsed .archive-nav-group,
+.appbar.is-collapsed .side-extra,
+.appbar.is-collapsed .catalog-nav-group{
+  width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px
+}
+.appbar.is-collapsed .settings-submenu,
+.appbar.is-collapsed #archivesSubmenu,
+.appbar.is-collapsed #cadastrosSubmenu{
+  width:100%;display:flex;flex-direction:column;align-items:stretch;
+  gap:5px;margin:1px 0 5px;padding:6px 0;
+  border:0;border-radius:0;background:rgba(255,255,255,.045)
+}
+.appbar.is-collapsed .settings-submenu[hidden],
+.appbar.is-collapsed #archivesSubmenu[hidden],
+.appbar.is-collapsed #cadastrosSubmenu[hidden]{display:none!important}
+.appbar.is-collapsed .settings-submenu .sub-action,
+.appbar.is-collapsed #archivesSubmenu .sub-action,
+.appbar.is-collapsed #cadastrosSubmenu .sub-action,
+.appbar.is-collapsed #arqAuthToolbar #cadastrosSubmenu button{
+  width:100%;height:42px;min-height:42px;display:flex!important;
+  align-items:center;justify-content:center;gap:0;padding:0!important;
+  margin:0;border:1px solid transparent;border-radius:9px;font-size:0!important
+}
+.appbar.is-collapsed .settings-submenu .sub-action>.side-emoji,
+.appbar.is-collapsed #archivesSubmenu .sub-action>.side-emoji,
+.appbar.is-collapsed #cadastrosSubmenu .sub-action>.side-emoji,
+.appbar.is-collapsed #arqAuthToolbar #cadastrosSubmenu button>span:first-child{
+  width:24px;height:24px;flex:0 0 24px;display:grid!important;
+  place-items:center;margin:0;font-size:19px!important;line-height:1
+}
+.appbar.is-collapsed .settings-submenu .sub-action>span:not(.side-emoji),
+.appbar.is-collapsed #archivesSubmenu .sub-action>span:not(.side-emoji),
+.appbar.is-collapsed #cadastrosSubmenu .sub-action>span:not(.side-emoji){display:none!important}
+.appbar.is-collapsed .side-extra{
+  margin-top:0;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.16)
+}
+.appbar.is-collapsed #arqAuthToolbar{
+  width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px;
+  margin:0;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.16)
+}
+.appbar.is-collapsed .tab:hover,
+.appbar.is-collapsed .side-action:hover,
+.appbar.is-collapsed #arqAuthToolbar button:hover{
+  background:rgba(255,255,255,.105);border-color:rgba(255,255,255,.12)
+}
+.appbar.is-collapsed .tabs>.tab[aria-selected="true"],
+.appbar.is-collapsed .tabs>.tab.active,
+.appbar.is-collapsed .side-action[aria-expanded="true"]{
+  background:linear-gradient(135deg,#315eea,#2448bb);
+  border-color:rgba(255,255,255,.14);box-shadow:0 4px 12px rgba(0,0,0,.16)
+}
+.appbar.is-collapsed button[title],
+.appbar.is-collapsed button[aria-label]{position:relative}
+@media(max-width:640px){
+  .appbar.is-collapsed{width:100%!important}
+  .appbar.is-collapsed .tabs>.tab,.appbar.is-collapsed .side-action,
+  .appbar.is-collapsed #arqAuthToolbar button{
+    height:auto;min-height:40px;justify-content:flex-start!important;
+    padding:7px 9px!important;font-size:13px!important
+  }
+  .appbar.is-collapsed .tabs>.tab::before{content:none}
+  .appbar.is-collapsed .side-action>span:not(.side-emoji){display:inline!important}
+}
+</style>
+
+
+<style id="review-panel-resizable-v1">
+#vreview-resizer{display:none;flex:0 0 8px;position:relative;z-index:3;cursor:col-resize;touch-action:none;align-items:center;justify-content:center;background:transparent;user-select:none}
+#vreview-resizer::before{content:"";width:3px;height:54px;border-radius:8px;background:#b9c6e0;transition:background .15s,width .15s}
+#vreview-resizer:hover::before,#vreview-resizer:focus-visible::before,#viewer.is-resizing-review #vreview-resizer::before{width:5px;background:#3456a5}
+#vreview-resizer:focus-visible{outline:2px solid #3456a5;outline-offset:-2px}
+#viewer.review-mode #vreview-resizer{display:flex}
+#viewer.review-mode #vreview{width:var(--review-panel-width,520px);min-width:340px;max-width:72vw;flex:0 0 var(--review-panel-width,520px)}
+#viewer.is-resizing-review,#viewer.is-resizing-review *{cursor:col-resize!important;user-select:none!important}
+@media(max-width:900px){
+#viewer.review-mode .vmain{flex-direction:column}
+#viewer.review-mode #vreview-resizer{flex:0 0 9px;cursor:row-resize;width:100%;height:9px}
+#viewer.review-mode #vreview-resizer::before{width:58px;height:3px}
+#viewer.review-mode #vreview-resizer:hover::before,#viewer.review-mode #vreview-resizer:focus-visible::before,#viewer.is-resizing-review #vreview-resizer::before{width:70px;height:5px}
+#viewer.review-mode #vreview{width:100%;min-width:0;max-width:100%;height:var(--review-panel-height,55%);max-height:none;flex:0 0 var(--review-panel-height,55%)}
+#viewer.is-resizing-review,#viewer.is-resizing-review *{cursor:row-resize!important}
+}
+</style>
+
+
+<style id="viewer-full-available-width-fix">
+/* O visualizador acompanha a largura real do menu lateral, inclusive recolhido. */
+#viewer{
+  left:var(--viewer-sidebar-offset,268px)!important;
+  right:0!important;
+  width:auto!important;
+  transition:left .24s ease!important;
+}
+@media(max-width:640px){
+  #viewer{left:0!important}
+}
+/* O conteúdo flexível sempre ocupa o espaço restante, sem largura mínima fantasma. */
+#viewer .vmain{width:100%;min-width:0;flex:1 1 auto}
+#viewer .vmain>.vbody{flex:1 1 0%;width:0;min-width:0}
+#viewer .vmain>#vreview-resizer{flex:0 0 8px}
+#viewer.review-mode #vreview{box-sizing:border-box}
+</style>
+
 </head>
 <body>
 <div class="appbar"><div class="appin">
   <h1 class="brand"><img class="brandlogo" alt="Hillo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAB4AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5dooor92PzsKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACitHQtA1vxPrkOjeHtKu9U1GYMY7W0jMkjhQWbCj0AJrrJfgj8YIIHnm+GnieOONS7u1i4CgDJJPpWNTE0ab5ZzSfm0jSFGc1eMWzgqKO2aK2Mworvo/gf8YZoUli+Gfih0dQysLB8EHkGobf4NfFe7ubq3tfh14kmltJBDcIlk5MTlVcK3odrKcejD1rl+u4f/n5H70bfVqv8r+44eiu4uPg38V7W8tbS5+HfiOKe7do7eJ7Jg0zKpchR3IVWP0BqSf4JfF62tZLm5+GviaKGJC8kj2LhUUDJJPYAUfXcP8A8/I/eg+rVf5X9xwdFWrrTr6xhglvLSWBLhPMiZ1wHX1FVa6VJSV0ZNNaMKKKKYgooooAKKKKAPp/9h3w7/aPxv1fxBIhMelaWUU46STOFH/jqSfnX158d9cl8Pfs6+Lb60R3u5bB7O2SNSzvLORCgUDknMgwBzXgP7Fmk+ILT4Ya7qei6bBG+p6iEbUr7PkpHCgACIp3SNueTIyqj+9niuz/AGlPHes/Cn4daferr17qmu6ldmG0R9lvb2+xdzyhIwGJXKgAv1YHPHP5pmili845Ya2aSXpv6dT6vBtUcFd6aPX1Pl3Rf2S/jfrOkpfDwzbacjLlItSvUhlI905K/RsGuUk+E/jfwv8AGbQfBnirwpepfXt5D5VrE0bfbI/MG7ypN2xuARksAO+K+6P2erzVfiV8C7HxZ4rvNWj1Ce4niEtpqt3EkqJIVD7PNIB4I444rR8WeB47/wCN/gK3t9d1ZrnTxf6oktxKly1uqxJDkeYp6vOnXP3fXkd74lxMK9ShWUdOZaJ7pPrdmH9lUnCNSF9bG8PiF4vChR8E/GIHQf6VpvA/8Cam+D0j6n4AuPFM9vLbza/qd3qhhlKlo0aUpEpKkgkRRxjIJHHBpnjTUvGnhD4dazrI1LSNSS0sZpF8y3e1m3bSEwVZ1Y7ioA2rk9xVjwtfzeEPA+jeHdS8Lazapp1lFaedbxLeRt5aBd37ks3OCeVFfJzs6T5IpXfS/T1foevF2n7zfz/4Al8E1T9onSrYxlk0TRZ7xj2WW5lWKP8AHZBP+ZrP/aD8Q/8ACMfszeMdTjYJK+nvaRHvvmIhGP8AvvP4VW8GeL/C918RPG2uXWv2VqZb6DTrdLyTyGMVtAueHwf9bLOMe1HxMsfDXxHvfDHgy91Cyu9ImvzqmoRJcIVnhtlysTYP3Wlkhz6gGrpxUK9P2i92Nm//AEpr8xSlzU5cr1d/8kfAPhr4W/GL4radaTaD4Xv9Q06FfLhvZQltAQOOJHKh/wDgOe/qa7Efsb/G8w7zpmiBv+eZ1NN38sfrX3/rPijw14T8H3moveWMVrpto8wt4pUX5I0J2IufRcAD2r5G+A/7RnxM8bftEyQeKdQlm0G7tbiY6Za2HmC12gGMRiNDISCQpJJznntX1VDO8wxFOpWw0IxhDWzv/Tf3HkTwGFpSjCrJuUj548dfBj4mfDe2F34u8KXVnZFggvomWe3yegMiEhSewbGa4Kv1d8Z3l94k+H2tWM/hlLXRprCYXdzrhCL5Ww7iIUJckAZ+YpgjPavyhHKggk8DrXuZDm1TMIS9rFKUbbba/eedmOChhpLkej7i0UUV755oUcZ56UUUAfop8AfiN8JfA/7OfhbQNR+IXhm0v1tftF3DJfxq8c0rNIysCeCC2Me1fP8A+2P8R/D/AI4+Ifh6z8La5Z6xpum6e8jT2Uwlj86WTlcjjIWNPzr5ryaK+fwnD9PD4t4znbldv7z062ZyqUfYctlp+B+kvwb+Jfwh8FfAXwp4aufiT4YiubTTo/tEbahGCkzjzJARnqHdqsaf8ZPhPc/HHW9cuviF4citbXS7XTrOZ79AspZ5JpipzyP9SDjuuO1fmlk0ZNcc+E6MpTm6jvL06u5us6mkoqK0P0u+Ivxl+FOtaJpWiWnxC8NXEN5rNmLwpfoRHbxSieQsc8KRCEz6uB3rrm+O3waVCx+JvhbjnjUIyf51+UeTRk1m+D6Dio+0enoUs8qXb5Ufpb8NfjB8J7P4XWI1z4heF4dQvnm1G8t576PcktxM8zK4J6r5m0j2ryzx98evhpoX7VWhXlrFo2v+Ehor2l/Pp8EVwsUs0wbzAAPmKCJMjrh2xzwfiXJorpo8LYeFSVSU27309f8AIynnFSUVFRWlvwP1Jt/EfwC8ceEryx0/X/B0tpqFs9tKsU0FvMEdSp4ba6HB9Mg1yvw08I/AL4BR6lqtj4/0uS7vEEct9qmq27SiIHIjRUxgZwTgZJAz0FfnAQG+8oP1GaQBVOVVR9BisFwryxlSjXlyS3Vt7GjzhNqTprmR9k/tGftV6D4g8G33gH4azzXcV8pgv9YKNFH5R+9HCGwzbuhcgDGQM5yPjeiivfy7LqOApeyor1b3Z5uKxU8TPnmFFFFd5zBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/2Q=="><span class="bt">Arquivo Digital<small>Gestão Documental</small></span></h1>
+  <button class="sidebar-collapse-toggle" id="sidebarCollapseToggle" type="button" aria-label="Recolher menu lateral" aria-pressed="false" title="Recolher menu lateral"><span aria-hidden="true">‹</span></button>
+  <div class="side-label nav-main-label">MENU PRINCIPAL</div>
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-act="tab" data-v="painel" id="tab-painel">Painel</button>
-    <button class="tab" role="tab" data-act="tab" data-v="fila" id="tab-fila">Fila de leitura<span class="count" id="c-fila">0</span></button>
+    <button class="tab" role="tab" data-act="tab" data-v="painel" id="tab-painel" data-rail-icon="📊" aria-label="Painel" title="Painel"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg></span>Painel</button>
+    <button class="tab" role="tab" data-act="tab" data-v="fila" id="tab-fila" data-rail-icon="📥" aria-label="Fila de leitura" title="Fila de leitura"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>Fila de leitura<span class="count" id="c-fila">0</span></button>
     <div class="archive-nav-group">
-      <button class="side-action" type="button" data-act="menu-archives" id="tab-arquivo" aria-expanded="false"><span class="side-emoji">🗂️</span><span>Arquivos</span><span class="side-chevron">⌄</span><span class="count" id="c-arq">0</span></button>
+      <button class="side-action" type="button" data-act="menu-archives" id="tab-arquivo" aria-expanded="false"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1.5"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>Arquivos</span><span class="side-chevron"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><span class="count" id="c-arq">0</span></button>
       <div class="settings-submenu" id="archivesSubmenu" hidden>
-        <button class="side-action sub-action" type="button" data-act="tab" data-v="arquivo"><span class="side-emoji">📁</span><span>Documentos arquivados</span></button>
-        <button class="side-action sub-action" type="button" data-act="archive-consult"><span class="side-emoji">🔎</span><span>Consulta de arquivos</span></button>
-        <button class="side-action sub-action" type="button" data-act="tab" data-v="duplicidades"><span class="side-emoji">🧩</span><span>Detector de duplicidades</span><span class="count" id="c-dup">0</span></button>
+        <button class="side-action sub-action" type="button" data-act="tab" data-v="arquivo"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span><span>Documentos arquivados</span></button>
+        <button class="side-action sub-action" type="button" data-act="archive-consult"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></svg></span><span>Consulta de arquivos</span></button>
+        <button class="side-action sub-action" type="button" data-act="tab" data-v="duplicidades"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></span><span>Detector de duplicidades</span><span class="count" id="c-dup">0</span></button>
       </div>
     </div>
-    <button class="tab" role="tab" data-act="tab" data-v="revisao" id="tab-revisao">Revisão<span class="count" id="c-rev">0</span></button>
-    <button class="tab" role="tab" data-act="tab" data-v="aprendizado" id="tab-aprendizado">Aprendizado<span class="count" id="c-kb">0</span></button>
+    <button class="tab" role="tab" data-act="tab" data-v="revisao" id="tab-revisao" data-rail-icon="🔎" aria-label="Revisão" title="Revisão"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><circle cx="11.5" cy="14" r="2.5"/><path d="m13.3 15.8 1.7 1.7"/></svg></span>Revisão<span class="count" id="c-rev">0</span></button>
+    <button class="tab" role="tab" data-act="tab" data-v="aprendizado" id="tab-aprendizado" data-rail-icon="🧠" aria-label="Aprendizado" title="Aprendizado"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>Aprendizado<span class="count" id="c-kb">0</span></button>
     
-    <button class="tab" role="tab" data-act="tab" data-v="lixeira" id="tab-lixeira">Lixeira<span class="count" id="c-lixo">0</span></button>
+    <button class="tab" role="tab" data-act="tab" data-v="lixeira" id="tab-lixeira" data-rail-icon="🗑️" aria-label="Lixeira" title="Lixeira"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></span>Lixeira<span class="count" id="c-lixo">0</span></button>
   </div>
   <div class="search">
-    <input id="q" type="search" placeholder="Buscar por nome, empresa, data, valor, número…" aria-label="Buscar em todos os documentos arquivados" autocomplete="off">
+    <input id="q" type="search" placeholder="Buscar documentos…" title="Buscar por nome, empresa, data, valor, número… (atalho: /)" aria-label="Buscar em todos os documentos arquivados" autocomplete="off">
     <button id="qclear" type="button" aria-label="Limpar busca" hidden>✕</button>
   </div>
   <div class="side-extra">
     <div class="side-label">CONFIGURAÇÕES</div>
-    <button class="side-action" type="button" data-act="menu-settings"><span class="side-emoji">⚙️</span><span>Configurações</span><span class="side-chevron">⌄</span></button>
+    <button class="side-action" type="button" data-act="menu-settings"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg></span><span>Configurações</span><span class="side-chevron"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
     <div class="settings-submenu" id="settingsSubmenu" hidden>
-      <button class="side-action sub-action" type="button" data-act="menu-settings-data"><span class="side-emoji">🖥️</span><span>Dados do sistema</span></button>
-      <button class="side-action sub-action" type="button" data-act="menu-settings-security"><span class="side-emoji">🛡️</span><span>Central de Segurança</span></button>
-      <button class="side-action sub-action sub-danger" type="button" data-act="reset"><span class="side-emoji">🗑️</span><span>Zerar tudo (documentos e pastas)</span></button>
-      <button class="side-action sub-action sub-danger" type="button" data-act="hardreset"><span class="side-emoji">⚠️</span><span>Resetar sistema neste navegador</span></button>
+      <button class="side-action sub-action" type="button" data-act="menu-settings-data"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span>Dados do sistema</span></button>
+      <button class="side-action sub-action" type="button" data-act="menu-settings-security"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Central de Segurança</span></button>
+      <button class="side-action sub-action" type="button" data-hist-open><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 5.5v12A2.5 2.5 0 0 1 6.5 15H20"/><path d="M8 7h8M8 10h8"/></svg></span><span>Histórico</span></button>
+      <button class="side-action sub-action sub-danger" type="button" data-act="reset"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></span><span>Zerar tudo (documentos e pastas)</span></button>
+      <button class="side-action sub-action sub-danger" type="button" data-act="hardreset"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span>Resetar sistema neste navegador</span></button>
     </div>
   </div>
 </div></div>
@@ -1009,8 +1422,8 @@ body:has(.dash-filter-panel) .kpi:hover .lnk{transform:translateX(3px)}
   <main id="view"></main>
   <section id="settingsPage" class="settings-page" hidden>
     <div id="settingsDataContent">
-      <div class="settings-card"><h3>📁 Armazenamento no computador</h3><p class="muted">A conexão com a pasta e a autorização do Chrome são gerenciadas aqui, sem avisos na tela principal.</p><div id="settingsDisk"></div></div>
-      <div class="settings-card"><h3>💾 Dados do sistema</h3><p class="muted">Consulte o estado dos dados e execute salvamento, backup, exportação ou importação.</p><div id="sxMount"></div></div>
+      <div class="settings-card"><h3>📁 Armazenamento no computador</h3><p class="muted">Gerencie aqui as pastas dos PDFs, os dados de configuração e a autorização de acesso do Chrome.</p><div id="settingsDisk"></div></div>
+      <div class="settings-card"><h3>💾 Dados do sistema</h3><p class="muted">Consulte o estado dos dados e execute salvamento, restauração e operações de backup. A seleção das pastas fica na seção acima.</p><div id="sxMount"></div></div>
       <button class="btn" type="button" data-act="settings-back">← Voltar ao sistema</button>
     </div>
     <div id="settingsSecurityContent" hidden>
@@ -1065,7 +1478,7 @@ body:has(.dash-filter-panel) .kpi:hover .lnk{transform:translateX(3px)}
     <button class="btn sm" data-act="v-dl" type="button">Baixar</button>
     <button class="btn sm primary" data-act="v-close" type="button">Fechar</button>
   </div>
-  <div class="vmain"><div class="vbody" id="vbody"></div><aside id="vreview" hidden aria-label="Revisão"></aside></div>
+  <div class="vmain"><div class="vbody" id="vbody"></div><div id="vreview-resizer" role="separator" aria-label="Ajustar largura do painel de revisão" aria-orientation="vertical" aria-valuemin="340" aria-valuemax="900" tabindex="0" title="Arraste para ajustar a largura"></div><aside id="vreview" hidden aria-label="Revisão"></aside></div>
 </div>
 
 <div class="overlay" id="confirm" hidden>
@@ -2131,7 +2544,7 @@ function polishDoc(d){
 }
 
 /* ---------- estado ---------- */
-const state = {cfg: {handle: null, name: "", perm: ""}, f: {basis: "archived", period: "all", type: "", who: ""}, docs: [], tab: "painel", mode: "pessoa", path: [], flat: false, sel: new Set(), q: "", opts: {tipo:true, emissor:true, pessoa:true, data:true, valor:true, numero:false, diskDelete:false, pastaRegra:"benef", caseFmt:"titulo", batchDate:""}, viewerId: null, dir: {handle: null, name: "", perm: ""}, dupGroups: [], dupScanning: false, dupCheckedAt: 0, dupProgress: 0, dupError: ""};
+const state = {cfg: {handle: null, name: "", perm: ""}, f: {basis: "archived", period: "all", type: "", who: ""}, docs: [], tab: "painel", mode: "pessoa", archiveClassView: false, path: [], flat: false, sel: new Set(), q: "", opts: {tipo:true, emissor:true, pessoa:true, data:true, valor:true, numero:false, diskDelete:false, pastaRegra:"benef", caseFmt:"titulo", batchDate:""}, viewerId: null, dir: {handle: null, name: "", perm: ""}, dupGroups: [], dupScanning: false, dupCheckedAt: 0, dupProgress: 0, dupError: ""};
 try{ const o = JSON.parse(localStorage.getItem("arq-opts") || "null"); if(o) Object.assign(state.opts, o); }catch(e){}
 const byId = id => state.docs.find(d => d.id === id);
 const queue = () => state.docs.filter(d => d.status !== "archived" && d.status !== "trash");
@@ -2884,7 +3297,7 @@ function renderDisk(){
     el.innerHTML = `<div class="dtitle"><strong>Pasta no computador</strong><span class="muted">Este navegador não permite gravar em pastas. Use o Chrome ou o Edge no computador.</span></div>`; return;
   }
   if(!D.handle){
-    el.innerHTML = `<div class="dtitle"><strong>Pasta no computador</strong><span class="muted">Nenhuma pasta escolhida. Os documentos ficam só no navegador.</span></div><div class="dbtns"><button class="btn primary sm" data-act="dir-pick" type="button">Escolher pasta…</button> <button class="btn sm" data-act="bk-export" type="button">Exportar tudo (backup)</button> <button class="btn sm" data-act="bk-import" type="button">Importar tudo</button>${archived().length ? ` <button class="btn sm" data-act="export-all" type="button">Baixar tudo em ZIP (com pastas)</button>` : ""}</div>` + (state.dirErr ? `<div class="muted" style="color:#b3261e;margin-top:6px">${esc(state.dirErr)}</div>` : "") + (archived().length ? `<div class="muted" style="font-size:12px;margin-top:4px">Enquanto a pasta não conecta, os documentos arquivados continuam guardados aqui dentro, no navegador. Use “Baixar tudo em ZIP” de vez em quando para ter os PDFs também no seu computador, já nas pastas certas.</div>` : ""); return;
+    el.innerHTML = `<div class="dtitle"><strong>Pasta no computador</strong><span class="muted">Nenhuma pasta escolhida. Os documentos ficam só no navegador.</span></div><div class="dbtns"><button class="btn primary sm" data-act="dir-pick" type="button">Escolher pasta de armazenamento</button>${archived().length ? ` <button class="btn sm" data-act="export-all" type="button">Baixar tudo em ZIP (com pastas)</button>` : ""}</div>` + (state.dirErr ? `<div class="muted" style="color:#b3261e;margin-top:6px">${esc(state.dirErr)}</div>` : "") + (archived().length ? `<div class="muted" style="font-size:12px;margin-top:4px">Enquanto a pasta não conecta, os documentos arquivados continuam guardados aqui dentro, no navegador. Use “Baixar tudo em ZIP” de vez em quando para ter os PDFs também no seu computador, já nas pastas certas.</div>` : ""); return;
   }
   const granted = D.perm === "granted", pend = archived().filter(d => !d.diskPath).length;
   let col = false; try{ col = localStorage.getItem("arq-diskcol") === "1"; }catch(e){}
@@ -2899,14 +3312,12 @@ function renderDisk(){
       <button class="btn sm" data-act="dir-pick" type="button">Trocar pasta de armazenamento</button>
       <button class="btn sm" data-act="cfg-pick" type="button">Pasta de configuração…</button>
       <button class="btn primary sm" data-act="dir-syncfull" type="button">Sincronizar com o computador</button>
-      <button class="btn sm" data-act="bk-export" type="button">Exportar tudo (backup)</button>
-      <button class="btn sm" data-act="bk-import" type="button">Importar tudo</button>
       ${pend ? `<button class="btn primary sm" data-act="dir-fix" type="button">Corrigir erros de envio</button>` : ""}
       ${pend ? `<button class="btn sm" data-act="dir-sync" type="button">Gravar ${pend} arquivado${pend > 1 ? "s" : ""} na pasta</button>` : ""}
       <button class="btn ghost sm" data-act="dir-forget" type="button">Desconectar</button>
       <button class="btn sm" data-act="dir-rescan" type="button">Reconhecer pastas do computador de novo</button>
       <button class="btn danger sm" data-act="dir-forgetall" type="button">Esquecer pasta de armazenamento e de configuração</button></div>
-    <div class="muted" style="font-size:12.5px;margin:4px 0">Pasta de configuração (dados e aprendizado): ${state.cfg.handle ? esc(state.cfg.name) : "a mesma da armazenamento"}${state.cfg.handle ? ' <button class="lnk" data-act="cfg-clear" type="button">usar a mesma</button>' : ""}</div>
+    <div class="muted" style="font-size:12.5px;margin:4px 0">Pasta de configuração (dados e aprendizado): ${state.cfg.handle ? esc(state.cfg.name) : "a mesma da pasta de armazenamento"}${state.cfg.handle ? ' <button class="lnk" data-act="cfg-clear" type="button">usar a mesma</button>' : ""}</div>
     <label class="optline"><input type="checkbox" data-opt="diskDelete" ${state.opts.diskDelete ? "checked" : ""}> Ao zerar tudo, apagar também os arquivos dessa pasta</label>
     <div class="muted" style="font-size:12px;margin-top:4px">Pasta em um servidor de rede: mapeie-a como uma unidade (letra de disco, ex.: Z:) antes de escolher aqui — um caminho \\servidor\pasta direto costuma dar erro de permissão no navegador. Pode ser necessário clicar em Liberar acesso de novo a cada vez que abrir o sistema.</div>` + (state.dirErr ? `<div class="muted" style="color:#b3261e;margin-top:4px">${esc(state.dirErr)}</div>` : "");
 }
@@ -3254,7 +3665,12 @@ function snippet(d, terms){
 }
 
 /* ---------- telas ---------- */
-const folderSvg = () => `<svg viewBox="0 0 160 116" aria-hidden="true"><path d="M6 20a8 8 0 0 1 8-8h42l14 14h76a8 8 0 0 1 8 8v70a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="var(--folder-edge)"/><rect x="6" y="36" width="148" height="72" rx="8" fill="var(--folder)"/></svg>`;
+const folderSvg = (id="folder") => `<svg viewBox="0 0 160 116" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}-back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#397fe0"/><stop offset="1" stop-color="#102e78"/></linearGradient><linearGradient id="${id}-front" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#65b4ff"/><stop offset=".48" stop-color="#2874d4"/><stop offset="1" stop-color="#16449b"/></linearGradient></defs><path d="M12 27c0-7 5-12 12-12h39l15 16h58c7 0 12 5 12 12v53c0 7-5 12-12 12H24c-7 0-12-5-12-12z" fill="url(#${id}-back)"/><path d="M8 43c0-7 5-12 12-12h42l13 13h65c7 0 12 5 12 12v44c0 7-5 12-12 12H20c-7 0-12-5-12-12z" fill="url(#${id}-front)" stroke="#8cc8ff" stroke-opacity=".7" stroke-width="2"/><path d="M14 48c0-5 4-9 9-9h37l13 12h63" fill="none" stroke="#d8efff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+const archiveFolderWindowsSvg = (id="archive-folder") => `<svg viewBox="0 0 160 116" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}-back" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#d9ae42"/><stop offset="1" stop-color="#a97816"/></linearGradient><linearGradient id="${id}-front" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#f6d36d"/><stop offset=".55" stop-color="#e5b94f"/><stop offset="1" stop-color="#c9942d"/></linearGradient></defs><path d="M10 29c0-7 5-12 12-12h43l15 16h56c7 0 12 5 12 12v49c0 7-5 12-12 12H22c-7 0-12-5-12-12z" fill="url(#${id}-back)"/><path d="M7 44c0-7 5-12 12-12h44l14 13h65c7 0 12 5 12 12v43c0 7-5 12-12 12H19c-7 0-12-5-12-12z" fill="url(#${id}-front)" stroke="#c99b35" stroke-width="2"/><path d="M13 49c0-5 4-9 9-9h39l14 12h62" fill="none" stroke="#fff1bd" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/></svg>`;
+const ARCH_FAV_KEY = "arquivo-digital-folder-favorites-v1", ARCH_CLASS_KEY = "arquivo-digital-folder-classes-v1";
+const readArchiveMap = key => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (_) { return {}; } };
+const saveArchiveMap = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { toast("Não foi possível salvar esta preferência neste navegador."); } };
 const cmp = (a, b) => (a === "#") - (b === "#") || a.localeCompare(b, "pt", {numeric: true});
 
 function qItem(d){
@@ -3330,20 +3746,79 @@ function dRow(d, snip){
 }
 function viewArchive(){
   const arch = archived();
-  if(!arch.length) return `<div class="empty"><strong>Nenhum documento arquivado ainda</strong>Leia PDFs na fila e clique em Renomear e arquivar. As pastas são criadas sozinhas.<br><br><button class="btn primary" data-act="tab" data-v="fila" type="button">Ir para a fila</button></div>`;
-  const P = state.path;
-  const list = arch.filter(d => { const p = nodePath(d); return P.every((seg, i) => nk(p[i] || "") === nk(seg)); });
+  if(!arch.length) return `<div class="archive-empty"><div class="archive-empty-icon">${folderSvg("archive-empty")}</div><strong>Nenhum documento arquivado ainda</strong><span>Leia PDFs na fila e clique em Renomear e arquivar. As pastas serão organizadas aqui automaticamente.</span><button class="btn primary" data-act="tab" data-v="fila" type="button">Ir para a fila</button></div>`;
+  const P = state.path, favorites = readArchiveMap(ARCH_FAV_KEY), classes = readArchiveMap(ARCH_CLASS_KEY);
+  // No modo Por classe, remove o primeiro nível A–Z do modo Por pessoa.
+  // Assim, a raiz passa a ser o nome real da pasta principal cadastrada.
+  const archiveNodePath = d => {
+    const path = nodePath(d);
+    return state.archiveClassView ? path.slice(1) : path;
+  };
+  const list = arch.filter(d => { const p = archiveNodePath(d); return P.every((seg, i) => nk(p[i] || "") === nk(seg)); });
   const map = new Map(), direct = [];
-  for(const d of list){ const p = nodePath(d); if(p.length > P.length){ const k = p[P.length]; map.set(k, (map.get(k) || 0) + 1); } else direct.push(d); }
-  const folders = [...map.entries()].sort((a, b) => cmp(a[0], b[0]));
+  for(const d of list){ const p = archiveNodePath(d); if(p.length > P.length){ const k = p[P.length]; map.set(k, (map.get(k) || 0) + 1); } else direct.push(d); }
+  let folders = [...map.entries()].sort((a, b) => cmp(a[0], b[0]));
+  const allFolderPaths = new Set();
+  arch.forEach(d => { const path = archiveNodePath(d); for(let i=1;i<=path.length;i++) allFolderPaths.add(path.slice(0,i).join(" / ")); });
+  const rootCount = new Set(arch.map(d => archiveNodePath(d)[0]).filter(Boolean)).size;
+  const subCount = Math.max(0, allFolderPaths.size - rootCount);
+  const countCard = (icon,label,value,detail) => `<div class="archive-stat"><span class="archive-stat-icon">${icon}</span><span class="archive-stat-copy"><small>${label}</small><strong>${value}</strong><em>${detail}</em></span></div>`;
+  const folderPath = k => [...P,k].join(" / ");
+  const classCatalog = (window.__arqCatalogs&&window.__arqCatalogs.folderClasses)||[];
+  const classNames = [...new Set([...classCatalog.map(c=>c.nome),...Object.values(classes).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"pt"));
+  const normClassKey = value => String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('pt-BR');
+  const folderCatalog = (window.__arqCatalogs&&window.__arqCatalogs.folders)||[];
+  // Resolve a classe sempre pela pasta principal cadastrada. O caminho pode
+  // conter subpastas, mas elas herdam a classe da primeira pasta do caminho.
+  const classForRoot = root => {
+    const key = normClassKey(root);
+    if(!key) return '';
+    const same = value => normClassKey(value) === key;
+    const entry = folderCatalog.find(f => same(f.nome) || same(f.name) || same(f.folderName) || same(f.pasta));
+    if(entry){
+      const classId = entry.classId ?? entry.classeId ?? entry.class_id ?? '';
+      const linked = classCatalog.find(c => String(c.id) === String(classId));
+      if(linked?.nome) return String(linked.nome).trim();
+      const direct = entry.className ?? entry.classeNome ?? entry.class_name ?? entry.classe ?? entry.class ?? '';
+      if(direct) return String(direct).trim();
+    }
+    // Compatibilidade com classificações antigas gravadas no navegador.
+    const legacy = Object.entries(classes || {}).find(([k]) => same(k) || same(String(k).split(' / ')[0]));
+    if(legacy && legacy[1]) return String(legacy[1]).trim();
+    return '';
+  };
+  const classForPath = path => classForRoot(String(path || '').split(' / ').filter(Boolean)[0] || '');
+  const selectedClass = state.archiveClassFilter || "";
+  const subfolderCount = k => { const prefix = folderPath(k) + " / "; const paths = new Set(); arch.forEach(d => { const p = archiveNodePath(d); const joined = p.join(" / "); if(joined.startsWith(prefix)){ const rest = joined.slice(prefix.length).split(" / "); if(rest[0]) paths.add(rest[0]); } }); return paths.size; };
+  let h = `<section class="archive-hero"><div class="archive-heading"><div class="archive-heading-icon">${folderSvg("archive-hero")}</div><div><div class="archive-eyebrow">GESTÃO DOCUMENTAL</div><h2>Documentos Arquivados</h2><p>Acesse e organize seus documentos de forma rápida e eficiente.</p></div></div><div class="archive-stats">${countCard("▤","Total de pastas",allFolderPaths.size,"Pastas e subpastas")}${countCard("▧","Total de arquivos",arch.length,"Documentos arquivados")}${countCard("⌘","Subpastas",subCount,"Dentro das pastas principais")}</div></section>`;
+  h += `<div class="archive-toolbar"><div class="seg archive-organize" role="group" aria-label="Organizar e filtrar"><button data-act="mode" data-v="pessoa" aria-pressed="${!state.archiveClassView && state.mode === "pessoa"}" type="button">Por pessoa (A–Z)</button><button data-act="mode" data-v="tipo" aria-pressed="${!state.archiveClassView && state.mode === "tipo"}" type="button">Por tipo</button><button data-act="mode" data-v="data" aria-pressed="${!state.archiveClassView && state.mode === "data"}" type="button">Por data</button><button data-act="mode" data-v="classe" aria-pressed="${!!state.archiveClassView}" type="button">Por classe</button></div><span class="archive-toolbar-spacer"></span><button class="btn sm" data-act="reread" type="button">Corrigir e unificar nomes e pastas</button><button class="btn sm" data-act="reocr" type="button">Reler com OCR (texto ruim)</button><button class="btn sm" data-act="folders-open" type="button">Gerenciar pastas</button><button class="btn sm primary" data-act="export-all" type="button">Baixar tudo em ZIP</button></div>`;
+  if(P.length) h += `<nav class="crumbs archive-crumbs" aria-label="Caminho"><button data-act="nav" data-i="0" type="button">⌂ Pastas</button>` + P.map((seg, i) => i === P.length - 1 ? `<span class="sep">›</span><span class="cur">${esc(seg)}</span>` : `<span class="sep">›</span><button data-act="nav" data-i="${i + 1}" type="button">${esc(seg)}</button>`).join("") + `</nav>`;
+  const folderCard = ([k,n],i) => { const path=folderPath(k), fav=!!favorites[path], subs=subfolderCount(k), cls=classForPath(path); return `<article class="archive-folder-card"><button class="archive-folder-menu" data-act="folder-set-class" data-path="${esc(path)}" type="button" title="Definir classe da pasta">⋮</button><button class="archive-folder-open" data-act="open" data-k="${esc(k)}" type="button"><span class="folder-art">${archiveFolderWindowsSvg("archive-folder-yellow-"+i)}</span><span class="fname">${esc(k)}</span>${cls?'<span class="archive-folder-class">'+esc(cls)+'</span>':''}<span class="folder-meta"><span>▤ ${n} docs</span><span class="folder-meta-divider">|</span><span>▧ ${subs} subpastas</span></span></button><button class="archive-folder-favorite" data-act="folder-favorite" data-path="${esc(path)}" aria-pressed="${fav}" type="button"><span class="star">★</span> Pasta Favorita</button></article>`; };
+  if(folders.length){
+    h += `<div class="archive-section-head"><div><h3>${P.length ? esc(P[P.length-1]) : "Suas pastas"}</h3><span>${folders.length} ${folders.length === 1 ? "pasta disponível" : "pastas disponíveis"}</span></div><span class="archive-section-note">Selecione uma pasta para visualizar os documentos</span></div>`;
+    // O agrupamento por classe existe somente na raiz. Depois que o usuário
+    // abre uma pasta, a navegação volta a ser a mesma árvore de subpastas dos
+    // demais modos, sem repetir o grupo da classe em cada nível.
+    if(state.archiveClassView && P.length === 0){
+      const groups=new Map();
+      folders.forEach(([k,n])=>{
+        const cls=classForRoot(k);
+        if(!cls) return;
+        if(!groups.has(cls)) groups.set(cls,[]);
+        groups.get(cls).push([k,n]);
+      });
+      const ordered=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],"pt-BR"));
+      h += ordered.map(([cls,items],gi)=>{
+        items.sort((a,b)=>a[0].localeCompare(b[0],"pt-BR"));
+        return `<section class="archive-class-group"><h4>${esc(cls)} <span>${items.length} ${items.length===1?"pasta":"pastas"}</span></h4><div class="folders archive-folders">${items.map((item,i)=>folderCard(item,gi*100+i)).join("")}</div></section>`;
+      }).join("");
+      if(!ordered.length) h += `<div class="empty">Nenhuma pasta principal arquivada possui uma classe vinculada no cadastro. Confira Cadastros → Pastas.</div>`;
+    } else h += `<div class="folders archive-folders">${folders.map(folderCard).join("")}</div>`;
+  }
+  if(folders.length || state.flat) h += `<label class="chk archive-flat"><input type="checkbox" data-act="flat" ${state.flat ? "checked" : ""}> Mostrar todos os documentos desta pasta e das subpastas</label>`;
   const docs = (state.flat ? list : direct).sort((a, b) => a.newName.localeCompare(b.newName, "pt"));
-  let h = `<div class="toolbar"><div class="seg" role="group" aria-label="Organizar por"><button data-act="mode" data-v="pessoa" aria-pressed="${state.mode === "pessoa"}" type="button">Por pessoa (A–Z)</button><button data-act="mode" data-v="tipo" aria-pressed="${state.mode === "tipo"}" type="button">Por tipo</button><button data-act="mode" data-v="data" aria-pressed="${state.mode === "data"}" type="button">Por data</button></div><span class="grow"></span>
-    <button class="btn sm" data-act="reread" type="button">Corrigir e unificar nomes e pastas</button> <button class="btn sm" data-act="reocr" type="button">Reler com OCR (texto ruim)</button> <button class="btn sm" data-act="folders-open" type="button">Gerenciar pastas</button> <button class="btn sm" data-act="export-all" type="button">Baixar tudo em ZIP (com pastas)</button></div>`;
-  h += `<nav class="crumbs" aria-label="Caminho"><button data-act="nav" data-i="0" type="button">Arquivo</button>` + P.map((seg, i) => i === P.length - 1 ? `<span class="sep">›</span><span class="cur">${esc(seg)}</span>` : `<span class="sep">›</span><button data-act="nav" data-i="${i + 1}" type="button">${esc(seg)}</button>`).join("") + `</nav>`;
-  if(folders.length) h += `<div class="folders">${folders.map(([k, n]) => `<button class="folder" data-act="open" data-k="${esc(k)}" type="button">${folderSvg()}<span class="fname">${esc(k)}</span><span class="fcount">${n} ${n === 1 ? "documento" : "documentos"}</span></button>`).join("")}</div>`;
-  if(folders.length || state.flat) h += `<label class="chk toolbar"><input type="checkbox" data-act="flat" ${state.flat ? "checked" : ""}> Mostrar todos os documentos desta pasta e das subpastas</label>`;
-  if(docs.length) h += docs.map(d => dRow(d)).join("");
-  else if(!folders.length) h += `<div class="empty">Esta pasta está vazia.</div>`;
+  if(docs.length) h += `<div class="archive-documents-head"><h3>Documentos nesta pasta</h3><span>${docs.length} ${docs.length === 1 ? "arquivo" : "arquivos"}</span></div>` + docs.map(d => dRow(d)).join("");
+  else if(!folders.length && !selectedClass) h += `<div class="empty">Esta pasta está vazia.</div>`;
   return h;
 }
 function viewSearch(){
@@ -3757,9 +4232,10 @@ function render(){
   const pageNames = { painel: "Painel", fila: "Fila de leitura", seguranca: "Central de Segurança", arquivo: "Documentos arquivados", revisao: "Revisão", aprendizado: "Aprendizado", duplicidades: "Detector de duplicidades", pendencias: "Lista de Arquivos", lixeira: "Lixeira" };
   const pageTitle = isSearch ? "Resultados da busca" : (pageNames[state.tab] || "Arquivo Digital");
   const titleBar = $("#pageTitleBar");
-  titleBar.hidden = false;
+  titleBar.hidden = state.tab === "arquivo" && !isSearch;
   $("#pageTitleText").textContent = pageTitle;
   v.classList.toggle("has-global-page-heading", !titleBar.hidden);
+  v.classList.toggle("archive-modern", state.tab === "arquivo" && !isSearch);
   v.innerHTML = isSearch ? viewSearch() : state.tab === "seguranca" ? viewSecurity() : state.tab === "pendencias" ? viewPendingTag() : state.tab === "painel" ? viewDash() : state.tab === "fila" ? viewQueue() : state.tab === "revisao" ? viewReview() : state.tab === "aprendizado" ? viewKB() : state.tab === "duplicidades" ? viewDuplicates() : state.tab === "lixeira" ? viewTrash() : viewArchive();
   const pageKey = [state.tab, isSearch ? state.q.trim() : "", state.tab === "pendencias" ? (state.pendingTag || "") + "|" + (state.pendingTag === "dash" ? JSON.stringify(state.dashFilter || {}) : "") : ""].join("::");
   if(pageKey !== lastRenderedPageKey){
@@ -4199,9 +4675,12 @@ document.addEventListener("click", async e => {
     case "pending-back": state.tab = "painel"; state.pendingTag = ""; state.sel.clear(); render(); break;
     case "dup-scan": await scanDuplicates(); break;
     case "security-scan": await runSecurityScan(); break;
-    case "mode": state.mode = el.dataset.v; state.path = []; state.sel.clear(); render(); break;
+    case "mode": if(el.dataset.v === "classe"){state.archiveClassView=true;state.mode="pessoa";}else{state.archiveClassView=false;state.mode=el.dataset.v;} state.path = []; state.archiveClassFilter=""; state.sel.clear(); render(); break;
     case "nav": state.path = state.path.slice(0, +el.dataset.i); state.sel.clear(); render(); break;
     case "open": state.path = [...state.path, el.dataset.k]; state.sel.clear(); render(); break;
+    case "folder-favorite": { const m=readArchiveMap(ARCH_FAV_KEY), p=el.dataset.path; if(m[p]) delete m[p]; else m[p]=true; saveArchiveMap(ARCH_FAV_KEY,m); render(); break; }
+    case "folder-class-filter": state.archiveClassFilter=el.dataset.v||""; render(); break;
+    case "folder-set-class": { const p=el.dataset.path, m=readArchiveMap(ARCH_CLASS_KEY), current=m[p]||"", opts=((window.__arqCatalogs&&window.__arqCatalogs.folderClasses)||[]).map(c=>c.nome); const value=prompt("Digite exatamente uma classe cadastrada:\n\n"+opts.join("\n")+"\n\nDeixe vazio para remover a classe.",current); if(value!==null){ const v=value.trim(); if(v&&!opts.includes(v)){toast("Escolha uma classe cadastrada em Cadastros > Classes de Pastas.");break;} if(v)m[p]=v;else delete m[p];saveArchiveMap(ARCH_CLASS_KEY,m);state.archiveClassFilter="";render();}break; }
     case "flat": state.flat = el.checked; render(); break;
     case "sel": if(el.checked) state.sel.add(id); else state.sel.delete(id); if(state.tab === "fila" && !state.q.trim()) render(); else renderBulk(); break;
     case "selall": { const ready = queue().filter(d => d.status === "pending"); if(el.checked) ready.forEach(d => state.sel.add(d.id)); else state.sel.clear(); render(); break; }
@@ -4587,8 +5066,7 @@ document.addEventListener("paste", e => {
 
   /* ---------- painel ---------- */
   const css = document.createElement("style");
-  css.textContent = "#histBtn{position:fixed;left:16px;bottom:16px;z-index:45;border:1px solid #003398;background:#fff;color:#003398;border-radius:999px;padding:9px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}" +
-    "#histPanel{position:fixed;inset:0;z-index:70;background:rgba(15,25,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}#histPanel[hidden]{display:none}" +
+  css.textContent = "#histPanel{position:fixed;inset:0;z-index:70;background:rgba(15,25,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}#histPanel[hidden]{display:none}" +
     "#histPanel .hx-hb{background:#fff;border-radius:14px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px;font-size:14px;color:#1b2a3a}" +
     "#histPanel h3{margin:0 0 6px;font-size:17px}#histPanel .hx-hn{background:#eef3fb;border:1px solid #c9d7ef;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:8px 0 12px}" +
     "#histPanel .hx-hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}#histPanel .hx-hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}" +
@@ -4599,7 +5077,6 @@ document.addEventListener("paste", e => {
     "#histPanel .hx-hi strong{word-break:break-all}#histPanel .hx-hm{font-size:12px;color:#586a7c;word-break:break-all}#histPanel .hx-hsn{font-size:13px;margin-top:4px}#histPanel .hx-hsn mark{background:#ffe27a}" +
     "#histPanel .hx-he{color:#b3261e}#histPanel #histSt{font-size:13px;color:#586a7c}";
   document.head.appendChild(css);
-  const btn = document.createElement("button"); btn.id = "histBtn"; btn.type = "button"; btn.textContent = "📚 Histórico"; btn.title = "Índice do Arquivo Histórico (Fase 1)";
   const panel = document.createElement("div"); panel.id = "histPanel"; panel.hidden = true;
   panel.innerHTML = `<div class="hx-hb" role="dialog" aria-label="Índice do Arquivo Histórico">
     <h3>📚 Índice do Arquivo Histórico <small style="font-weight:400;color:#586a7c">— Fase 1</small></h3>
@@ -4610,7 +5087,7 @@ document.addEventListener("paste", e => {
     <div class="hx-hr" style="margin-top:14px"><input id="histQ" type="search" placeholder='Pesquisar no texto dos PDFs (use aspas para um trecho exato)' autocomplete="off"><button class="btn primary" data-h="search" type="button">Pesquisar</button></div>
     <div class="hx-hr"><button class="btn sm" data-h="lsem" type="button">Ver sem texto (OCR pendente)</button><button class="btn sm" data-h="lerr" type="button">Ver erros</button><button class="btn sm" data-h="retry" type="button">Tentar erros de novo</button></div>
     <div id="histRes"></div></div>`;
-  document.body.appendChild(btn); document.body.appendChild(panel);
+  document.body.appendChild(panel);
   const q = id => panel.querySelector("#" + id);
   function histSay(msg, bad){ const s = q("histSt"); s.textContent = msg; s.className = bad ? "hx-he" : ""; }
   function histDraw(){
@@ -4653,7 +5130,9 @@ document.addEventListener("paste", e => {
   }
   function open(){ panel.hidden = false; histLoad(); }
   function close(){ panel.hidden = true; }
-  btn.addEventListener("click", open);
+  document.addEventListener("click", e => {
+    if(e.target.closest && e.target.closest("[data-hist-open]")){ e.preventDefault(); open(); }
+  });
   panel.addEventListener("mousedown", e => { if(e.target === panel) close(); });
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !panel.hidden) close(); });
   q("histQ").addEventListener("keydown", e => { if(e.key === "Enter") histDoSearch(); });
@@ -4879,28 +5358,24 @@ document.addEventListener("paste", e => {
     "#sxPanel{position:fixed;inset:0;z-index:70;background:rgba(15,25,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}#sxPanel[hidden]{display:none}" +
     "#sxPanel .sx-box{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px;font-size:14px;color:#1b2a3a}" +
     "#sxPanel h3{margin:0 0 8px;font-size:17px}#sxPanel .sx-kv{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;margin:8px 0}#sxPanel .sx-kv b{color:#586a7c;font-weight:600}" +
-    "#sxPanel .sx-act{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#sxPanel .sx-note{background:#eef3fb;border:1px solid #c9d7ef;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-top:10px}#sxPanel .sx-warn{color:#a65b00;font-weight:600}#sxPanel .sx-bad{color:#b3261e}";
+    "#sxPanel .sx-act{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}#sxPanel .sx-act .btn{white-space:normal;min-height:36px}#sxPanel .sx-note{background:#eef3fb;border:1px solid #c9d7ef;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-top:10px}#sxPanel .sx-warn{color:#a65b00;font-weight:600}#sxPanel .sx-bad{color:#b3261e}";
   document.head.appendChild(css);
   const panel = document.createElement("div"); panel.id = "sxPanel"; panel.hidden = false;
-  panel.innerHTML = `<div class="sx-box" role="dialog" aria-label="Dados do sistema"><h3>💾 Dados do sistema</h3>
+  panel.innerHTML = `<div class="sx-box" role="region" aria-label="Operações de dados do sistema"><h3>💾 Dados do sistema</h3>
     <div class="sx-kv" id="sxInfo"></div><div id="sxMsg"></div>
-    <div class="sx-act"><button class="btn" data-sx="pick" type="button">Pasta de armazenamento</button><button class="btn" data-sx="pickcfg" type="button">Pasta de configuração</button><button class="btn ghost" data-sx="clearcfg" type="button">Usar a mesma pasta</button><button class="btn" data-sx="perm" type="button">Liberar acesso</button><button class="btn primary" data-sx="save" type="button">Salvar agora</button><button class="btn" data-sx="dbbackup" type="button">Fazer backup do banco local</button><button class="btn" data-sx="load" type="button">Carregar dados da pasta</button><button class="btn" data-sx="bkexport" type="button">Exportar tudo (1 arquivo)</button><button class="btn" data-sx="bkimport" type="button">Importar tudo</button><button class="btn" data-sx="force" type="button" hidden>Substituir os dados da pasta pelos deste computador</button><button class="btn" data-sx="close" type="button" style="margin-left:auto">Fechar</button></div>
+    <div class="sx-act"><button class="btn primary" data-sx="save" type="button">Salvar agora</button><button class="btn" data-sx="dbbackup" type="button">Fazer backup do banco local</button><button class="btn" data-sx="load" type="button">Carregar dados da pasta</button><button class="btn" data-sx="bkexport" type="button">Exportar tudo (backup)</button><button class="btn" data-sx="bkimport" type="button">Importar tudo</button><button class="btn" data-sx="force" type="button" hidden>Substituir os dados da pasta pelos deste computador</button></div>
     <div class="sx-note"><b>Para usar em outro computador:</b> 1) copie a pasta inteira (com os PDFs e a subpasta ${FOLDER}) e o arquivo HTML do sistema; 2) abra o HTML no Chrome ou no Edge; 3) em “Pasta no computador”, escolha a pasta copiada. O sistema oferece carregar tudo.<br>O salvamento é automático, alguns segundos depois de cada mudança. O arquivo banco-local.json é uma exportação lógica do IndexedDB. Você também pode gerá-lo manualmente no botão “Fazer backup do banco local”; isso não substitui os PDFs nem os demais arquivos de backup. Não copie os arquivos internos do navegador manualmente.<br>Para levar tudo (PDFs, dados, regras e modelos) em um único arquivo, use “Exportar tudo” e, no outro computador, “Importar tudo”.</div></div>`;
   const mount = document.getElementById("sxMount"); if(mount){ mount.appendChild(panel); }
   const q = s => panel.querySelector(s);
   function sxDraw(){
     const has = !!cfgHandle(), L = SX.last, cfgN = state.cfg && state.cfg.handle ? state.cfg.name : (state.dir && state.dir.handle ? state.dir.name : "");
-    q("#sxInfo").innerHTML = [["Pasta de armazenamento (PDFs)", state.dir && state.dir.handle ? esc(state.dir.name) : "nenhuma"], ["Pasta de configuração", state.cfg && state.cfg.handle ? esc(state.cfg.name) : (has ? "a mesma da armazenamento" : "nenhuma")], ["Pasta de dados", has ? esc(cfgN + "/" + FOLDER) : "—"], ["Última gravação", L ? esc(fmtWhen(L.at)) : "ainda não gravou nesta sessão"], ["Conteúdo gravado", L ? `${L.docs} documento(s), ${L.regras} regra(s), ${L.modelos} modelo(s)` : "—"], ["Salvamento automático", !has ? "desligado" : SX.blocked ? "<span class=\"sx-warn\">pausado</span>" : SX.busy ? "gravando…" : "ligado"]].map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("");
+    q("#sxInfo").innerHTML = [["Pasta de armazenamento (PDFs)", state.dir && state.dir.handle ? esc(state.dir.name) : "nenhuma"], ["Pasta de configuração", state.cfg && state.cfg.handle ? esc(state.cfg.name) : (has ? "a mesma da pasta de armazenamento" : "nenhuma")], ["Pasta de dados", has ? esc(cfgN + "/" + FOLDER) : "—"], ["Última gravação", L ? esc(fmtWhen(L.at)) : "ainda não gravou nesta sessão"], ["Conteúdo gravado", L ? `${L.docs} documento(s), ${L.regras} regra(s), ${L.modelos} modelo(s)` : "—"], ["Salvamento automático", !has ? "desligado" : SX.blocked ? "<span class=\"sx-warn\">pausado</span>" : SX.busy ? "gravando…" : "ligado"]].map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("");
     const extra = L && L.semPdf ? `<div class="sx-warn">${L.semPdf} documento(s) arquivado(s) ainda não estão gravados em PDF na pasta. Use “Gravar na pasta” no painel principal.</div>` : "";
     q("#sxMsg").innerHTML = (SX.msg ? `<div class="${SX.blocked ? "sx-warn" : "sx-bad"}">${esc(SX.msg)}</div>` : "") + extra;
-    q('[data-sx="force"]').hidden = !SX.blocked; q('[data-sx="pick"]').hidden = false; q('[data-sx="perm"]').hidden = !has;
+    q('[data-sx="force"]').hidden = !SX.blocked;
   }
   panel.addEventListener("click", async e => {
     const b = e.target.closest("[data-sx]"); if(!b) return; const a = b.dataset.sx;
-    if(a === "pick"){ await pickDir(); sxDraw(); return; }
-    if(a === "pickcfg"){ await pickCfgDir(); sxDraw(); return; }
-    if(a === "clearcfg"){ await forgetCfgDir(); sxDraw(); return; }
-    if(a === "perm"){ if(state.dir.handle) await ensurePerm(); await ensureCfgPerm(); await sxTick(); sxDraw(); return; }
     if(a === "save"){ if((!state.dir.handle || await ensurePerm()) && await ensureCfgPerm()){ const ok = await sxSave(false); if(ok) toast("Dados gravados na pasta."); } sxDraw(); return; }
     if(a === "bkexport"){ close(); await bkExport(); return; }
     if(a === "bkimport"){ close(); bkImport(); return; }
@@ -5020,7 +5495,7 @@ document.addEventListener("paste", e => {
   function toastA(msg){try{if(typeof toast==='function')toast(msg);}catch(e){}}
   function build(){
     const screen=document.createElement('div');screen.id='arqAuthScreen';screen.hidden=true;screen.innerHTML='<div class="authbox"><div class="authbrand"><img alt="Hillo" id="arqAuthLogo" hidden><strong id="arqAuthBrandText">HILLO</strong></div><h2 id="arqAuthTitle">Arquivo Digital</h2><p id="arqAuthDesc"></p><div id="arqAuthFields"></div><div class="autherr" id="arqAuthError"></div><button class="authbtn" id="arqAuthSubmit" type="button"></button><div class="authnote">Acesso individual · Dados armazenados neste navegador</div></div>';
-    const toolbar=document.createElement('div');toolbar.id='arqAuthToolbar';toolbar.hidden=true;toolbar.innerHTML='<div class="side-label admin-label">ADMINISTRAÇÃO</div><span class="at-user" id="arqAuthWho"></span><div class="catalog-nav-group"><button type="button" data-auth="toggle-catalogs" aria-expanded="false" aria-controls="cadastrosSubmenu"><span>📁</span> Cadastros <span class="side-chevron">⌄</span></button><div id="cadastrosSubmenu" hidden><button type="button" class="side-action sub-action" data-auth="companies"><span>🏢</span> Empresa</button><button type="button" class="side-action sub-action" data-auth="folders"><span>📂</span> Pastas</button><button type="button" class="side-action sub-action" data-auth="types"><span>📄</span> Tipos de Documentos</button><button type="button" class="side-action sub-action" data-auth="users"><span>👥</span> Cadastro de Usuários</button></div></div><button class="nav-separate" type="button" data-auth="audit"><span>🛡️</span> Auditoria</button><button class="nav-separate" type="button" data-auth="logout"><span>↪</span> Sair</button><div class="side-footnote">Hillo · Arquivo Digital<br>Dados armazenados neste navegador</div>';
+    const toolbar=document.createElement('div');toolbar.id='arqAuthToolbar';toolbar.hidden=true;toolbar.innerHTML='<div class="side-label admin-label">ADMINISTRAÇÃO</div><span class="at-user" id="arqAuthWho"></span><div class="catalog-nav-group"><button type="button" data-auth="toggle-catalogs" aria-expanded="false" aria-controls="cadastrosSubmenu"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span> Cadastros <span class="side-chevron"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><div id="cadastrosSubmenu" hidden><button type="button" class="side-action sub-action" data-auth="companies"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span> Empresa</button><button type="button" class="side-action sub-action" data-auth="folders"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg></span> Pastas</button><button type="button" class="side-action sub-action" data-auth="types"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span> Tipos de Documentos</button><button type="button" class="side-action sub-action" data-auth="users"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Cadastro de Usuários</button></div></div><button class="nav-separate" type="button" data-auth="audit"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span> Auditoria</button><button class="nav-separate" type="button" data-auth="logout"><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span> Sair</button><div class="side-footnote">Hillo · Arquivo Digital<br>Dados armazenados neste navegador</div>';
     const panel=document.createElement('div');panel.id='arqAuthPanel';panel.hidden=true;panel.innerHTML='<div class="ap-box"><div class="ap-head"><h2 id="arqAuthPanelTitle">Gestão do sistema</h2><button type="button" data-auth="close">Fechar ✕</button></div><div class="ap-body" id="arqAuthPanelBody"></div></div>';
     const appin=document.querySelector('.appin');if(appin)appin.appendChild(toolbar);else document.body.appendChild(toolbar);document.body.append(screen,panel);
     const logo=document.querySelector('.brandlogo');if(logo){const im=$a('#arqAuthLogo');im.src=logo.src;im.hidden=false;$a('#arqAuthBrandText').hidden=true;}
@@ -5062,7 +5537,7 @@ document.addEventListener("paste", e => {
   }
   function enter(){ initCatalogs();if(typeof render==='function')render();document.documentElement.classList.remove('auth-login-open');document.body.classList.remove('auth-login-open');$a('#arqAuthScreen').hidden=true;$a('#arqAuthToolbar').hidden=false;$a('#arqAuthWho').textContent=A.session.nome+' · '+(A.session.perfil==='admin'?'Administrador':'Operador');installToolbar();record('auditoria','Acesso autorizado','Sessão iniciada',A.session.perfil);persist(); }
   async function logout(){record('auditoria','Logout','Sessão encerrada','');await persist();A.session=null;try{sessionStorage.removeItem('arquivo_digital_user');}catch(e){}$a('#arqAuthToolbar').hidden=true;$a('#arqAuthPanel').hidden=true;showAuth(false);}
-  const ACTION_PERM={pick:'importar',pickdir:'importar',tab:'visualizar',mode:'visualizar',nav:'visualizar',open:'visualizar',flat:'visualizar',sel:'visualizar',selall:'visualizar',view:'visualizar',showtext:'visualizar','doc-history':'visualizar',edit:'editar','ed-save':'editar','fix-save':'editar','fix-edit':'editar','rv-recalc':'revisar','rv-learn':'revisar','rv-confirm':'revisar','rv-save-arch':'revisar','review-open':'revisar','archive-sel':'arquivar','archive-all':'arquivar',del:'excluir','b-del':'excluir','remove-sel':'excluir','t-purge':'excluir','t-empty':'excluir','folder-del':'pastas', 't-restore':'excluir','t-restore-all':'excluir',reset:'excluir',hardreset:'excluir',share:'exportar',dl:'exportar','b-dl':'exportar','b-share':'exportar','export-all':'exportar','bk-export':'backup','bk-import':'backup','kb-save':'aprendizado','kb-edit':'aprendizado','kb-cancel':'aprendizado','kb-del':'aprendizado','kb-boot':'aprendizado','kb-apply':'aprendizado','kb-test':'aprendizado','kb-export':'aprendizado','kb-import':'aprendizado',teach:'aprendizado',tk:'aprendizado',tmode:'aprendizado',tclr:'aprendizado',tsave:'aprendizado',tdel:'aprendizado','dir-pick':'pastas','dir-forget':'pastas','dir-forgetall':'pastas','dir-rescan':'pastas','dir-sync':'pastas','dir-syncfull':'pastas','dir-fix':'pastas','cfg-pick':'pastas','cfg-clear':'pastas','dir-grant':'pastas','folders-open':'pastas',reread:'revisar',reocr:'revisar','fix-reread':'revisar','fix-reread-all':'revisar','fix-date':'editar','fix-name':'editar','fix-edit':'editar','ed-save':'editar','kbfile':'aprendizado'};
+  const ACTION_PERM={pick:'importar',pickdir:'importar',tab:'visualizar',mode:'visualizar',nav:'visualizar',open:'visualizar',flat:'visualizar',sel:'visualizar',selall:'visualizar',view:'visualizar',showtext:'visualizar','doc-history':'visualizar',edit:'editar','ed-save':'editar','fix-save':'editar','fix-edit':'editar','rv-recalc':'revisar','rv-learn':'revisar','rv-confirm':'revisar','rv-save-arch':'revisar','review-open':'revisar','archive-sel':'arquivar','archive-all':'arquivar',del:'excluir','b-del':'excluir','remove-sel':'excluir','t-purge':'excluir','t-empty':'excluir','folder-del':'pastas', 't-restore':'excluir','t-restore-all':'excluir',reset:'excluir',hardreset:'excluir',share:'exportar',dl:'exportar','b-dl':'exportar','b-share':'exportar','export-all':'exportar','bk-export':'backup','bk-import':'backup','kb-save':'aprendizado','kb-edit':'aprendizado','kb-cancel':'aprendizado','kb-del':'aprendizado','kb-boot':'aprendizado','kb-apply':'aprendizado','kb-test':'aprendizado','kb-export':'aprendizado','kb-import':'aprendizado',teach:'aprendizado',tk:'aprendizado',tmode:'aprendizado',tclr:'aprendizado',tsave:'aprendizado',tdel:'aprendizado','dir-pick':'pastas','dir-forget':'pastas','dir-forgetall':'pastas','dir-rescan':'pastas','dir-sync':'pastas','dir-syncfull':'pastas','dir-fix':'pastas','cfg-pick':'pastas','cfg-clear':'pastas','dir-grant':'pastas','folders-open':'pastas','folder-favorite':'visualizar','folder-class-filter':'visualizar','folder-set-class':'pastas',reread:'revisar',reocr:'revisar','fix-reread':'revisar','fix-reread-all':'revisar','fix-date':'editar','fix-name':'editar','fix-edit':'editar','ed-save':'editar','kbfile':'aprendizado'};
   function blocked(msg){toastA(msg||'Seu usuário não tem permissão para realizar esta ação.');}
   const AUDIT_WRAPPED_ACTS=new Set(['pick','pickdir','archive-sel','archive-all','del','remove-sel','t-purge','t-empty','t-restore','t-restore-all','ed-save','rv-save-arch','reread','reocr','reset','hardreset' ,'rv-learn','rv-confirm','kb-save','bk-export','bk-import','dir-sync','dir-syncfull','dir-rescan','folder-del','fix-save']);
   document.addEventListener('click',e=>{
@@ -5117,7 +5592,8 @@ document.addEventListener("paste", e => {
     wrap('fixSaveDate','editar','Corrigiu data do documento',{target:a=>a[0]||''});
   }
   function openPanel(tab){
-    const catalogTabs=['companies','folders','types'];
+    if(tab==='folderClasses'){A.folderCatalogView='classes';tab='folders';}else if(tab==='folders'){A.folderCatalogView='folders';}
+    const catalogTabs=['companies','folders','folderClasses','types'];
     if(catalogTabs.includes(tab)&&A.session.perfil!=='admin'){blocked('Somente administrador pode gerenciar os cadastros.');return;}
     if(tab==='users'&&A.session.perfil!=='admin'){blocked('Somente administrador pode gerenciar usuários.');return;}
     if(tab==='audit'&&!can('auditoria')){blocked('Seu usuário não tem permissão para consultar a auditoria.');return;}
@@ -5127,52 +5603,108 @@ document.addEventListener("paste", e => {
     if(tab==='folders'&&typeof state!=='undefined'&&state.dir.handle&&state.dir.perm==='granted'){loadDiskFolders().then(()=>{if(A.tab==='folders'&&!$a('#arqAuthPanel').hidden)drawPanel();}).catch(()=>{});}
   }
   function drawPanel(){
-    const title={users:'Cadastro de Usuários',types:'Tipos de Documentos',folders:'Pastas',companies:'Empresas',audit:'Auditoria'};$a('#arqAuthPanelTitle').textContent=title[A.tab]||'Cadastros';
+    const title={users:'Cadastro de Usuários',types:'Tipos de Documentos',folders:'Pastas',folderClasses:'Classes de Pastas',companies:'Empresas',audit:'Auditoria'};$a('#arqAuthPanelTitle').textContent=title[A.tab]||'Cadastros';
     const box=$a('#arqAuthPanel .ap-box'),bodyEl=$a('#arqAuthPanelBody');
-    const compactCatalog=['folders','types','companies'].includes(A.tab);
+    const compactCatalog=['folders','folderClasses','types','companies'].includes(A.tab);
     if(box){box.classList.toggle('ap-folders',A.tab==='folders');box.classList.toggle('ap-catalog',compactCatalog);}
     if(bodyEl){bodyEl.classList.toggle('ap-folders-body',A.tab==='folders');bodyEl.classList.toggle('ap-catalog-body',compactCatalog);bodyEl.classList.toggle('ap-types-body',A.tab==='types');}
-    const body=A.tab==='users'?usersHTML():A.tab==='types'?catalogHTML('types'):A.tab==='folders'?catalogHTML('folders'):A.tab==='companies'?catalogHTML('companies'):auditHTML();
+    const body=A.tab==='users'?usersHTML():A.tab==='types'?catalogHTML('types'):A.tab==='folders'?folderCatalogHTML():A.tab==='folderClasses'?folderCatalogHTML():A.tab==='companies'?catalogHTML('companies'):auditHTML();
     bodyEl.innerHTML=body;
   }
+  function folderCatalogHTML(){
+    const view=A.folderCatalogView||'folders';
+    const tabs=`<div class="ap-folder-tabs" role="tablist" aria-label="Cadastro de pastas"><button type="button" role="tab" aria-selected="${view==='folders'}" class="${view==='folders'?'active':''}" data-auth="folder-view" data-view="folders">📁 Pastas</button><button type="button" role="tab" aria-selected="${view==='classes'}" class="${view==='classes'?'active':''}" data-auth="folder-view" data-view="classes">🏷️ Classes</button></div>`;
+    return tabs+(view==='classes'?catalogHTML('folderClasses'):catalogHTML('folders'));
+  }
+  function openFolderModal(id,folderName){
+    let entry=id?(A.state.folders||[]).find(x=>String(x.id)===String(id)):null;
+    if(!entry&&folderName){entry=(A.state.folders||[]).find(x=>String(x.nome||'').toLocaleLowerCase('pt-BR')===String(folderName).toLocaleLowerCase('pt-BR'))||{id:null,nome:folderName,subpastas:[],classId:''};}
+    A.catalogEdit=entry&&entry.id?{kind:'folders',id:entry.id,index:null}:null;
+    const old=document.getElementById('apFolderModal');if(old)old.remove();
+    const modal=document.createElement('div');modal.id='apFolderModal';modal.className='ap-folder-modal';modal.innerHTML=`<div class="ap-folder-modal-backdrop" data-auth="close-folder-modal"></div><section class="ap-folder-modal-card" role="dialog" aria-modal="true" aria-labelledby="apFolderModalTitle"><header><div><span class="ap-folder-modal-icon">📁</span><div><h3 id="apFolderModalTitle">${entry?'Editar pasta principal':'Cadastrar pasta principal'}</h3><p>Defina o nome, as subpastas e a classe desta pasta.</p></div></div><button type="button" class="ap-folder-modal-close" data-auth="close-folder-modal" aria-label="Fechar">✕</button></header><div class="ap-folder-modal-fields"><div><label for="catalogName">Nome da pasta principal</label><input id="catalogName" value="${escA(entry?.nome||'')}" placeholder="Ex.: CLIENTES" autocomplete="off"></div><div><label for="catalogSub">Subpastas (separe por vírgula)</label><input id="catalogSub" value="${escA((entry?.subpastas||[]).join(', '))}" placeholder="Ex.: CLIENTE A, CLIENTE B"></div><div><label for="catalogClass">Classe da pasta</label><select id="catalogClass"><option value="">Sem classe</option>${(A.state.folderClasses||[]).map(c=>`<option value="${escA(c.id)}" ${String(entry?.classId||'')===String(c.id)?'selected':''}>${escA(c.nome)}</option>`).join('')}</select><small>A classe será aplicada à pasta principal e herdada pelas subpastas.</small></div></div><footer><button type="button" class="ap-btn ghost" data-auth="close-folder-modal">Cancelar</button><button type="button" class="ap-btn" data-auth="catalog-save" data-kind="folders">${entry?'Salvar alterações':'＋ Cadastrar pasta'}</button></footer></section>`;
+    $a('#arqAuthPanel').appendChild(modal);
+    const classSelect=modal.querySelector('#catalogClass');
+    if(classSelect)classSelect.value=String(entry?.classId||'');
+    setTimeout(()=>{const input=modal.querySelector('#catalogName');if(input){input.focus();input.select();}},30);
+  }
   function catalogHTML(kind){
-    const cfg={types:{hint:'Essas opções aparecem no campo Tipo durante a leitura e a revisão.'},folders:{hint:'Confira as pastas que já existem no sistema antes de cadastrar uma nova. A lista reúne pastas do catálogo, documentos, regras de leitura e pastas do computador conectado.'},companies:{hint:'Essas empresas aparecem na seleção Empresa Grupo Hillo.'}}[kind];
+    const cfg={types:{hint:'Essas opções aparecem no campo Tipo durante a leitura e a revisão.'},folders:{hint:'Cadastre as pastas principais e suas subpastas. Você também pode definir a classe que identifica cada pasta na área de Documentos Arquivados.'},folderClasses:{hint:'Crie e organize classes para agrupar suas pastas. As quatro classes sugeridas já vêm cadastradas e podem ser renomeadas ou excluídas.'},companies:{hint:'Essas empresas aparecem na seleção Empresa Grupo Hillo.'}}[kind];
     let rows='';
     if(kind==='types')rows=(A.state.types||[]).map(x=>`<tr><td>${escA(x.nome)}</td><td>${x.builtin?'Padrão do sistema':'Personalizado'}</td><td><button class="ap-btn ghost" data-auth="catalog-edit" data-kind="types" data-id="${x.id}">Editar nome</button>${x.builtin?'':' <button class="ap-btn danger" data-auth="catalog-delete" data-kind="types" data-id="'+x.id+'">Excluir</button>'}</td></tr>`).join('');
+    if(kind==='folderClasses')rows=(A.state.folderClasses||[]).map(x=>`<tr><td><b>${escA(x.nome)}</b></td><td>${x.builtin?'Sugestão inicial':'Personalizada'}</td><td><button class="ap-btn ghost" data-auth="catalog-edit" data-kind="folderClasses" data-id="${x.id}">Editar</button> <button class="ap-btn danger" data-auth="catalog-delete" data-kind="folderClasses" data-id="${x.id}">Excluir</button></td></tr>`).join('');
     if(kind==='companies')rows=(A.state.companies||[]).map((x,i)=>`<tr><td>${escA(x)}</td><td><button class="ap-btn ghost" data-auth="catalog-edit" data-kind="companies" data-index="${i}">Editar</button> <button class="ap-btn danger" data-auth="catalog-delete" data-kind="companies" data-index="${i}">Excluir</button></td></tr>`).join('');
     if(kind==='folders'){
       const catalog=A.state.folders||[],known=typeof allFolders==='function'?allFolders():catalog.flatMap(x=>[x.nome,...(x.subpastas||[]).map(sub=>x.nome+' / '+sub)]),norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),unique=[...new Set([...known,...catalog.flatMap(x=>[x.nome,...(x.subpastas||[]).map(sub=>x.nome+' / '+sub)])])].sort((a,b)=>a.localeCompare(b,'pt'));
-      rows=unique.map(n=>{const root=n.split(' / ')[0],entry=catalog.find(x=>norm(x.nome)===norm(root)),isSub=n.includes(' / '),isCatalog=!!entry&&(isSub?(entry.subpastas||[]).some(v=>norm(v)===norm(n.split(' / ').slice(1).join(' / '))):true);return `<tr><td>${isSub?'↳ ':''}<b>${escA(n)}</b><div class="ap-muted" style="font-size:11px">${isCatalog?'Cadastrada no catálogo':'Encontrada nos documentos, regras ou pastas do computador'}</div></td><td>${!isSub&&entry?'<button class="ap-btn ghost" data-auth="catalog-edit" data-kind="folders" data-id="'+entry.id+'">Editar</button> <button class="ap-btn danger" data-auth="catalog-delete" data-kind="folders" data-id="'+entry.id+'">Excluir cadastro</button>':''}</td></tr>`;}).join('');
+      rows=unique.map(n=>{const root=n.split(' / ')[0],entry=catalog.find(x=>norm(x.nome)===norm(root)),isSub=n.includes(' / '),isCatalog=!!entry&&(isSub?(entry.subpastas||[]).some(v=>norm(v)===norm(n.split(' / ').slice(1).join(' / '))):true);const cls=(A.state.folderClasses||[]).find(c=>c.id===entry?.classId);return `<tr><td>${isSub?'↳ ':''}<b>${escA(n)}</b><div class="ap-muted" style="font-size:11px">${isCatalog?'Cadastrada no catálogo':'Encontrada nos documentos, regras ou pastas do computador'}${!isSub&&cls?' · Classe: '+escA(cls.nome):''}</div></td><td>${!isSub?'<button class="ap-btn ghost" data-auth="catalog-edit" data-kind="folders" '+(entry?'data-id="'+entry.id+'"':'data-folder-name="'+escA(root)+'"')+'>Editar</button>'+(entry?' <button class="ap-btn danger" data-auth="catalog-delete" data-kind="folders" data-id="'+entry.id+'">Excluir cadastro</button>':''):''}</td></tr>`;}).join('');
     }
-    const add=kind==='folders'?'<div class="ap-form"><div><label>Nome da pasta principal</label><input id="catalogName" placeholder="Ex.: FINANCEIRO"></div><div><label>Subpastas (separe por vírgula)</label><input id="catalogSub" placeholder="Ex.: CONTAS A PAGAR, CONTAS A RECEBER"></div></div>':`<div class="ap-form"><div><label>${kind==='types'?'Nome do tipo de documento':'Nome da empresa'}</label><input id="catalogName" placeholder="Digite o nome"></div></div>`;
-    return `<div class="ap-card"><p class="ap-muted">${cfg.hint}</p>${add}<div class="ap-row" style="margin:12px 0"><button class="ap-btn" data-auth="catalog-save" data-kind="${kind}">＋ Cadastrar ${kind==='types'?'tipo':kind==='folders'?'pasta':'empresa'}</button><span class="ap-muted">${kind==='types'?(A.state.types||[]).length:kind==='folders'?(A.state.folders||[]).length:(A.state.companies||[]).length} cadastro(s)</span></div><div class="ap-table"><table><thead><tr><th>${kind==='types'?'Tipo de documento':kind==='folders'?'Pasta e subpastas':'Empresa'}</th>${kind==='types'?'<th>Origem</th>':''}<th>Ações</th></tr></thead><tbody>${rows||`<tr><td colspan="${kind==='types'?3:2}">Nenhum cadastro adicional.</td></tr>`}</tbody></table></div></div>`;
+    const add=kind==='folders'?'':kind==='folderClasses'?'<section class="ap-class-form"><div class="ap-class-form-top"><span class="ap-class-form-icon">⌑</span><div><strong>Nova classe de pasta</strong><small>Organize seus documentos por áreas ou finalidades.</small></div></div><label for="catalogName">Nome da classe</label><input id="catalogName" placeholder="Ex.: Jurídico, RH, Fiscal..." autocomplete="off"><p>Escolha um nome fácil de reconhecer. Você poderá alterar ou excluir esta classe quando quiser.</p></section>':`<div class="ap-form"><div><label>${kind==='types'?'Nome do tipo de documento':'Nome da empresa'}</label><input id="catalogName" placeholder="Digite o nome"></div></div>`;
+    return `<div class="ap-card"><p class="ap-muted">${cfg.hint}</p>${add}<div class="ap-row" style="margin:12px 0"><button class="ap-btn" data-auth="${kind==='folders'?'new-folder':'catalog-save'}" data-kind="${kind}">＋ Cadastrar ${kind==='types'?'tipo':kind==='folders'?'pasta':kind==='folderClasses'?'classe':'empresa'}</button><span class="ap-muted">${kind==='types'?(A.state.types||[]).length:kind==='folders'?(A.state.folders||[]).length:kind==='folderClasses'?(A.state.folderClasses||[]).length:(A.state.companies||[]).length} cadastro(s)</span></div><div class="ap-table ${kind==='folderClasses'?'ap-folder-classes-table':''}"><table><thead><tr><th>${kind==='types'?'Tipo de documento':kind==='folders'?'Pasta e subpastas':kind==='folderClasses'?'Classe de pasta':'Empresa'}</th>${kind==='types'||kind==='folderClasses'?'<th>Origem</th>':''}<th>Ações</th></tr></thead><tbody>${rows||`<tr><td colspan="${kind==='types'||kind==='folderClasses'?3:2}">Nenhum cadastro adicional.</td></tr>`}</tbody></table></div></div>`;
   }
   function syncCatalogs(){
     const list=A.state.types||[];for(const k of Object.keys(TYPES)){if(!list.some(x=>x.id===k))delete TYPES[k];}
     list.forEach(x=>{if(x.id&&x.nome)TYPES[x.id]=x.nome;});
-    window.__arqCatalogs={types:list.map(x=>({...x})),folders:(A.state.folders||[]).map(x=>({...x,subpastas:[...(x.subpastas||[])]})),companies:[...(A.state.companies||[])]};
+    window.__arqCatalogs={types:list.map(x=>({...x})),folders:(A.state.folders||[]).map(x=>({...x,subpastas:[...(x.subpastas||[])]})),companies:[...(A.state.companies||[])],folderClasses:(A.state.folderClasses||[]).map(x=>({...x}))};
   }
   function initCatalogs(){
     if(!Array.isArray(A.state.types)||!A.state.types.length)A.state.types=Object.entries(TYPES).map(([id,nome])=>({id,nome,builtin:true}));
-    A.state.folders=Array.isArray(A.state.folders)?A.state.folders:[];A.state.companies=Array.isArray(A.state.companies)?A.state.companies:[];syncCatalogs();
+    A.state.folders=Array.isArray(A.state.folders)?A.state.folders:[];
+    // Migração de segurança: cada pasta precisa de um ID próprio e estável.
+    // Cadastros antigos/importados podem conter IDs vazios ou repetidos; nesse
+    // caso, os botões de edição acabam apontando para a mesma pasta.
+    const usedFolderIds=new Set();
+    A.state.folders=A.state.folders.map(folder=>{
+      const item=folder&&typeof folder==='object'?{...folder}: {nome:String(folder||'')};
+      let id=String(item.id||'').trim();
+      if(!id||usedFolderIds.has(id)){
+        const base='folder_'+slugCatalog(item.nome||'pasta');
+        id=base+'_'+uidA().replace(/[^a-zA-Z0-9]/g,'').slice(-8);
+        while(usedFolderIds.has(id))id=base+'_'+uidA().replace(/[^a-zA-Z0-9]/g,'').slice(-8);
+      }
+      usedFolderIds.add(id);
+      item.id=id;
+      item.nome=String(item.nome||'').trim();
+      item.classId=String(item.classId||'');
+      item.subpastas=Array.isArray(item.subpastas)?[...item.subpastas]:[];
+      return item;
+    });
+    A.state.companies=Array.isArray(A.state.companies)?A.state.companies:[];
+    if(!Array.isArray(A.state.folderClasses))A.state.folderClasses=[{id:'fc_importantes',nome:'Documentos Importantes',builtin:true},{id:'fc_financeiro',nome:'Financeiro',builtin:true},{id:'fc_pessoal',nome:'Pessoal',builtin:true},{id:'fc_fornecedores',nome:'Fornecedores',builtin:true}];
+    syncCatalogs();
   }
   function catalogForm(kind,id,index){
+    if(kind==='folders'){openFolderModal(id);return;}
     let value='',subvalue='';
     if(kind==='types')value=A.state.types.find(v=>v.id===id)?.nome||'';
     if(kind==='companies')value=A.state.companies[Number(index)]||'';
     if(kind==='folders'){const x=A.state.folders.find(v=>v.id===id);value=x?.nome||'';subvalue=(x?.subpastas||[]).join(', ');}
-    const input=$a('#catalogName'),sub=$a('#catalogSub');if(input)input.value=value;if(sub)sub.value=subvalue;
+    if(kind==='folderClasses')value=A.state.folderClasses.find(v=>v.id===id)?.nome||'';
+    const input=$a('#catalogName'),sub=$a('#catalogSub');if(input)input.value=value;if(sub)sub.value=subvalue;if(kind==='folders'){const sel=$a('#catalogClass'),x=A.state.folders.find(v=>v.id===id);if(sel)sel.value=x?.classId||'';}
     A.catalogEdit={kind,id,index:index==null?null:Number(index)};
-    const b=$a('[data-auth="catalog-save"]');if(b)b.textContent='Salvar alterações';
+    const editor=$a('#apFolderEditor'),title=$a('#apFolderEditorTitle'),cancel=$a('[data-auth="cancel-folder-edit"]');
+    if(kind==='folders'){const body=$a('#arqAuthPanelBody');if(body)body.classList.add('ap-folder-editing');if(title)title.textContent='Editar pasta principal';if(cancel)cancel.hidden=false;if(editor){editor.classList.add('is-editing');editor.scrollIntoView({behavior:'smooth',block:'center'});}}
+    const b=$a('[data-auth="catalog-save"]');if(b)b.textContent='Salvar alterações';if(input){input.focus();input.select();}
   }
   function slugCatalog(v){return String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'tipo_'+uidA();}
   async function saveCatalog(kind){
-    const name=($a('#catalogName')?.value||'').trim(),sub=($a('#catalogSub')?.value||'').trim();if(!name){toastA('Informe um nome antes de salvar.');return;}
+    // Garante objetos independentes para cada pasta. Se algum carregamento antigo
+    // tiver reutilizado a mesma referência de objeto em várias posições do array,
+    // editar uma delas poderia alterar todas as demais.
+    if(kind==='folders'&&Array.isArray(A.state.folders)){
+      A.state.folders=A.state.folders.map(f=>({...f,subpastas:Array.isArray(f.subpastas)?[...f.subpastas]:[]}));
+    }
+    // Para pastas, leia os campos exclusivamente do modal aberto.
+    const folderForm=kind==='folders'?document.getElementById('apFolderModal'):null;
+    const field=(selector)=>folderForm?folderForm.querySelector(selector):$a(selector);
+    const name=(field('#catalogName')?.value||'').trim();
+    const sub=(field('#catalogSub')?.value||'').trim();
+    const classId=kind==='folders'?(field('#catalogClass')?.value||''):($a('#catalogClass')?.value||'');
+    if(!name){toastA('Informe um nome antes de salvar.');return;}
     const edit=A.catalogEdit&&A.catalogEdit.kind===kind?A.catalogEdit:null;
     if(kind==='types'){
       if(edit){const x=A.state.types.find(v=>v.id===edit.id);if(x)x.nome=name;}
       else{let id=slugCatalog(name);if(A.state.types.some(x=>x.id===id)||TYPES[id])id+='_'+uidA().slice(-4);A.state.types.push({id,nome:name,builtin:false});}
     }
+    if(kind==='folderClasses'){const duplicate=A.state.folderClasses.find(x=>x.id!==(edit?.id||'')&&x.nome.trim().toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'));if(duplicate){toastA('Já existe uma classe com esse nome.');return;}if(edit){const x=A.state.folderClasses.find(v=>v.id===edit.id);if(x)x.nome=name;}else A.state.folderClasses.push({id:'fc_'+slugCatalog(name)+'_'+uidA().slice(-4),nome:name,builtin:false});}
     if(kind==='companies'){
       if(edit)A.state.companies[edit.index]=name;else A.state.companies.push(name);
       A.state.companies=[...new Set(A.state.companies.map(x=>String(x).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
@@ -5180,7 +5712,10 @@ document.addEventListener("paste", e => {
     if(kind==='folders'){
       const clean=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
       const similarity=(a,b)=>{a=clean(a);b=clean(b);if(!a||!b)return 0;if(a===b)return 1;if(a.includes(b)||b.includes(a))return Math.min(a.length,b.length)/Math.max(a.length,b.length);const grams=v=>{const out=new Set(),z=' '+v+' ';for(let i=0;i<z.length-2;i++)out.add(z.slice(i,i+3));return out;},ga=grams(a),gb=grams(b);let hit=0;for(const g of ga)if(gb.has(g))hit++;return 2*hit/(ga.size+gb.size);};
-      const current=edit?A.state.folders.find(v=>v.id===edit.id):null,known=typeof allFolders==='function'?allFolders():[];
+      const current=edit?A.state.folders.find(v=>String(v.id)===String(edit.id)):null,known=typeof allFolders==='function'?allFolders():[];
+      // Fotografa as classes das demais pastas para garantir que uma edição
+      // altere exclusivamente o cadastro selecionado.
+      const otherFolderClasses=new Map(A.state.folders.filter(v=>!current||String(v.id)!==String(current.id)).map(v=>[String(v.id),String(v.classId||'')]));
       const roots=[...new Set([...known.map(v=>String(v).split(' / ')[0]),...(A.state.folders||[]).map(v=>v.nome)])];
       const catalogNames=(A.state.folders||[]).map(v=>v.nome);
       const exact=catalogNames.find(v=>clean(v)===clean(name)&&(!current||clean(v)!==clean(current.nome)));
@@ -5190,19 +5725,61 @@ document.addEventListener("paste", e => {
       const subs=[];for(const raw of sub.split(',')){const v=raw.trim();if(v&&!subs.some(old=>clean(old)===clean(v)))subs.push(v);}
       const oldSubs=current?.subpastas||[],knownSubs=known.filter(v=>String(v).includes(' / ')).map(v=>String(v).split(' / ').slice(1).join(' / ')).filter(v=>!oldSubs.some(old=>clean(old)===clean(v)));
       for(const sn of subs){const near=knownSubs.filter(v=>similarity(v,sn)>=0.72);if(near.length&&!confirm('A subpasta "'+sn+'" é parecida com '+near.join(', ')+'. Deseja cadastrá-la mesmo assim?'))return;}
-      let x=current;if(!x){x={id:'f'+uidA(),nome:name,subpastas:[]};A.state.folders.push(x);}else x.nome=name;
+      let x=current;
+      if(edit&&current){
+        const matches=A.state.folders.filter(folder=>String(folder.id)===String(edit.id));
+        if(matches.length!==1){toastA('Não foi possível identificar uma única pasta para editar. Atualize os cadastros e tente novamente.');return;}
+      }
+      const oldRoot=current?String(current.nome||'').trim():'';
+      if(edit&&!current){toastA('A pasta que você está tentando editar não foi encontrada. Atualize a lista e tente novamente.');return;}
+      if(!x){x={id:'f'+uidA(),nome:name,subpastas:[],classId:''};A.state.folders.push(x);}
+      else {
+        // Renomear a pasta principal preserva a árvore e atualiza os documentos vinculados.
+        const renamed=oldRoot && clean(oldRoot)!==clean(name);
+        if(renamed){
+          const conflicts=(A.state.folders||[]).some(f=>f.id!==current.id&&clean(f.nome)===clean(name));
+          if(conflicts){toastA('Já existe outra pasta principal com esse nome.');return;}
+          const affected=(typeof state!=='undefined'&&Array.isArray(state.docs)?state.docs:[]).filter(d=>d.folderName&&clean(d.folderName)===clean(oldRoot));
+          const before=affected.map(d=>({doc:d,snapshot:typeof docSnapshot==='function'?docSnapshot(d):{id:d.id,folderName:d.folderName,subFolder:d.subFolder}}));
+          affected.forEach(d=>{d.folderName=name.toUpperCase();delete d._hay;});
+          if(typeof dbPut==='function') for(const d of affected) await dbPut(d);
+          if(typeof addDocHistory==='function') for(const item of before){const d=item.doc;addDocHistory(d,'Alteração da pasta principal',item.snapshot,typeof docSnapshot==='function'?docSnapshot(d):{id:d.id,folderName:d.folderName,subFolder:d.subFolder},'Pasta principal renomeada de “'+oldRoot+'” para “'+name+'”. A subpasta foi preservada.');}
+          for(const key of ['arquivo-digital-folder-favorites-v1','arquivo-digital-folder-classes-v1']){
+            try{const map=JSON.parse(localStorage.getItem(key)||'{}'),next={};Object.entries(map).forEach(([path,value])=>{const parts=String(path).split(' / ');if(clean(parts[0])===clean(oldRoot))parts[0]=name;next[parts.join(' / ')]=value;});localStorage.setItem(key,JSON.stringify(next));}catch(e){}
+          }
+          if(typeof record==='function')record('auditoria','Alterou pasta',oldRoot+' → '+name,affected.length+' documento(s) atualizados; subpastas preservadas.',{command:'Alterou pasta',performed:'Renomeou pasta principal e preservou suas subpastas',status:'Concluído'});
+        }
+        x.nome=name;
+      }
       x.subpastas=subs;
+      // A classe pertence somente a esta pasta principal. As demais pastas
+      // mantêm seus próprios classId; as subpastas herdam a classe na exibição.
+      x.classId=String(classId||'');
+      // Restaura explicitamente a classe original de todas as outras pastas.
+      A.state.folders.forEach(folder=>{
+        const id=String(folder.id);
+        if(otherFolderClasses.has(id))folder.classId=otherFolderClasses.get(id);
+      });
+      // Impede referências compartilhadas entre cadastros após a gravação.
+      A.state.folders=A.state.folders.map(folder=>({...folder,subpastas:[...(folder.subpastas||[])]}));
     }
     A.catalogEdit=null;initCatalogs();
     await persist();
     const saved=await getA('state');
-    if(!saved||JSON.stringify(saved.companies||[])!==JSON.stringify(A.state.companies||[])||JSON.stringify(saved.types||[])!==JSON.stringify(A.state.types||[])||JSON.stringify(saved.folders||[])!==JSON.stringify(A.state.folders||[]))throw new Error('A conferência dos dados gravados não foi concluída.');
+    if(!saved||JSON.stringify(saved.companies||[])!==JSON.stringify(A.state.companies||[])||JSON.stringify(saved.types||[])!==JSON.stringify(A.state.types||[])||JSON.stringify(saved.folders||[])!==JSON.stringify(A.state.folders||[])||JSON.stringify(saved.folderClasses||[])!==JSON.stringify(A.state.folderClasses||[]))throw new Error('A conferência dos dados gravados não foi concluída.');
+    if(kind==='folders'&&saved.folders){
+      const expected=new Map(A.state.folders.map(folder=>[String(folder.id),String(folder.classId||'')]));
+      const mismatch=saved.folders.some(folder=>expected.has(String(folder.id))&&String(folder.classId||'')!==expected.get(String(folder.id)));
+      if(mismatch)throw new Error('A classe de uma pasta diferente foi alterada durante a gravação.');
+    }
+    const folderModal=$a('#apFolderModal');if(folderModal)folderModal.remove();
     drawPanel();
     try{if(typeof render==='function')render();}catch(renderErr){console.error('Cadastro salvo, mas a atualização da tela principal falhou.',renderErr);}
     toastA('Cadastro salvo e conferido com sucesso.');
   }
   async function deleteCatalog(kind,id,index){
     if(kind==='types'){const x=A.state.types.find(v=>v.id===id);if(!x||x.builtin)return;if((typeof state!=='undefined'&&state.docs.some(d=>d.type===id))||(typeof KB!=='undefined'&&KB.some(k=>k.type===id))){toastA('Esse tipo já está vinculado a documentos ou regras de leitura e não pode ser excluído.');return;}A.state.types=A.state.types.filter(v=>v.id!==id);}
+    if(kind==='folderClasses'){A.state.folderClasses=A.state.folderClasses.filter(v=>v.id!==id);A.state.folders.forEach(f=>{if(f.classId===id)f.classId='';});}
     if(kind==='companies')A.state.companies.splice(Number(index),1);
     if(kind==='folders')A.state.folders=A.state.folders.filter(v=>v.id!==id);
     initCatalogs();await persist();drawPanel();if(typeof render==='function')render();toastA('Cadastro excluído.');
@@ -5260,7 +5837,7 @@ document.addEventListener("paste", e => {
       '<p class="ap-audit-foot">Os filtros podem ser combinados. A impressão considera apenas os registros exibidos; a exportação mantém a opção de baixar todos os registros originais.</p></div>';
   }
   async function panelClick(e){const b=e.target.closest('[data-auth]');if(!b)return;const a=b.dataset.auth,id=b.dataset.id;
-    if(a==='close'){$a('#arqAuthPanel').hidden=true;return;}if(a==='tab-types'||a==='tab-folders'||a==='tab-companies'){A.tab=a.slice(4);A.catalogEdit=null;drawPanel();return;}if(a==='catalog-save'){const kind=b.dataset.kind;b.disabled=true;b.textContent='Salvando...';try{await saveCatalog(kind);}catch(err){console.error('Falha ao salvar cadastro',err);toastA('Não foi possível salvar o cadastro. '+(err&&err.message?err.message:'Verifique os dados e tente novamente.'));}finally{if(b.isConnected){b.disabled=false;b.textContent=A.catalogEdit&&A.catalogEdit.kind===kind?'Salvar alterações':'＋ Cadastrar '+(kind==='folders'?'pasta':kind==='types'?'tipo':'empresa');}}return;}if(a==='catalog-edit'){catalogForm(b.dataset.kind,id,b.dataset.index);return;}if(a==='catalog-delete'){if(confirm('Deseja excluir este cadastro?'))await deleteCatalog(b.dataset.kind,id,b.dataset.index);return;}if(a==='audit-clear'){A.search='';A.auditFilters={from:'',to:'',user:'',login:'',action:'',result:'',type:'',target:'',detail:''};drawPanel();return;}if(a==='tab-users'){A.tab='users';drawPanel();return;}if(a==='tab-audit'){A.tab='audit';drawPanel();return;}
+    if(a==='close'){$a('#arqAuthPanel').hidden=true;return;}if(a==='close-folder-modal'){const m=$a('#apFolderModal');if(m)m.remove();A.catalogEdit=null;return;}if(a==='folder-view'){A.folderCatalogView=b.dataset.view||'folders';A.catalogEdit=null;drawPanel();return;}if(a==='new-folder'){openFolderModal(null);return;}if(a==='cancel-folder-edit'){A.catalogEdit=null;drawPanel();return;}if(a==='tab-types'||a==='tab-folders'||a==='tab-companies'||a==='tab-folderClasses'){A.tab=a.slice(4);A.catalogEdit=null;drawPanel();return;}if(a==='catalog-save'){const kind=b.dataset.kind;b.disabled=true;b.textContent='Salvando...';try{await saveCatalog(kind);}catch(err){console.error('Falha ao salvar cadastro',err);toastA('Não foi possível salvar o cadastro. '+(err&&err.message?err.message:'Verifique os dados e tente novamente.'));}finally{if(b.isConnected){b.disabled=false;b.textContent=A.catalogEdit&&A.catalogEdit.kind===kind?'Salvar alterações':'＋ Cadastrar '+(kind==='folders'?'pasta':kind==='folderClasses'?'classe':kind==='types'?'tipo':'empresa');}}return;}if(a==='catalog-edit'){if(b.dataset.kind==='folders'&&!b.dataset.id&&b.dataset.folderName){openFolderModal(null,b.dataset.folderName);}else catalogForm(b.dataset.kind,id,b.dataset.index);return;}if(a==='catalog-delete'){if(confirm('Deseja excluir este cadastro?'))await deleteCatalog(b.dataset.kind,id,b.dataset.index);return;}if(a==='audit-clear'){A.search='';A.auditFilters={from:'',to:'',user:'',login:'',action:'',result:'',type:'',target:'',detail:''};drawPanel();return;}if(a==='tab-users'){A.tab='users';drawPanel();return;}if(a==='tab-audit'){A.tab='audit';drawPanel();return;}
     if(a==='new-user'){userForm(null);return;}if(a==='edit-user'){userForm(id);return;}if(a==='cancel-form'){A.editId=null;drawPanel();return;}if(a==='save-user'){await saveUser();return;}
     if(a==='perm-all'||a==='perm-none'||a==='perm-default'){document.querySelectorAll('[data-ap-perm]').forEach(c=>c.checked=a==='perm-all'?true:a==='perm-none'?false:!!DEFAULTS[c.dataset.apPerm]);return;}
     if(a==='toggle-user'){const u=A.state.users.find(x=>x.id===id);if(!u||u.id===A.session.id)return;if(u.ativo&&u.perfil==='admin'&&A.state.users.filter(x=>x.ativo&&x.perfil==='admin').length<=1){toastA('É necessário manter ao menos um administrador ativo.');return;}u.ativo=!u.ativo;record('auditoria',u.ativo?'Ativou usuário':'Desativou usuário',u.nome,'');await persist();drawPanel();return;}
@@ -5311,7 +5888,7 @@ document.addEventListener("paste", e => {
     data.hidden=mode!=='data';security.hidden=mode!=='security';
     const titleBar=document.getElementById('pageTitleBar');
     const title=document.getElementById('pageTitleText');
-    if(title)title.textContent=mode==='security'?'Central de Segurança':'Dados do sistema';
+    if(title)title.textContent=mode==='security'?'Central de Segurança':'Armazenamento e dados do sistema';
     if(titleBar)titleBar.hidden=false;
     if(mode==='security'&&typeof renderSecuritySettings==='function')renderSecuritySettings();
     scrollSettingsToTop();
@@ -5539,6 +6116,72 @@ document.addEventListener("paste", e => {
 #arqAuthPanel .ap-audit-sub{display:block;color:#64748b;font-size:11px;margin-top:3px}
 @media(max-width:900px){#arqAuthPanel .ap-audit-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#arqAuthPanel .ap-audit-filters{grid-template-columns:1fr}}
+
+/* Ajuste profissional da tabela de Classes de Pastas */
+#arqAuthPanel .ap-folder-classes-table{
+  width:100%;
+  overflow-x:auto;
+  overflow-y:auto;
+  border:1px solid #e1e7f2;
+  border-radius:12px;
+  background:#fff;
+}
+#arqAuthPanel .ap-folder-classes-table table{
+  width:100%;
+  min-width:590px;
+  table-layout:fixed;
+  border-collapse:separate;
+  border-spacing:0;
+}
+#arqAuthPanel .ap-folder-classes-table th,
+#arqAuthPanel .ap-folder-classes-table td{
+  box-sizing:border-box;
+  padding:13px 15px;
+  vertical-align:middle;
+  line-height:1.4;
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:break-word;
+}
+#arqAuthPanel .ap-folder-classes-table th:nth-child(1),
+#arqAuthPanel .ap-folder-classes-table td:nth-child(1){width:52%;text-align:left}
+#arqAuthPanel .ap-folder-classes-table th:nth-child(2),
+#arqAuthPanel .ap-folder-classes-table td:nth-child(2){width:22%;text-align:left}
+#arqAuthPanel .ap-folder-classes-table th:nth-child(3),
+#arqAuthPanel .ap-folder-classes-table td:nth-child(3){width:26%;text-align:left}
+#arqAuthPanel .ap-folder-classes-table tbody tr{height:auto;min-height:58px}
+#arqAuthPanel .ap-folder-classes-table tbody td:first-child b{
+  display:block;
+  color:#17286b;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+#arqAuthPanel .ap-folder-classes-table tbody td:nth-child(2){
+  color:#64748b;
+  font-size:12px;
+}
+#arqAuthPanel .ap-folder-classes-table td:last-child{
+  white-space:nowrap;
+}
+#arqAuthPanel .ap-folder-classes-table td:last-child .ap-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  padding:7px 11px;
+  margin:2px 4px 2px 0;
+  white-space:nowrap;
+  word-break:keep-all;
+  line-height:1;
+}
+@media(max-width:620px){
+  #arqAuthPanel .ap-folder-classes-table table{min-width:560px}
+  #arqAuthPanel .ap-folder-classes-table th,
+  #arqAuthPanel .ap-folder-classes-table td{padding:11px 10px}
+}
+
 </style>
 
 <script>
@@ -5772,7 +6415,7 @@ async function prepareExit(){
 function install(){
  const sub=$('#settingsSubmenu'),page=$('#settingsPage');
  installReminder();
- if(sub&&!sub.querySelector('[data-auto-bk-menu]'))sub.insertAdjacentHTML('beforeend','<button class="side-action sub-action" type="button" data-auto-bk-menu><span class="side-emoji">💾</span><span>Configuração de Backup</span></button>');
+ if(sub&&!sub.querySelector('[data-auto-bk-menu]'))sub.insertAdjacentHTML('beforeend','<button class="side-action sub-action" type="button" data-auto-bk-menu><span class="side-emoji"><svg class="nv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></span><span>Configuração de Backup</span></button>');
  if(page&&!$('#settingsBackupContent')){const el=document.createElement('div');el.id='settingsBackupContent';el.hidden=true;page.appendChild(el);}
 
  if(typeof window.renderSecuritySettings==='function'&&!window.__adbSecurityWrapped){const old=window.renderSecuritySettings;window.renderSecuritySettings=function(){old();addSecurityCard();};window.__adbSecurityWrapped=true;}
@@ -5845,5 +6488,388 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   });
 })();
 </script>
+<script>
+
+/* Controle do menu lateral recolhível, com preferência salva neste navegador. */
+(function sidebarCollapseControl(){
+  const bar=document.querySelector('.appbar');
+  const btn=document.getElementById('sidebarCollapseToggle');
+  if(!bar||!btn)return;
+  const key='arquivo_digital_sidebar_collapsed_v1';
+  const apply=collapsed=>{
+    const compact=!!collapsed && window.matchMedia('(min-width: 641px)').matches;
+    bar.classList.toggle('is-collapsed',compact);
+    document.body.classList.toggle('sidebar-is-collapsed',compact);
+    btn.setAttribute('aria-pressed',String(compact));
+    btn.setAttribute('aria-label',compact?'Expandir menu lateral':'Recolher menu lateral');
+    btn.title=compact?'Expandir menu lateral':'Recolher menu lateral';
+    btn.querySelector('span').textContent=compact?'›':'‹';
+  };
+  let saved=false;try{saved=localStorage.getItem(key)==='1';}catch(_){}
+  apply(saved);
+  btn.addEventListener('click',()=>{
+    const next=!bar.classList.contains('is-collapsed');
+    apply(next);try{localStorage.setItem(key,next?'1':'0');}catch(_){}
+  });
+  window.addEventListener('resize',()=>{let value=false;try{value=localStorage.getItem(key)==='1';}catch(_){}apply(value);});
+})();
+</script>
+<script id="sidebar-icon-labels-v9">
+(function(){
+  const labels={
+    'tab-arquivo':'Arquivos','tab-painel':'Painel','tab-fila':'Fila de leitura','tab-revisao':'Revisão','tab-aprendizado':'Aprendizado','tab-lixeira':'Lixeira',
+    'menu-settings':'Configurações','menu-archives':'Arquivos','menu-settings-data':'Dados do sistema','menu-settings-security':'Central de Segurança',
+    'archive-consult':'Consulta de arquivos','reset':'Zerar tudo (documentos e pastas)','hardreset':'Resetar sistema neste navegador',
+    'companies':'Empresa','folders':'Pastas','types':'Tipos de documentos','users':'Cadastro de usuários','audit':'Auditoria','logout':'Sair'
+  };
+  function setIfChanged(el,attr,value){if(value && el.getAttribute(attr)!==value)el.setAttribute(attr,value);}
+  function decorate(){
+    document.querySelectorAll('.appbar [data-act],#arqAuthToolbar [data-auth]').forEach(el=>{
+      const key=el.getAttribute('data-act')||el.getAttribute('data-auth');
+      const label=labels[key]||el.getAttribute('aria-label')||el.textContent.replace(/\s+/g,' ').trim();
+      if(label){setIfChanged(el,'aria-label',label);setIfChanged(el,'title',label);}
+    });
+    const toggle=document.getElementById('sidebarCollapseToggle');
+    if(toggle){const collapsed=document.querySelector('.appbar')?.classList.contains('is-collapsed');const label=collapsed?'Expandir menu lateral':'Recolher menu lateral';setIfChanged(toggle,'aria-label',label);setIfChanged(toggle,'title',label);}
+  }
+  decorate();
+  // Observe somente a inclusão/remoção de itens. Não observar atributos aqui:
+  // decorate() altera aria-label/title e isso criava um ciclo infinito no V8.
+  const toolbar=document.getElementById('arqAuthToolbar');
+  if(toolbar)new MutationObserver(decorate).observe(toolbar,{childList:true,subtree:true});
+  const appbar=document.querySelector('.appbar');
+  if(appbar)new MutationObserver(decorate).observe(appbar,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sidebarCollapseToggle'))decorate();});
+})();
+</script>
+<style id="sidebar-executive-v12">
+/* ===== Menu lateral V12 — layout executivo, ícones vetoriais ===== */
+@media (min-width:641px){
+html body .appbar{background:linear-gradient(185deg,#0c2150 0%,#071738 55%,#050f2b 100%);box-shadow:1px 0 0 rgba(255,255,255,.06),12px 0 40px rgba(3,10,30,.35);transition:width .24s cubic-bezier(.4,0,.2,1)}
+html body .wrap{transition:margin-left .24s cubic-bezier(.4,0,.2,1)}
+html body .appbar .appin{position:relative;padding:20px 14px 16px;gap:4px}
+html body .appbar .nv-ico{width:18px;height:18px;display:block;flex:none}
+
+/* Marca */
+html body .appbar:not(.is-collapsed) .brand{position:relative;padding:2px 40px 18px 4px;margin:0 0 10px;border-bottom:0;gap:12px}
+html body .appbar:not(.is-collapsed) .brand::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.24),rgba(255,255,255,.02))}
+html body .appbar:not(.is-collapsed) .brandlogo{width:44px;height:44px;flex-basis:44px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.3)}
+html body .appbar:not(.is-collapsed) .brand .bt{font-size:16.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+html body .appbar:not(.is-collapsed) .brand .bt small{margin-top:3px;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#7f98c9}
+
+/* Botão de recolher */
+html body .appbar .sidebar-collapse-toggle span{font-size:0!important;transform:none!important;display:grid;place-items:center}
+html body .appbar .sidebar-collapse-toggle span::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .22s}
+html body .appbar.is-collapsed .sidebar-collapse-toggle span::before{transform:rotate(180deg)}
+html body .appbar:not(.is-collapsed) .sidebar-collapse-toggle{position:absolute;top:22px;right:14px;width:28px;height:28px;min-height:0;margin:0;padding:0;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#cfdcf5}
+html body .appbar:not(.is-collapsed) .sidebar-collapse-toggle:hover{background:rgba(255,255,255,.16);color:#fff}
+
+/* Rótulos de seção com linha */
+html body .appbar:not(.is-collapsed) .side-label{display:flex;align-items:center;gap:10px;padding:14px 10px 6px;margin:0;font-size:10px;font-weight:700;letter-spacing:.18em;color:#6f87b8}
+html body .appbar:not(.is-collapsed) .side-label::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.08)}
+html body .appbar:not(.is-collapsed) .side-extra,html body .appbar:not(.is-collapsed) #arqAuthToolbar{margin-top:4px;padding-top:2px;border-top:0;gap:3px}
+html body .appbar:not(.is-collapsed) .tabs{gap:3px;padding:0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+html body .appbar:not(.is-collapsed) :is(.archive-nav-group,.catalog-nav-group){display:flex;flex-direction:column;gap:3px}
+
+/* Itens */
+html body .appbar .tabs>.tab::before,html body .appbar.is-collapsed .tabs>.tab::before{content:none!important;display:none!important}
+html body .appbar:not(.is-collapsed) :is(.tab,.side-action,#arqAuthToolbar button){position:relative;min-height:46px;padding:0 10px 0 7px;gap:12px;border:0;border-radius:12px;font-size:13.5px;font-weight:560;line-height:1.25;color:#b6c6e6;background:transparent;box-shadow:none;transition:background .16s,color .16s}
+html body .appbar:not(.is-collapsed) :is(.tab,.side-action,#arqAuthToolbar button):hover{background:rgba(255,255,255,.05);color:#fff}
+html body .appbar .side-emoji,html body .appbar #arqAuthToolbar button>.side-emoji{width:32px;height:32px;flex:0 0 32px;display:grid!important;place-items:center;border-radius:9px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);color:#9fb6e3;font-size:0;transition:background .16s,color .16s,box-shadow .16s}
+html body .appbar :is(.tab,.side-action,#arqAuthToolbar button):hover>.side-emoji{background:rgba(255,255,255,.11);color:#fff}
+html body .appbar:not(.is-collapsed) .side-action>span:not(.side-emoji):not(.side-chevron):not(.count){flex:1 1 auto;min-width:0}
+
+/* Selecionado */
+html body .appbar:not(.is-collapsed) :is(.tab[aria-selected="true"],.side-action[aria-selected="true"]){background:linear-gradient(90deg,rgba(59,130,246,.22),rgba(59,130,246,.03));color:#fff;font-weight:650;box-shadow:none}
+html body .appbar :is(.tab[aria-selected="true"],.side-action[aria-selected="true"])>.side-emoji{background:linear-gradient(135deg,#4f8df5,#2563eb);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.5)}
+html body .appbar:not(.is-collapsed) .side-action[aria-expanded="true"]{background:rgba(255,255,255,.05);color:#fff}
+html body .appbar .side-action.has-current>.side-emoji{color:#fff;background:rgba(79,141,245,.35)}
+
+/* Contadores e seta */
+html body .appbar:not(.is-collapsed) :is(.tab,.side-action) .count{order:2;margin-left:auto;min-width:22px;height:20px;line-height:20px;padding:0 7px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(255,255,255,.1);color:#cfdcf5}
+html body .appbar:not(.is-collapsed) :is(.tab,.side-action) .count.has-items{background:#f5a524;color:#2a1a00}
+html body .appbar:not(.is-collapsed) .tab[aria-selected="true"] .count:not(.has-items){background:rgba(255,255,255,.2);color:#fff}
+html body .appbar:not(.is-collapsed) .side-chevron{order:3;display:grid;place-items:center;width:18px;flex:0 0 18px;margin-left:6px;opacity:.6;transition:transform .22s ease,opacity .16s}
+html body .appbar .side-chevron .nv-ico{width:16px;height:16px}
+html body .appbar:not(.is-collapsed) [aria-expanded="true"]>.side-chevron{transform:rotate(180deg);opacity:1}
+
+/* Submenus */
+html body .appbar:not(.is-collapsed) :is(.settings-submenu,#archivesSubmenu,#cadastrosSubmenu){margin:2px 0 8px 14px!important;padding:6px!important;gap:2px!important;border:0!important;border-radius:12px;background:rgba(2,8,24,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);animation:sbSubIn .22s ease-out}
+@keyframes sbSubIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+html body .appbar:not(.is-collapsed) .sub-action{min-height:38px;padding:0 10px 0 6px;gap:10px;border-radius:9px;font-size:12.5px;font-weight:550;color:#a9bbdf}
+html body .appbar .sub-action>.side-emoji,html body .appbar #arqAuthToolbar .sub-action>.side-emoji{width:26px;height:26px;flex-basis:26px;background:transparent;box-shadow:none;border-radius:8px}
+html body .appbar .sub-action .nv-ico{width:16px;height:16px}
+html body .appbar .sub-action.is-current{background:rgba(59,130,246,.22);color:#fff;font-weight:650}
+html body .appbar .sub-action.is-current>.side-emoji{background:transparent;box-shadow:none;color:#8ec0ff}
+html body .appbar .sub-action.sub-danger{color:#ffb4a9}
+html body .appbar .sub-action.sub-danger:hover{background:rgba(220,38,38,.16);color:#ffd0ca}
+html body .appbar .sub-action.sub-danger>.side-emoji{color:#ff9d8f}
+
+/* Busca */
+html body .appbar:not(.is-collapsed) .search{margin:6px 0 2px}
+html body .appbar:not(.is-collapsed) .search input{height:42px;padding:0 40px 0 40px;border-radius:12px;border:1px solid rgba(255,255,255,.1);font-size:13px;background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9bde3' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7.5'/%3E%3Cpath d='m20.5 20.5-3.7-3.7'/%3E%3C/svg%3E") 14px 50%/16px no-repeat;transition:background-color .16s,border-color .16s,box-shadow .16s}
+html body .appbar:not(.is-collapsed) .search input:focus{outline:0;background-color:rgba(255,255,255,.1);border-color:rgba(96,165,250,.8);box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+html body .appbar:not(.is-collapsed) .search::after{content:"/";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:6px;border:1px solid rgba(255,255,255,.2);color:#8fa6d6;font:600 11px/18px ui-monospace,Consolas,monospace;text-align:center;pointer-events:none}
+html body .appbar:not(.is-collapsed) .search:focus-within::after,html body .appbar:not(.is-collapsed) .search:has(#qclear:not([hidden]))::after{display:none}
+
+/* Usuário, saída e rodapé */
+html body .appbar:not(.is-collapsed) #arqAuthToolbar .at-user{position:relative;margin:0 0 6px;padding:11px 12px 11px 50px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:12px;font-weight:600;line-height:1.3}
+html body .appbar:not(.is-collapsed) #arqAuthToolbar .at-user::before{content:"";position:absolute;left:11px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E") center/16px no-repeat,linear-gradient(135deg,#4f8df5,#2563eb)}
+html body .appbar #arqAuthToolbar [data-auth="logout"]:hover{background:rgba(239,68,68,.14)!important;color:#ffc9c2!important}
+html body .appbar:not(.is-collapsed) .side-footnote{padding:12px 10px 0;margin-top:8px;font-size:10px;color:#6f87b8}
+
+/* Trilho recolhido: peças de 40px centralizadas */
+html body .appbar.is-collapsed :is(.tab,.side-action,#arqAuthToolbar button){background:transparent!important;border-color:transparent!important;box-shadow:none!important;height:48px;min-height:48px;flex-basis:48px}
+html body .appbar.is-collapsed :is(.tab,.side-action,#arqAuthToolbar button)>.side-emoji,
+html body .appbar.is-collapsed #arqAuthToolbar button>.side-emoji,
+html body .appbar.is-collapsed .catalog-nav-group>button>span:first-child{width:40px!important;height:40px!important;flex:0 0 40px!important;font-size:0!important;border-radius:11px}
+html body .appbar.is-collapsed .sub-action>.side-emoji{width:36px!important;height:36px!important;flex-basis:36px!important}
+html body .appbar.is-collapsed :is(.settings-submenu,#archivesSubmenu,#cadastrosSubmenu){background:rgba(2,8,24,.35);border-radius:12px;padding:4px 0!important}
+html body .appbar.is-collapsed .brandlogo{border-radius:12px}
+
+/* Foco e movimento */
+html body .appbar :is(button,input):focus-visible{outline:2px solid #9cc2ff;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){html body .appbar,html body .wrap,html body .appbar *{transition:none!important;animation:none!important}}
+}
+
+/* ===== V13: largura total responsiva + alinhamento do trilho ===== */
+:root{--page-gutter:clamp(14px,1.6vw,32px)}
+html body .wrap,html body:has(.dash-filter-panel) .wrap{max-width:none!important;width:auto;box-sizing:border-box;padding:var(--page-gutter) var(--page-gutter) 110px}
+html body .settings-page{max-width:none;margin:0}
+@media (min-width:641px){
+/* Trilho: sem espaçamento interno que desloque o ícone (o texto oculto criava um "gap" fantasma) */
+html body .appbar.is-collapsed :is(.tab,.side-action,#arqAuthToolbar button){gap:0!important;padding:0!important;justify-content:center!important}
+html body .appbar.is-collapsed :is(.tab,.side-action,#arqAuthToolbar button)>.side-emoji{margin:0!important}
+html body .appbar.is-collapsed :is(.tabs,.archive-nav-group,.catalog-nav-group,.side-extra,#arqAuthToolbar){align-items:stretch;padding-left:0;padding-right:0}
+}
+
+/* ===== V14: janelas — rolagem dentro da lista, nunca na janela inteira ===== */
+/* Janelas de gestão (Pastas, Empresas, Tipos, Classes, Usuários, Auditoria) */
+#arqAuthPanel .ap-box{display:flex;flex-direction:column;overflow:hidden}
+#arqAuthPanel .ap-head{flex:0 0 auto}
+#arqAuthPanel .ap-body:has(.ap-table){display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:16px 18px 20px}
+#arqAuthPanel .ap-body:has(.ap-table)>:is(.ap-card,.ap-tabs,.ap-row,.ap-error){flex:0 0 auto}
+#arqAuthPanel .ap-body:has(.ap-table)>.ap-card:has(.ap-table){flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-bottom:0}
+#arqAuthPanel .ap-body:has(.ap-table)>.ap-card:has(.ap-table)>:not(.ap-table){flex:0 0 auto}
+#arqAuthPanel .ap-body:has(.ap-table) .ap-card:has(.ap-table)>.ap-table,
+#arqAuthPanel .ap-body:has(.ap-table) .ap-card:has(.ap-table)>.ap-folder-classes-table{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto;border-radius:12px}
+#arqAuthPanel .ap-body:has(.ap-table) .ap-tabs{position:static;top:auto;margin:0 0 10px;padding:0;background:transparent}
+/* Janela só com formulário (sem lista): a rolagem fica no corpo, com respiro embaixo */
+#arqAuthPanel .ap-body:not(:has(.ap-table)){overflow:auto;padding-bottom:22px}
+/* Telas muito baixas: volta a rolar o corpo para nada ficar escondido */
+@media (max-height:560px){#arqAuthPanel .ap-body:has(.ap-table){overflow:auto}#arqAuthPanel .ap-body:has(.ap-table) .ap-card:has(.ap-table){flex:0 0 auto}#arqAuthPanel .ap-body:has(.ap-table) .ap-table{max-height:none;overflow:visible}}
+
+/* Índice do Arquivo Histórico: resultados rolam sozinhos */
+#histPanel .hx-hb{display:flex;flex-direction:column;overflow:hidden;padding-bottom:20px}
+#histPanel .hx-hb>*{flex:0 0 auto}
+#histPanel .hx-hb>#histRes{flex:1 1 auto;min-height:140px;overflow:auto;padding-right:2px}
+@media (max-height:640px){#histPanel .hx-hb{overflow:auto}#histPanel .hx-hb>#histRes{overflow:visible}}
+
+/* Barras de rolagem finas e recuadas: não encostam nos cantos arredondados */
+:is(#arqAuthPanel .ap-body,#arqAuthPanel .ap-table,#arqAuthPanel .ap-history-list,#histPanel .hx-hb,#histPanel #histRes,.modal,.editm,.teach,.tlines,.dh-window-body,.vbody,#vreview,#arqAuthPanel .ap-folder-modal-card)::-webkit-scrollbar{width:12px;height:12px}
+:is(#arqAuthPanel .ap-body,#arqAuthPanel .ap-table,#arqAuthPanel .ap-history-list,#histPanel .hx-hb,#histPanel #histRes,.modal,.editm,.teach,.tlines,.dh-window-body,.vbody,#vreview,#arqAuthPanel .ap-folder-modal-card)::-webkit-scrollbar-track{background:transparent;margin:12px}
+:is(#arqAuthPanel .ap-body,#arqAuthPanel .ap-table,#arqAuthPanel .ap-history-list,#histPanel .hx-hb,#histPanel #histRes,.modal,.editm,.teach,.tlines,.dh-window-body,.vbody,#vreview,#arqAuthPanel .ap-folder-modal-card)::-webkit-scrollbar-thumb{background:#b9c6e0;border-radius:99px;border:3px solid transparent;background-clip:content-box}
+:is(#arqAuthPanel .ap-body,#arqAuthPanel .ap-table,#arqAuthPanel .ap-history-list,#histPanel .hx-hb,#histPanel #histRes,.modal,.editm,.teach,.tlines,.dh-window-body,.vbody,#vreview,#arqAuthPanel .ap-folder-modal-card)::-webkit-scrollbar-thumb:hover{background:#8ea3cf;background-clip:content-box}
+:is(#arqAuthPanel .ap-body,#arqAuthPanel .ap-table,.modal,.editm,.teach,.dh-window-body)::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){#arqAuthPanel .ap-body,#arqAuthPanel .ap-table,.modal,.editm,.teach,.dh-window-body{scrollbar-width:thin;scrollbar-color:#b9c6e0 transparent}}
+
+
+
+/* Editor dedicado de pastas e filtro de classe na barra principal */
+#view.archive-modern .archive-organize{align-items:stretch}
+#view.archive-modern .archive-toolbar-class{display:flex;align-items:stretch;margin:0;padding:0}
+#view.archive-modern .archive-toolbar-class select{min-width:125px;max-width:190px;height:34px;padding:0 27px 0 12px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer;outline:none}
+#view.archive-modern .archive-toolbar-class select:focus{background:var(--surface);color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+#view.archive-modern .archive-toolbar-class select option{background:#fff;color:#263b67}
+#arqAuthPanel .ap-folder-editor{padding:16px;border:1px solid #dbe4f2;border-radius:13px;background:linear-gradient(145deg,#fff,#f6f8fd);margin:12px 0}
+#arqAuthPanel .ap-folder-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#arqAuthPanel .ap-folder-editor-heading strong{display:block;color:#17286b;font-size:15px}
+#arqAuthPanel .ap-folder-editor-heading small{display:block;color:#64748b;font-size:12px;margin-top:3px}
+#arqAuthPanel .ap-folder-editor.is-editing{border:2px solid #17286b;box-shadow:0 8px 24px rgba(23,40,107,.1)}
+#arqAuthPanelBody.ap-folder-editing .ap-table{display:none}
+@media(max-width:760px){#view.archive-modern .archive-toolbar-class{width:auto;justify-content:stretch}#view.archive-modern .archive-toolbar-class select{flex:1;min-width:110px;max-width:none}}
+</style>
+<script id="sidebar-executive-v12-js">
+(function sidebarExecutiveV12(){
+  const bar=document.querySelector('.appbar'); if(!bar) return;
+  bar.setAttribute('role','navigation'); bar.setAttribute('aria-label','Menu lateral');
+  const a=document.querySelector('[data-act="menu-archives"]'); if(a) a.setAttribute('aria-controls','archivesSubmenu');
+  const c=document.querySelector('[data-act="menu-settings"]'); if(c) c.setAttribute('aria-controls','settingsSubmenu');
+  const SUBS='#archivesSubmenu,#settingsSubmenu,#cadastrosSubmenu';
+  const PAGE_NAV='[data-act="tab"],[data-act="archive-consult"],[data-act="menu-settings-data"],[data-act="menu-settings-security"],[data-auth="companies"],[data-auth="folders"],[data-auth="types"],[data-auth="users"],[data-auth="audit"]';
+  function refreshParents(){
+    document.querySelectorAll(SUBS).forEach(sub=>{const p=sub.previousElementSibling;if(p)p.classList.toggle('has-current',!!sub.querySelector('.is-current'));});
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target&&e.target.closest?e.target.closest(PAGE_NAV):null;
+    if(!t||!t.closest('.appbar,#arqAuthToolbar')) return;
+    document.querySelectorAll('.sub-action.is-current').forEach(x=>x.classList.remove('is-current'));
+    if(t.classList.contains('sub-action')) t.classList.add('is-current');
+    setTimeout(refreshParents,0);
+  },true);
+  // Contadores com pendências ganham destaque
+  ['c-fila','c-rev','c-dup'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    const upd=()=>el.classList.toggle('has-items',el.textContent.trim()!=='0'&&el.textContent.trim()!=='');
+    upd(); new MutationObserver(upd).observe(el,{childList:true,characterData:true,subtree:true});
+  });
+  // Teclado
+  const items=()=>Array.from(bar.querySelectorAll('.tab,.side-action,#arqAuthToolbar button,#sidebarCollapseToggle')).filter(b=>b.offsetParent!==null&&!b.disabled);
+  bar.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      const open=Array.from(document.querySelectorAll(SUBS)).filter(s=>!s.hidden);
+      if(open.length){open.forEach(s=>{s.hidden=true;const p=s.previousElementSibling;if(p)p.setAttribute('aria-expanded','false');});e.preventDefault();}
+      return;
+    }
+    const el=document.activeElement; if(!el||el.tagName==='INPUT') return;
+    const l=items(), i=l.indexOf(el); if(i<0) return;
+    let n=-1;
+    if(e.key==='ArrowDown')n=(i+1)%l.length; else if(e.key==='ArrowUp')n=(i-1+l.length)%l.length;
+    else if(e.key==='Home')n=0; else if(e.key==='End')n=l.length-1;
+    if(n>=0){e.preventDefault();l[n].focus();}
+  });
+  document.addEventListener('keydown',e=>{
+    const t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+    if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='b'&&!typing){const g=document.getElementById('sidebarCollapseToggle');if(g&&g.offsetParent!==null){e.preventDefault();g.click();}}
+    if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const q=document.getElementById('q');if(q&&q.offsetParent!==null){e.preventDefault();q.focus();q.select();}}
+  });
+  refreshParents();
+})();
+
+</script>
+
+<script id="review-panel-resizable-v1-js">
+(function(){
+  const viewer=document.getElementById('viewer');
+  const main=document.querySelector('#viewer .vmain');
+  const handle=document.getElementById('vreview-resizer');
+  const panel=document.getElementById('vreview');
+  if(!viewer||!main||!handle||!panel) return;
+
+  let dragging=false, start=0, startSize=0, vertical=false;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const getState=()=>({
+    id: (typeof state!=='undefined' ? state.viewerId : null),
+    render: (typeof renderViewerPages==='function' ? renderViewerPages : null)
+  });
+  function applySize(size,save){
+    vertical=window.matchMedia('(max-width: 900px)').matches;
+    if(vertical){
+      const max=Math.max(220,main.clientHeight-150);
+      const h=clamp(size,160,max);
+      viewer.style.setProperty('--review-panel-height',h+'px');
+      handle.setAttribute('aria-orientation','horizontal');
+      handle.setAttribute('aria-valuemin','160');
+      handle.setAttribute('aria-valuemax',String(max));
+      handle.setAttribute('aria-valuenow',String(Math.round(h)));
+      if(save) try{localStorage.setItem('arquivoDigitalReviewPanelHeight',String(Math.round(h)))}catch(e){}
+    }else{
+      const max=Math.max(360,Math.min(main.clientWidth-260,Math.round(window.innerWidth*.72)));
+      const w=clamp(size,340,max);
+      viewer.style.setProperty('--review-panel-width',w+'px');
+      handle.setAttribute('aria-orientation','vertical');
+      handle.setAttribute('aria-valuemin','340');
+      handle.setAttribute('aria-valuemax',String(max));
+      handle.setAttribute('aria-valuenow',String(Math.round(w)));
+      if(save) try{localStorage.setItem('arquivoDigitalReviewPanelWidth',String(Math.round(w)))}catch(e){}
+    }
+  }
+  function savedSize(){
+    try{
+      const key=window.matchMedia('(max-width: 900px)').matches?'arquivoDigitalReviewPanelHeight':'arquivoDigitalReviewPanelWidth';
+      const n=Number(localStorage.getItem(key));
+      if(Number.isFinite(n)&&n>0) return n;
+    }catch(e){}
+    return window.matchMedia('(max-width: 900px)').matches?Math.round(main.clientHeight*.55):Math.min(520,Math.round(main.clientWidth*.46));
+  }
+  function rerender(){
+    const st=getState();
+    if(st.id&&st.render) st.render(st.id);
+  }
+  function startDrag(e){
+    if(!viewer.classList.contains('review-mode')) return;
+    e.preventDefault();
+    dragging=true;
+    vertical=window.matchMedia('(max-width: 900px)').matches;
+    start=vertical?e.clientY:e.clientX;
+    startSize=vertical?panel.getBoundingClientRect().height:panel.getBoundingClientRect().width;
+    viewer.classList.add('is-resizing-review');
+    try{handle.setPointerCapture(e.pointerId)}catch(err){}
+  }
+  function moveDrag(e){
+    if(!dragging) return;
+    const delta=vertical?start-e.clientY:start-e.clientX;
+    applySize(startSize+delta,false);
+  }
+  function endDrag(){
+    if(!dragging) return;
+    dragging=false;
+    viewer.classList.remove('is-resizing-review');
+    applySize(vertical?panel.getBoundingClientRect().height:panel.getBoundingClientRect().width,true);
+    rerender();
+  }
+  handle.addEventListener('pointerdown',startDrag);
+  handle.addEventListener('pointermove',moveDrag);
+  handle.addEventListener('pointerup',endDrag);
+  handle.addEventListener('pointercancel',endDrag);
+  handle.addEventListener('lostpointercapture',endDrag);
+  handle.addEventListener('keydown',e=>{
+    const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'];
+    if(!keys.includes(e.key)) return;
+    e.preventDefault();
+    const v=window.matchMedia('(max-width: 900px)').matches;
+    const current=v?panel.getBoundingClientRect().height:panel.getBoundingClientRect().width;
+    const min=v?160:340;
+    const max=v?main.clientHeight-150:Math.min(main.clientWidth-260,Math.round(window.innerWidth*.72));
+    const dir=(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:1;
+    const next=e.key==='Home'?min:e.key==='End'?max:current+dir*20;
+    applySize(next,true); rerender();
+  });
+  window.addEventListener('resize',()=>{
+    if(viewer.classList.contains('review-mode')){
+      applySize(savedSize(),false); rerender();
+    }
+  });
+  const observer=new MutationObserver(()=>{
+    const active=!panel.hidden;
+    viewer.classList.toggle('review-mode',active);
+    if(active) requestAnimationFrame(()=>applySize(savedSize(),false));
+  });
+  observer.observe(panel,{attributes:true,attributeFilter:['hidden']});
+  if(!panel.hidden){
+    viewer.classList.add('review-mode');
+    requestAnimationFrame(()=>applySize(savedSize(),false));
+  }
+})();
+</script>
+
+
+<script id="viewer-sidebar-width-sync">
+(function(){
+  const root=document.documentElement;
+  const sidebar=document.querySelector('.appbar');
+  const viewer=document.getElementById('viewer');
+  if(!sidebar||!viewer) return;
+  let raf=0;
+  function syncViewerOffset(){
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function(){
+      const mobile=window.matchMedia('(max-width:640px)').matches;
+      const width=mobile?0:Math.round(sidebar.getBoundingClientRect().width);
+      root.style.setProperty('--viewer-sidebar-offset',width+'px');
+    });
+  }
+  syncViewerOffset();
+  if(typeof ResizeObserver!=='undefined'){
+    const ro=new ResizeObserver(syncViewerOffset);
+    ro.observe(sidebar);
+  }
+  const mo=new MutationObserver(syncViewerOffset);
+  mo.observe(sidebar,{attributes:true,attributeFilter:['class','style']});
+  window.addEventListener('resize',syncViewerOffset,{passive:true});
+  window.addEventListener('orientationchange',syncViewerOffset,{passive:true});
+})();
+</script>
+
 </body>
 </html>
