@@ -3767,10 +3767,9 @@ function refreshArchivePageCounts(){
   if(archivePageCountTask) return archivePageCountTask;
   archivePageCountTask = (async()=>{
     const docs = archived();
-    const missing = docs.filter(d => !(Number.isInteger(d.pageCount) && d.pageCount > 0));
-    if(!missing.length) return;
-    if(typeof pdfjsLib === "undefined") return;
-    let cursor = 0, failures = 0;
+    const missing = docs.filter(d => !(Number.isInteger(d.pageCount) && d.pageCount > 0) && !d.pageCountError);
+    if(!missing.length || typeof pdfjsLib === "undefined") return;
+    let cursor = 0, completed = 0, failures = 0;
     const worker = async()=>{
       while(cursor < missing.length){
         const d = missing[cursor++];
@@ -3786,11 +3785,12 @@ function refreshArchivePageCounts(){
           d.pageCountError = true;
           try{ await dbPut(d); }catch(ignore){}
         }
+        completed++;
         const total = archived().reduce((sum,x)=>sum+(Number.isInteger(x.pageCount)&&x.pageCount>0?x.pageCount:0),0);
         const counter = document.querySelector('#view.archive-modern [data-archive-counter="pages"]');
         if(counter && state.tab==="arquivo"){
           counter.dataset.countTarget = String(total);
-          if(cursor===missing.length){
+          if(completed===missing.length){
             const detail = counter.parentElement.querySelector("em");
             if(detail) detail.textContent = failures ? failures+" PDF(s) não puderam ser contabilizados" : "Páginas dos documentos arquivados";
             animateArchiveCounters(counter.parentElement);
