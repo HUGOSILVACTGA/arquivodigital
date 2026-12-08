@@ -4338,13 +4338,47 @@ function teachFolder(d, fo){
   }
   return kbSave();
 }
+/* ---------- exportação dos documentos aguardando revisão ---------- */
+async function exportReviewDocs(){
+  const list = reviewList().filter(d => confidence(d).level === "media");
+  if(!list.length){ toast("Não há documentos aguardando revisão para exportar."); return; }
+  const totalBytes = list.reduce((n,d) => n + (d.blob && d.blob.size || 0), 0);
+  if(totalBytes > 3.8 * 1024 * 1024 * 1024){ await askInfo("Exportação muito grande", "Os PDFs ultrapassam o limite de um ZIP comum. Exporte em grupos menores."); return; }
+  const yes = await askConfirm("Exportar documentos aguardando revisão?", `Será criado um ZIP com ${list.length} PDF(s), os dados extraídos pelo ARQUIVO, a pontuação e os motivos da revisão. O texto reconhecido por OCR também será incluído para permitir uma análise mais precisa. Os documentos podem conter dados pessoais e financeiros; compartilhe o ZIP somente por um canal seguro.`, "Exportar");
+  if(!yes) return;
+  const entries = [], report = [];
+  const P = Prog.start("Preparando documentos para análise", {delay: 500});
+  try{
+    for(let i=0;i<list.length;i++){
+      const d=list[i], C=confidence(d), base=(sanitize(d.originalName || d.newName || ("documento-"+(i+1))).replace(/\.pdf$/i,"") || ("documento-"+(i+1))).slice(0,100);
+      report.push({
+        id:d.id, arquivo:d.originalName || d.newName || "", tipo:d.type || "", emissor:d.issuer || "", pessoa:d.person || "",
+        data:d.date || "", valor:d.value ?? null, numeroDocumento:d.docNumber || "",
+        confianca:C.score, nivel:C.level, motivos:C.issues.map(x=>({campo:CF_FIELD[x.f] || x.f, motivo:x.m})),
+        textoOCR:String(d.text || ""), semTextoOCR:!!d.noText, pdfIncluido:!!d.blob
+      });
+      if(d.blob) entries.push({name:"documentos/"+String(i+1).padStart(3,"0")+"_"+base+".pdf",data:new Uint8Array(await d.blob.arrayBuffer())});
+      P.set(i+1,list.length+2,"Lendo "+(d.originalName || d.newName || ""));
+      if(i%4===3) await new Promise(r=>setTimeout(r,0));
+    }
+    const pacote={formato:"arquivo-digital-revisao-v1",geradoEm:new Date().toISOString(),totalDocumentos:list.length,observacao:"Pacote para diagnóstico dos documentos classificados como Aguardando revisão. O textoOCR é o texto extraído pelo sistema; os PDFs originais estão na pasta documentos/.",documentos:report};
+    entries.push({name:"relatorio-analise.json",data:new TextEncoder().encode(JSON.stringify(pacote,null,2))});
+    entries.push({name:"LEIA-ME.txt",data:new TextEncoder().encode("Pacote de análise do ARQUIVO DIGITAL\n\nContém os PDFs originais disponíveis e um relatório JSON com os campos reconhecidos, a confiança, os motivos da revisão e o texto OCR.\n\nAtenção: pode conter dados pessoais e financeiros. Mantenha o arquivo protegido.\n")});
+    P.set(list.length+1,list.length+2,"Montando arquivo ZIP");
+    const zip=await makeZip(entries,async()=>{await new Promise(r=>setTimeout(r,0));});
+    P.set(list.length+2,list.length+2,"Salvando pacote");
+    const ok=await saveFile("ARQUIVO_documentos_aguardando_revisao_"+new Date().toISOString().slice(0,10)+".zip",zip);
+    if(ok) toast("Pacote de análise exportado. Envie o ZIP aqui na conversa.");
+  }catch(e){ await askInfo("Falha na exportação",String(e && e.message || e)); }
+  finally{P.close();}
+}
 /* ---------- revisão ---------- */
 state.revFilter = "all"; state.reviewId = null;
 function viewReview(){
   const all = reviewList(), nm = all.filter(d => confidence(d).level === "media").length, nb = all.length - nm;
   const list = all.filter(d => state.revFilter === "all" || confidence(d).level === state.revFilter);
   const chip = (k, t, n) => `<button class="btn sm ${state.revFilter === k ? "primary" : ""}" data-act="rev-filter" data-v="${k}" type="button" aria-pressed="${state.revFilter === k}">${t} (${n})</button>`;
-  let h = `<div class="dh"><div><h2>Revisão</h2><p>Documentos com confiança de leitura abaixo de 85. Revise, corrija os campos destacados e confirme para arquivar.</p></div></div>
+  let h = `<div class="dh"><div><h2>Revisão</h2><p>Documentos com confiança de leitura abaixo de 85. Revise, corrija os campos destacados e confirme para arquivar.</p></div><div class="filters"><button class="btn primary sm" data-act="review-export" type="button">Exportar para análise</button></div></div>
   <div class="cfsum">${chip("all", "Todos", all.length)}${chip("baixa", "Revisão obrigatória", nb)}${chip("media", "Aguardando revisão", nm)}</div>`;
   if(!list.length) return h + `<div class="empty"><strong>Nenhum documento para revisar</strong>${all.length ? "Nenhum documento neste filtro." : "Todos os documentos da fila têm alta confiança ou já foram revisados."}</div>`;
   return h + list.map(d => { const C = confidence(d), L = CF_LV[C.level];
@@ -4759,6 +4793,7 @@ document.addEventListener("click", async e => {
     case "dir-grant": await ensurePerm(); render(); break;
     case "v-close": closeViewer(); break;
     case "cf-lv": state.cfLv = state.cfLv === el.dataset.v ? "" : el.dataset.v; render(); break;
+    case "review-export": await exportReviewDocs(); break;
     case "review-open": openReview(id); break;
     case "rev-filter": state.revFilter = el.dataset.v; render(); break;
     case "rv-recalc": { const d = byId(state.reviewId); if(d){ refreshConf(d); const C = confidence(d); toast(`Confiança recalculada: ${C.score}/100 (${CF_LV[C.level].t}).`); } break; }
